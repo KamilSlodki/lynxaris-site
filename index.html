@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lynxaris — Trade Risk Intelligence</title>
+<meta name="description" content="Lynxaris connects sanctioned entities, controlled goods and trade routes, and shows the source and timestamp behind every number. Sanctions screening, dual-use export controls and route intelligence in one platform.">
+<link rel="canonical" href="https://lynxaris.com/">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lynxaris.com/">
+<meta property="og:site_name" content="Lynxaris">
+<meta property="og:title" content="Lynxaris — Trade Risk Intelligence">
+<meta property="og:description" content="Sanctions, goods and routes — with the evidence behind every call.">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23071a1f'/><text x='16' y='23' font-size='19' font-family='monospace' fill='%2340c4d6' text-anchor='middle'>L</text></svg>">
+
+<style>
+  :root{
+    --canvas:#071a1f;
+    --raise:#0d262c;
+    --raise-2:#12333a;
+    --line:#20464f;
+    --line-strong:#3a7d8c;   /* 3.82:1 sobre canvas · 3.38:1 sobre raise — WCAG 1.4.11 */
+    --text:#eaf3f5;
+    --text-2:#b3c9ce;
+    --text-3:#8aa5ac;
+    --accent:#40c4d6;
+    --risk:#e8834a;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --wrap:min(1080px,100% - 2.5rem);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--canvas);color:var(--text);
+    font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:var(--wrap);margin-inline:auto}
+  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* header */
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,26,31,.92);backdrop-filter:blur(8px);z-index:5}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+  .brand{font-family:var(--mono);font-size:1.05rem;font-weight:700;letter-spacing:.14em;color:var(--text)}
+  .brand span{color:var(--accent)}
+  .tag{font-size:.8rem;color:var(--text-2);letter-spacing:.04em}
+  @media(max-width:620px){.tag{display:none}}
+
+  /* hero */
+  .hero{padding:5.5rem 0 4rem}
+  .eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 1.4rem}
+  h1{font-size:clamp(2.2rem,6vw,3.9rem);font-weight:680;max-width:17ch}
+  .lede{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--text-2);max-width:58ch;margin:1.6rem 0 0}
+  .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.4rem}
+  .btn{display:inline-block;padding:.8rem 1.5rem;border-radius:3px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--line-strong)}
+  .btn-1{background:var(--accent);color:#04161a;border-color:var(--accent)}
+  .btn-2{color:var(--text)}
+  .btn-2:hover{border-color:var(--accent)}
+  .note{margin-top:1.2rem;font-size:.85rem;color:var(--text-3)}
+
+  /* claim band */
+  .band{border-block:1px solid var(--line);background:var(--raise);padding:3.4rem 0}
+  .band h2{font-size:clamp(1.35rem,3vw,1.85rem);max-width:26ch}
+  .band p{color:var(--text-2);max-width:62ch;margin:1.1rem 0 0}
+  .chip{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.7rem;padding:.45rem .8rem;
+        border:1px solid var(--line-strong);border-radius:3px;background:var(--raise-2);
+        font-family:var(--mono);font-size:.76rem;color:var(--text-2);letter-spacing:.02em}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+
+  /* sections */
+  section{padding:4.2rem 0}
+  .kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);margin:0 0 .9rem}
+  h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+  .sub{color:var(--text-2);max-width:60ch;margin:1rem 0 0}
+
+  .grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.4rem;border-radius:3px;overflow:hidden}
+  @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+  .cell{background:var(--raise);padding:1.7rem}
+  .cell h3{font-size:1.05rem;margin-bottom:.5rem}
+  .cell p{margin:0;color:var(--text-2);font-size:.95rem}
+  .cell .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);display:block;margin-bottom:.7rem}
+  .flag{border-left:2px solid var(--accent)}
+
+  ul.plain{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.7rem}
+  ul.plain li{padding-left:1.5rem;position:relative;color:var(--text-2)}
+  ul.plain li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--line-strong)}
+
+  .honest{background:var(--raise);border:1px solid var(--line);border-radius:3px;padding:1.7rem;margin-top:2.2rem}
+  .honest h3{font-size:1rem;margin-bottom:.8rem}
+  .honest p{margin:0;color:var(--text-2);font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:2.6rem 0 3.4rem;color:var(--text-3);font-size:.86rem}
+  .foot{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;align-items:baseline}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">LYNX<span>ARIS</span></div>
+    <div class="tag">Trade Risk Intelligence</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap hero">
+    <p class="eyebrow">Trade Risk Intelligence</p>
+    <h1>Decide if a trade can proceed — and show why.</h1>
+    <p class="lede">
+      Lynxaris connects sanctioned entities, controlled goods and trade routes into one
+      picture, and shows the source and the timestamp behind every number it puts on screen.
+    </p>
+    <div class="cta">
+      <a class="btn btn-1" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20—%20request%20access">Request access</a>
+      <a class="btn btn-2" href="#evidence">How the evidence works</a>
+    </div>
+    <p class="note">In development. Access is granted case by case — there is no open sign-up yet.</p>
+  </div>
+
+  <div class="band" id="evidence">
+    <div class="wrap">
+      <p class="kicker">The foundation</p>
+      <h2>Every number carries its source and its timestamp.</h2>
+      <p>
+        A compliance decision you cannot explain is a compliance decision you cannot defend.
+        Lynxaris refuses to display a figure that does not carry where it came from, when the
+        underlying data was captured, and which method produced it. When a value cannot be
+        computed honestly, the interface shows a gap — never a placeholder number.
+      </p>
+      <span class="chip"><span class="dot" aria-hidden="true"></span>as_of · source · methodology — enforced, not promised</span>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <p class="kicker">What it covers</p>
+    <h2>Three regulated domains, one decision.</h2>
+    <p class="sub">
+      Screening, export control and route exposure are usually three separate tools and three
+      separate answers. Lynxaris keeps them in one model, so the question stops being
+      "is this name on a list?" and becomes "can this shipment move?".
+    </p>
+
+    <div class="grid">
+      <div class="cell flag">
+        <span class="lbl">Entities</span>
+        <h3>Sanctions screening</h3>
+        <p>Screening against official public sources — OFAC, UN, EU and UK — with fuzzy and phonetic matching for transliterated names, and auditable reason codes behind every match.</p>
+      </div>
+      <div class="cell">
+        <span class="lbl">Goods</span>
+        <h3>Export controls</h3>
+        <p>Dual-use classification against EU Annex I of Regulation 2021/821, plus tariff and destination logic. What the goods are, not only who is buying them.</p>
+      </div>
+      <div class="cell">
+        <span class="lbl">Routes</span>
+        <h3>Route intelligence</h3>
+        <p>Maritime corridors and chokepoints, with geopolitical events mapped to the legs they actually affect. Where geometry is unknown, it is declared — not invented.</p>
+      </div>
+      <div class="cell">
+        <span class="lbl">Evidence</span>
+        <h3>Cases and audit trail</h3>
+        <p>Append-only audit log, evidence chains and exportable briefs. Built so a decision can be reconstructed months later by someone who was not there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="kicker">How it is different</p>
+    <h2>It does not score in silence.</h2>
+    <ul class="plain">
+      <li>An assertion needs converging evidence from independent lineages — two restatements of the same article count as one source, not two.</li>
+      <li>A missing signal is shown as missing. A zero that means "we could not measure" is never displayed as a zero that means "no risk".</li>
+      <li>Provenance cannot be hidden — not in exports, not in screenshots, not in presentation mode.</li>
+      <li>The platform supports the decision and shows the reasoning. It does not issue legal verdicts.</li>
+    </ul>
+
+    <div class="honest">
+      <h3>Where the product stands today</h3>
+      <p>
+        Lynxaris is built and in active development, and is not yet generally available. This page
+        deliberately carries no customer testimonials, no certification badges and no uptime
+        figures, because none of those would be true today. When they are, they will appear here
+        with the evidence attached — the same rule the product applies to itself.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap" id="access">
+    <p class="kicker">Access</p>
+    <h2>Talk to the person who built it.</h2>
+    <p class="sub">
+      Lynxaris is developed by SatData Solutions. If sanctions exposure, export control or route
+      risk is part of your work, get in touch and describe the decision you are trying to defend.
+    </p>
+    <div class="cta">
+      <a class="btn btn-1" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20—%20request%20access">solutions.satdata@gmail.com</a>
+      <a class="btn btn-2" href="https://www.linkedin.com/in/kamil-adrian-slodki/" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>Lynxaris — Trade Risk Intelligence · by SatData Solutions</div>
+    <div class="mono">Valencia, Spain · EU</div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "@id":"https://lynxaris.com/#org",
+      "name":"SatData Solutions",
+      "url":"https://lynxaris.com/",
+      "email":"solutions.satdata@gmail.com",
+      "address":{"@type":"PostalAddress","addressLocality":"Valencia","addressCountry":"ES"},
+      "founder":{"@type":"Person","name":"Kamil Adrian Slodki","url":"https://www.linkedin.com/in/kamil-adrian-slodki/"}
+    },
+    {
+      "@type":"SoftwareApplication",
+      "name":"Lynxaris",
+      "applicationCategory":"BusinessApplication",
+      "applicationSubCategory":"Trade compliance and risk intelligence",
+      "operatingSystem":"Web",
+      "url":"https://lynxaris.com/",
+      "publisher":{"@id":"https://lynxaris.com/#org"},
+      "description":"Trade risk intelligence platform covering sanctions screening, dual-use export controls and route exposure, with source and timestamp attached to every displayed figure."
+    },
+    {
+      "@type":"WebSite",
+      "url":"https://lynxaris.com/",
+      "name":"Lynxaris",
+      "publisher":{"@id":"https://lynxaris.com/#org"},
+      "inLanguage":"en"
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

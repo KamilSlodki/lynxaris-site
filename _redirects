@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects. Sustituye al async redirects() de next.config.js,
+# que NO funciona en despliegue estatico (se ignora sin error de build).
+/pricing        /#access        301
+/demo-request   /#access        301
