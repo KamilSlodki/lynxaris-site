@@ -3,7 +3,12 @@
 <title>og:image source — not a page</title>
 <!-- Fuente reproducible de assets/og-image.png. Se renderiza a 1200x630 con
      Playwright y se guarda como PNG. No es una pagina del sitio: noindex aqui
-     y Disallow en robots.txt. -->
+     y Disallow en robots.txt.
+
+     NOTA: lleva un bloque <style> en linea, asi que la CSP de _headers
+     (style-src 'self', sin 'unsafe-inline') lo sirve SIN estilos en
+     produccion. Es correcto: se renderiza en local antes de publicar, no se
+     visita. Si algun dia hay que regenerarlo, hacerlo contra el servidor local. -->
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 html,body{margin:0;padding:0;width:1200px;height:630px;overflow:hidden}
