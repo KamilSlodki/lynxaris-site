@@ -1,9 +1,13 @@
 # Cloudflare Pages redirects. Sustituye al async redirects() de next.config.js,
 # que NO funciona en despliegue estatico (se ignora sin error de build).
-
-# www -> apex, en 301. El canonical ya resolvia la duplicidad, pero servir la
-# misma pagina en dos hosts reparte enlaces entre dos URLs sin necesidad.
-https://www.lynxaris.com/*  https://lynxaris.com/:splat  301
+#
+# ⚠️ SOLO RUTAS. Una regla con host absoluto en el ORIGEN
+# (`https://www.lynxaris.com/*`) tumbo el enrutado entero: verificado en vivo el
+# 2026-09-02, toda ruta inexistente pasaba a devolver 500 con cuerpo vacio y sin
+# las cabeceras de _headers — es decir, ni siquiera llegaba a servir 404.html.
+# El `www` -> apex (W-03) se hace con una Redirect Rule en el panel de
+# Cloudflare, no aqui. Central ya lo calificaba de limpieza, no de penalizacion:
+# el canonical resuelve la duplicidad.
 
 /pricing        /#access        301
 /demo-request   /#access        301
