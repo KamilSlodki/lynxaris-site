@@ -1,4 +1,9 @@
 # Cloudflare Pages redirects. Sustituye al async redirects() de next.config.js,
 # que NO funciona en despliegue estatico (se ignora sin error de build).
+
+# www -> apex, en 301. El canonical ya resolvia la duplicidad, pero servir la
+# misma pagina en dos hosts reparte enlaces entre dos URLs sin necesidad.
+https://www.lynxaris.com/*  https://lynxaris.com/:splat  301
+
 /pricing        /#access        301
 /demo-request   /#access        301

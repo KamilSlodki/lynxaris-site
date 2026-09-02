@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Lynxaris</title>
+<meta name="description" content="Who builds Lynxaris, why it exists, and the engineering rules it holds itself to. Written and maintained by Kamil Adrian Slodki, SatData Solutions, Valencia.">
+<link rel="canonical" href="https://lynxaris.com/about">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lynxaris.com/about">
+<meta property="og:site_name" content="Lynxaris">
+<meta property="og:title" content="About — Lynxaris">
+<meta property="og:description" content="Who builds Lynxaris, why it exists, and the engineering rules it holds itself to.">
+<meta property="og:image" content="https://lynxaris.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lynxaris.com/assets/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23071a1f'/><text x='16' y='23' font-size='19' font-family='monospace' fill='%2340c4d6' text-anchor='middle'>L</text></svg>">
+<link rel="preload" href="/assets/space-grotesk-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">LYNX<span>ARIS</span></a>
+    <nav class="top" aria-label="Primary">
+      <a href="/#evidence">Evidence</a>
+      <a href="/#sources" class="hide-s">Sources</a>
+      <a href="/security" class="hide-s">Security</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap doc">
+  <p class="kicker">About</p>
+  <h1>Built by one engineer, in the open about what it is.</h1>
+  <p class="meta">By Kamil Adrian Slodki · SatData Solutions, Valencia, Spain · Last reviewed 2 September 2026</p>
+
+  <p>
+    Lynxaris is a trade risk platform: it answers whether a shipment can proceed, and shows the
+    evidence behind the answer. It is developed by SatData Solutions, the trade name under which
+    I work as a sole trader in Valencia, Spain.
+  </p>
+
+  <h2>Why it exists</h2>
+  <p>
+    Sanctions screening, dual-use export control and route exposure are normally three products,
+    three vendors and three answers. The person who has to sign off on a shipment then reconciles
+    them by hand, under time pressure, and keeps no reproducible record of how they got there.
+  </p>
+  <p>
+    The interesting problem is not any one of those three checks — each is well understood on its
+    own. It is that they are the same decision. An entity, a commodity classification and a leg
+    through a strait either combine into "this can move" or they do not, and the reasoning has to
+    survive being read back months later by someone who was not in the room.
+  </p>
+
+  <h2>The rules it holds itself to</h2>
+  <p>
+    These are enforced in code and in the test suite, not stated as intentions:
+  </p>
+  <ul>
+    <li>A figure without a source, a capture timestamp and a method reference is not rendered at all.</li>
+    <li>A value that could not be measured is shown as unmeasured. It never degrades into a zero that reads as "no risk".</li>
+    <li>An assertion needs converging evidence from independent lineages; two restatements of the same article are one source.</li>
+    <li>A legal block outranks the arithmetic. No favourable scenario turns a blocked corridor green.</li>
+    <li>Provenance survives export, screenshot and presentation mode. There is no view that hides where a number came from.</li>
+  </ul>
+  <p>
+    The same discipline applies to this website. Every claim on it is either verifiable from a
+    public source linked on the page, or it is not made. That is why there are no customer logos,
+    no certification badges and no availability figures here.
+  </p>
+
+  <h2>Where it stands</h2>
+  <p>
+    The platform is built and in active development. It is not generally available, and there is
+    no open sign-up. Access is arranged case by case, so that the first users are people whose
+    actual decisions the system can be measured against.
+  </p>
+
+  <h2>Contact</h2>
+  <dl>
+    <dt>Email</dt><dd><a href="mailto:solutions.satdata@gmail.com">solutions.satdata@gmail.com</a></dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kamil-adrian-slodki/" rel="noopener">kamil-adrian-slodki</a></dd>
+    <dt>Location</dt><dd>Valencia, Spain (EU)</dd>
+  </dl>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>Lynxaris — Trade Risk Intelligence · by SatData Solutions</div>
+    <nav aria-label="Footer">
+      <a href="/about">About</a>
+      <a href="/security">Security</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+    <div class="mono">Valencia, Spain · EU</div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"AboutPage",
+  "url":"https://lynxaris.com/about",
+  "name":"About — Lynxaris",
+  "dateModified":"2026-09-02",
+  "publisher":{"@type":"Organization","name":"SatData Solutions","url":"https://lynxaris.com/"},
+  "author":{
+    "@type":"Person",
+    "name":"Kamil Adrian Slodki",
+    "jobTitle":"Founder and engineer",
+    "worksFor":{"@type":"Organization","name":"SatData Solutions"},
+    "sameAs":["https://www.linkedin.com/in/kamil-adrian-slodki/"]
+  }
+}
+</script>
+</body>
+</html>

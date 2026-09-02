@@ -1,0 +1,257 @@
+/* Lynxaris — sitio publico.
+ *
+ * CSS en ARCHIVO, no en linea: permite una CSP sin 'unsafe-inline' para estilo
+ * y ademas se cachea. Es el paquete 6 del plan de elevacion de Central (L-07).
+ *
+ * Disciplina de color (D4, regla dura):
+ *   --accent  -> marca, enlaces y foco. NUNCA estado de dato.
+ *   --risk    -> exclusivamente estado de riesgo real. Prohibido decorativo.
+ *   --line    -> solo separacion decorativa (1,74:1). Prohibido en controles.
+ *   --line-2  -> todo borde funcional (3,82:1, WCAG 1.4.11).
+ * Profundidad por trazo y luminosidad. Cero sombras: en canvas oscuro ensucian.
+ */
+
+/* ---------------------------------------------------------------- tipografia */
+/* Space Grotesk, SIL OFL 1.1 (assets/space-grotesk-OFL.txt). Self-hosted:
+ * la pagina mantiene su promesa de cero peticiones a terceros. Subset latino
+ * + acentos, variable 500-700, 18 KB. Solo para DISPLAY; el cuerpo sigue en el
+ * stack del sistema, que no cuesta un byte. */
+@font-face{
+  font-family:"Space Grotesk";
+  src:url("space-grotesk-subset.woff2") format("woff2");
+  font-weight:500 700;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  --canvas:#071a1f;
+  --raise:#0d262c;
+  --raise-2:#12333a;
+  --line:#20464f;
+  --line-2:#3a7d8c;          /* 3.82:1 sobre canvas · 3.38:1 sobre raise */
+  --text:#eaf3f5;
+  --text-2:#b3c9ce;
+  --text-3:#8aa5ac;
+  --accent:#40c4d6;          /* 8.57:1 */
+  --risk:#e8834a;            /* 6.61:1 */
+  --review:#e3c15c;          /* 10.24:1 — estado intermedio */
+  --clear:#7fb99a;           /* 7.91:1 — estado despejado */
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:"Space Grotesk",var(--sans);
+  --wrap:min(1200px,100% - 2.5rem);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--canvas);color:var(--text);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{width:var(--wrap);margin-inline:auto}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+::selection{background:rgba(64,196,214,.24);color:var(--text)}
+img,svg{max-width:100%}
+
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;font-weight:600}
+h1{font-size:clamp(2.4rem,6.2vw,4.2rem);letter-spacing:-.03em;max-width:15ch}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.02em}
+h3{font-size:1.15rem;letter-spacing:-.01em}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* Etiquetas: mono, versalitas, tracking abierto. El unico recurso "de sistema"
+ * que la pagina se permite, y por eso funciona. */
+.kicker,.lbl,.eyebrow{
+  font-family:var(--mono);font-size:.73rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--text-3);margin:0 0 .9rem;font-weight:500;
+}
+.eyebrow{margin-bottom:1.4rem}
+
+/* ---------------------------------------------------------------- skip link */
+.skip{position:absolute;left:-9999px;top:0;background:var(--raise-2);color:var(--text);
+  padding:.7rem 1.1rem;border:1px solid var(--line-2);border-radius:3px;z-index:20}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------------------------------------------------------------- header */
+header{border-bottom:1px solid var(--line);position:sticky;top:0;
+  background:rgba(7,26,31,.92);backdrop-filter:blur(8px);z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+.brand{font-family:var(--mono);font-size:1.05rem;font-weight:700;letter-spacing:.14em;
+  color:var(--text);text-decoration:none}
+.brand span{color:var(--accent)}
+nav.top{display:flex;gap:1.4rem;align-items:baseline}
+nav.top a{color:var(--text-2);text-decoration:none;font-size:.88rem}
+nav.top a:hover{color:var(--text)}
+@media(max-width:700px){nav.top a.hide-s{display:none}}
+
+/* ---------------------------------------------------------------- hero */
+/* Reticula asimetrica (D2): texto 5 col, instrumento 7 col. El titular deja de
+ * estar solo, que era el hallazgo P0 (L-02). */
+.hero{padding:7rem 0 6rem}
+.hero-grid{display:grid;gap:3.5rem;align-items:center}
+@media(min-width:940px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem}}
+.lede{font-size:clamp(1.08rem,2.2vw,1.32rem);color:var(--text-2);max-width:52ch;margin:1.7rem 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.4rem}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:4px;font-weight:600;
+  font-size:.95rem;text-decoration:none;border:1px solid var(--line-2)}
+.btn-1{background:var(--accent);color:#04161a;border-color:var(--accent)}
+.btn-2{color:var(--text)}
+.btn-2:hover{border-color:var(--accent)}
+.note{margin-top:1.2rem;font-size:.85rem;color:var(--text-3);max-width:46ch}
+
+/* ---------------------------------------------------------------- instrumento */
+.instrument{border:1px solid var(--line);border-radius:3px;background:var(--raise);overflow:hidden}
+.instrument figure{margin:0}
+.inst-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  padding:.75rem 1rem;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.inst-body{padding:1.1rem 1rem .4rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;padding:.85rem 1rem 1rem;
+  border-top:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:.45rem}
+.legend i{width:9px;height:9px;flex:none;display:inline-block}
+.i-clear{background:var(--clear);border-radius:50%}
+.i-review{background:var(--review);border-radius:50%}
+.i-risk{background:var(--risk);transform:rotate(45deg)}
+.chip{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .75rem;
+  border:1px solid var(--line-2);border-radius:3px;background:var(--raise-2);
+  font-family:var(--mono);font-size:.72rem;color:var(--text-2);letter-spacing:.02em}
+
+/* ---------------------------------------------------------------- ritmo (D7) */
+/* Aire variable, no 4.2rem uniforme. canvas = producto · raise = afirmacion. */
+.band{border-block:1px solid var(--line);background:var(--raise);padding:5.5rem 0}
+.s-flagship{padding:7rem 0 0}
+.s-sub{padding:4rem 0 7rem}
+.s-evidence{border-block:1px solid var(--line);background:var(--raise);padding:6rem 0}
+.s-sources{padding:4.5rem 0}
+.s-close{border-top:1px solid var(--line);background:var(--raise);padding:6rem 0}
+.band h2{max-width:26ch}
+.band p{color:var(--text-2);max-width:62ch;margin:1.1rem 0 0;font-size:1.05rem}
+.sub{color:var(--text-2);max-width:62ch;margin:1rem 0 0}
+
+/* ---------------------------------------------------------------- flagship */
+/* Una pieza dominante, no seis iguales (D2 / L-04). */
+.flagship{border:1px solid var(--line);border-radius:3px;background:var(--raise);
+  margin-top:2.6rem;display:grid}
+@media(min-width:900px){.flagship{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.flagship-main{padding:2.2rem}
+.flagship-side{padding:2.2rem;border-top:1px solid var(--line)}
+@media(min-width:900px){.flagship-side{border-top:0;border-left:1px solid var(--line)}}
+.flagship h3{font-size:1.5rem;letter-spacing:-.02em}
+.flagship p{color:var(--text-2);margin:.9rem 0 0}
+.cp-list{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:.55rem;
+  font-family:var(--mono);font-size:.82rem;color:var(--text-2)}
+.cp-list li{display:flex;justify-content:space-between;gap:1rem;
+  padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.cp-list li:last-child{border-bottom:0;padding-bottom:0}
+.cp-list b{color:var(--text);font-weight:500}
+
+.trio{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
+  border-top:0;border-radius:0 0 3px 3px;overflow:hidden}
+@media(min-width:820px){.trio{grid-template-columns:repeat(3,1fr)}}
+.cell{background:var(--raise);padding:1.7rem}
+.cell h3{font-size:1.05rem;margin-bottom:.5rem}
+.cell p{margin:0;color:var(--text-2);font-size:.95rem}
+.cell .lbl{display:block;margin-bottom:.7rem}
+
+/* ---------------------------------------------------------------- evidencia */
+/* El foso ENSEÑADO, no contado (L-03). */
+.strip{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:3px;overflow:hidden;margin-top:2.4rem}
+@media(min-width:860px){.strip{grid-template-columns:repeat(4,1fr)}}
+.strip>div{background:var(--canvas);padding:1.5rem}
+.strip .lbl{margin-bottom:.8rem}
+.strip p{margin:0;color:var(--text-2);font-size:.93rem}
+.strip .val{font-family:var(--mono);color:var(--text);font-size:.95rem;display:block;margin-bottom:.45rem}
+.strip .src{font-family:var(--mono);font-size:.75rem;color:var(--text-3);margin-top:.6rem;display:block}
+.verdict{border-left:2px solid var(--line-2)}
+.verdict .val{color:var(--clear)}
+
+ul.plain{list-style:none;padding:0;margin:1.8rem 0 0;display:grid;gap:.8rem;max-width:76ch}
+ul.plain li{padding-left:1.5rem;position:relative;color:var(--text-2)}
+ul.plain li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--line-2)}
+
+/* ---------------------------------------------------------------- fuentes */
+.src-group{margin-top:2.2rem}
+.src-group>h3{font-family:var(--mono);font-size:.73rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--text-3);font-weight:500;margin-bottom:.9rem}
+/* Reglas horizontales, no rejilla con relleno: con un numero impar de fuentes
+ * una rejilla deja una celda vacia pintada, y una celda vacia en la seccion de
+ * procedencia parece un dato que falta. */
+.src-list{list-style:none;padding:0;margin:0;display:grid;
+  border-top:1px solid var(--line)}
+@media(min-width:760px){.src-list{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+.src-list li{padding:.8rem .1rem;display:flex;justify-content:space-between;
+  gap:.4rem 1rem;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line)}
+.src-list a{text-decoration:none;font-size:.93rem}
+.src-list a:hover{text-decoration:underline}
+.src-list .lic{font-family:var(--mono);font-size:.71rem;color:var(--text-3)}
+
+/* ---------------------------------------------------------------- cierre */
+.close-grid{display:grid;gap:3rem}
+@media(min-width:900px){.close-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem}}
+.honest{border:1px solid var(--line-2);border-radius:3px;padding:1.8rem;background:var(--raise-2)}
+.honest h3{font-size:1.05rem;margin-bottom:.8rem}
+.honest p{margin:0;color:var(--text-2);font-size:.95rem}
+
+footer{border-top:1px solid var(--line);padding:2.6rem 0 3.4rem;color:var(--text-3);font-size:.86rem}
+.foot{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;align-items:baseline}
+.foot nav{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem}
+.foot a{color:var(--text-2);text-decoration:none}
+.foot a:hover{color:var(--accent);text-decoration:underline}
+
+/* ---------------------------------------------------------------- paginas de texto */
+.doc{padding:4.5rem 0 5rem;max-width:74ch}
+.doc h2{margin-top:2.8rem;font-size:clamp(1.3rem,2.6vw,1.6rem)}
+.doc h3{margin-top:1.8rem;font-size:1.05rem}
+.doc p,.doc li{color:var(--text-2)}
+.doc ul{padding-left:1.2rem;display:grid;gap:.5rem}
+.doc .meta{font-family:var(--mono);font-size:.78rem;color:var(--text-3);margin-top:1rem}
+.doc dl{display:grid;gap:.4rem 1.5rem;margin:1rem 0 0}
+@media(min-width:640px){.doc dl{grid-template-columns:max-content 1fr}}
+.doc dt{font-family:var(--mono);font-size:.78rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em}
+.doc dd{margin:0;color:var(--text-2)}
+
+/* ---------------------------------------------------------------- 404 */
+.nf{padding:7rem 0 8rem;max-width:60ch}
+.nf .code{font-family:var(--mono);font-size:.8rem;letter-spacing:.2em;color:var(--risk);margin-bottom:1.2rem}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------------------------------------------------------------- corredor (D5) */
+/* Geometria REAL, estado ILUSTRATIVO y declarado como tal en el chip.
+ * Costa: Natural Earth 1:110m (dominio publico), recortada a la ventana.
+ * Ruta: interpolacion great-circle, la misma que services/geo_interpolation.py
+ * usa en el producto — no una recta que mienta sobre la distancia.
+ * Chokepoints: los 9 canonicos (models/chokepoint.py), coords verificadas.
+ * Codificacion REDUNDANTE: forma + etiqueta + color. Funciona impreso en
+ * blanco y negro, que es la prueba de D1. */
+.corridor{display:block;width:100%;height:auto}
+.corridor .grat path{stroke:var(--line);stroke-width:.8;fill:none;opacity:.55}
+.corridor .land path{fill:#12373f;stroke:#33697a;stroke-width:.9;stroke-linejoin:round}
+.corridor .halo{fill:none;stroke:var(--line-2);stroke-width:6;opacity:.28;
+  stroke-linecap:round;stroke-linejoin:round}
+.corridor .route{fill:none;stroke:var(--text-2);stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.corridor .n-port{fill:var(--canvas);stroke:var(--text-2);stroke-width:2}
+.corridor .n-way{fill:var(--text-3);stroke:none}
+.corridor .n-clear{fill:var(--clear);stroke:var(--canvas);stroke-width:1.5}
+.corridor .n-review{fill:var(--review);stroke:var(--canvas);stroke-width:1.5}
+.corridor .n-risk{fill:var(--risk);stroke:var(--canvas);stroke-width:1.5}
+.corridor .ring{fill:none;stroke:var(--risk);stroke-width:1.2;opacity:.5}
+.corridor text{font-family:var(--mono);font-size:18px;paint-order:stroke;
+  stroke:#0a2026;stroke-width:3.5px;stroke-linejoin:round}
+.corridor .lb{fill:var(--text);letter-spacing:.02em}
+.corridor .lb-port{fill:var(--text-2)}
+.corridor .st{font-size:14.5px;letter-spacing:.12em}
+.corridor .st-clear{fill:var(--clear)}
+.corridor .st-review{fill:var(--review)}
+.corridor .st-risk{fill:var(--risk)}
+
+@media(max-width:620px){
+  .inst-head span:last-child{display:none}
+  .hero{padding:4rem 0 3.5rem}
+}

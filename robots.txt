@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /_og-source.html
 
 Sitemap: https://lynxaris.com/sitemap.xml

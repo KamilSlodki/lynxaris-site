@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security — Lynxaris</title>
+<meta name="description" content="How Lynxaris is built: authentication, tenant isolation, append-only audit trail, PII handling and data sourcing — and an explicit list of what is not claimed.">
+<link rel="canonical" href="https://lynxaris.com/security">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lynxaris.com/security">
+<meta property="og:site_name" content="Lynxaris">
+<meta property="og:title" content="Security — Lynxaris">
+<meta property="og:description" content="What is implemented, and an explicit list of what is not claimed.">
+<meta property="og:image" content="https://lynxaris.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lynxaris.com/assets/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23071a1f'/><text x='16' y='23' font-size='19' font-family='monospace' fill='%2340c4d6' text-anchor='middle'>L</text></svg>">
+<link rel="preload" href="/assets/space-grotesk-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">LYNX<span>ARIS</span></a>
+    <nav class="top" aria-label="Primary">
+      <a href="/#evidence">Evidence</a>
+      <a href="/#sources" class="hide-s">Sources</a>
+      <a href="/security" class="hide-s">Security</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap doc">
+  <p class="kicker">Security</p>
+  <h1>What is implemented — and what is not claimed.</h1>
+  <p class="meta">Last reviewed 2 September 2026 · SatData Solutions</p>
+
+  <p>
+    Most security pages in this category are a wall of badges. This one is a description of
+    mechanisms that exist in the codebase, followed by an explicit list of the things that are
+    commonly implied and are not true here.
+  </p>
+
+  <h2>Access control</h2>
+  <ul>
+    <li><strong>Authentication is mandatory on every product route.</strong> The API surface is closed by default: a route is reachable only if it declares its authentication dependency, and the web layer denies any path not on an explicit public allowlist.</li>
+    <li><strong>Two credential types, separated by purpose.</strong> Session tokens for people using the interface; API keys for programmatic access. They are not interchangeable.</li>
+    <li><strong>Five roles</strong> — owner, admin, analyst, viewer and machine — with authorisation checked per product tier, not only per route.</li>
+    <li><strong>Tenant isolation.</strong> Every query that touches customer data is scoped to the tenant, and exposure calculations are computed per tenant rather than globally.</li>
+  </ul>
+
+  <h2>Evidence and audit</h2>
+  <ul>
+    <li><strong>Append-only audit log.</strong> Decisions and the inputs behind them are written once; entries are not edited in place.</li>
+    <li><strong>Hash-verifiable evidence chain.</strong> An exported decision carries an integrity hash that can be checked against the stored record, so a brief shown in a meeting can be tied back to what the engine actually computed.</li>
+    <li><strong>Provenance is not optional.</strong> Source, capture timestamp and method reference travel with a figure through exports and presentation views. There is no mode that strips them.</li>
+  </ul>
+
+  <h2>Personal data</h2>
+  <ul>
+    <li><strong>Personal data is never written to application logs.</strong> Where an identifier has to appear for correlation, it is reduced to a short irreversible digest. This is enforced by a test that fails the build, not by convention.</li>
+    <li><strong>Screening inputs are processed to answer the question asked</strong> and are retained under the customer's own configuration, not indefinitely by default.</li>
+    <li>All timestamps are timezone-aware UTC, so an incident timeline reconstructs correctly across regions.</li>
+  </ul>
+
+  <h2>Data sourcing</h2>
+  <ul>
+    <li>Every dataset behind a decision is a public official source or a source explicitly cleared for commercial use. They are <a href="/#sources">listed by name with their licence</a>.</li>
+    <li>Licences that require attribution are attributed inside the product, not only on this site.</li>
+    <li>No scraped datasets of unclear provenance, and no personal data purchased from brokers.</li>
+  </ul>
+
+  <h2>Engineering controls</h2>
+  <ul>
+    <li><strong>Secret scanning blocks the commit and the build.</strong> It is a gate, not a warning: a detected credential stops the pipeline.</li>
+    <li><strong>Outbound certificate pinning</strong> is available for the connections that fetch official source data.</li>
+    <li>Changes run through an automated suite before merge, and the release notes record what was verified and what was not.</li>
+  </ul>
+
+  <h2>What is not claimed</h2>
+  <p>
+    Everything below is absent on purpose. If any of it becomes true, it will appear here with the
+    evidence attached and a date.
+  </p>
+  <ul>
+    <li>No SOC 2 report. No ISO 27001 certification. Neither has been started, and "ready" is not a certification.</li>
+    <li>No independent penetration test or third-party security audit has been performed.</li>
+    <li>No availability or uptime commitment, because nothing is measured against one yet.</li>
+    <li>No bug bounty programme. Reports are still welcome — see below.</li>
+    <li>The platform is not yet generally available, so none of the above is presented as an operating track record.</li>
+  </ul>
+
+  <h2>Reporting a vulnerability</h2>
+  <p>
+    Email <a href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20—%20security%20report">solutions.satdata@gmail.com</a>
+    with enough detail to reproduce. You will get a human answer. Please do not test against
+    third-party systems or attempt to access data that is not yours.
+  </p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>Lynxaris — Trade Risk Intelligence · by SatData Solutions</div>
+    <nav aria-label="Footer">
+      <a href="/about">About</a>
+      <a href="/security">Security</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+    <div class="mono">Valencia, Spain · EU</div>
+  </div>
+</footer>
+</body>
+</html>
