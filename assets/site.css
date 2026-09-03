@@ -78,14 +78,46 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
 /* ---------------------------------------------------------------- header */
 header{border-bottom:1px solid var(--line);position:sticky;top:0;
   background:rgba(7,26,31,.92);backdrop-filter:blur(8px);z-index:5}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
-.brand{font-family:var(--mono);font-size:1.05rem;font-weight:700;letter-spacing:.14em;
-  color:var(--text);text-decoration:none}
-.brand span{color:var(--accent)}
-nav.top{display:flex;gap:1.4rem;align-items:baseline}
+/* La marca manda en la barra y va CENTRADA. Antes era texto en monoespaciada a
+ * 1,05rem con "ARIS" en acento; ahora es el wordmark real, el mismo fichero que
+ * sirve la aplicacion, y a un tamano en el que se lee como marca y no como una
+ * firma. El acento sale de la cabecera, que ademas es lo que pide D4: el cian
+ * es para marca, enlaces y foco, y aqui no estaba senalando nada.
+ *
+ * El PNG es de 1110x128 y pesa 11 kB, no 126: como sobre fondo oscuro la tinta
+ * es blanca constante, solo el canal ALFA lleva informacion, asi que se aplano
+ * el RGB a blanco antes de comprimir. El alfa se verifico identico byte a byte
+ * contra el original. */
+.bar{display:flex;align-items:center;justify-content:center;padding:1.05rem 0}
+.brand{display:block;line-height:0;text-decoration:none}
+.brand img{display:block;height:32px;width:auto}
+@media(min-width:900px){.brand img{height:46px}}
+
+/* Los enlaces de seccion se despliegan DEBAJO al acercar el cursor.
+ *
+ * Tres decisiones que no son de estetica:
+ *  1. La fila es ABSOLUTA. Si creciera la barra, la pagina entera daria un salto
+ *     cada vez que el cursor la rozara.
+ *  2. `:focus-within` ademas de `:hover`: con solo hover estos enlaces serian
+ *     inalcanzables con teclado. Siguen en el arbol de accesibilidad (opacidad 0
+ *     no los saca), asi que al tabular hasta ellos la fila aparece sola.
+ *  3. `(hover: none)` la deja SIEMPRE visible y en el flujo. En una tableta no
+ *     hay cursor que pasar, y un menu que solo aparece al pasar el cursor es un
+ *     menu que ahi no existe. */
+.subnav{position:absolute;top:100%;left:0;right:0;opacity:0;pointer-events:none;
+  transition:opacity .18s ease;background:rgba(7,26,31,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header:hover .subnav,header:focus-within .subnav{opacity:1;pointer-events:auto}
+nav.top{display:flex;gap:1.4rem;align-items:baseline;padding:.65rem 0}
 nav.top a{color:var(--text-2);text-decoration:none;font-size:.88rem}
 nav.top a:hover{color:var(--text)}
 @media(max-width:700px){nav.top a.hide-s{display:none}}
+@media(hover:none){
+  .subnav{position:static;opacity:1;pointer-events:auto;background:none;
+    backdrop-filter:none;border-bottom:0}
+  nav.top{justify-content:center;padding:0 0 .8rem}
+}
+@media(prefers-reduced-motion:reduce){.subnav{transition-duration:.01ms}}
 
 /* ---------------------------------------------------------------- hero */
 /* Reticula asimetrica (D2): texto 5 col, instrumento 7 col. El titular deja de

@@ -78,6 +78,8 @@
     graticule: 'rgba(32,70,79,.55)', /* --line al 55%, igual que .corridor .grat */
     land: '#12373f',            /* identico a .corridor .land */
     landStroke: '#33697a',
+    landDot: '93, 168, 186',    /* punteado: la opacidad la pone la profundidad */
+    landDotStroke: 'rgba(51, 105, 122, 0.42)',
     routeHalo: 'rgba(58,125,140,.28)', /* identico a .corridor .halo */
     route: '#b3c9ce',           /* --text-2, igual que .corridor .route */
     node: '#8aa5ac'             /* --text-3, igual que .corridor .n-way */
@@ -94,7 +96,14 @@
     if (z < -0.02) return null;
     return {
       x: cam.radius * cosf * Math.sin(l),
-      y: -(cam.radius * (Math.cos(f0) * Math.sin(f) - Math.sin(f0) * cosf * Math.cos(l)))
+      y: -(cam.radius * (Math.cos(f0) * Math.sin(f) - Math.sin(f0) * cosf * Math.cos(l))),
+      /* z = coseno del angulo con el eje de camara. Lo usa el punteado para
+       * apagar y encoger los puntos hacia el limbo. Esta funcion NO lo
+       * devolvia, y como en JavaScript `undefined < 0.62` es false y
+       * `0.75 + 0.95 * undefined` es NaN, los puntos se dibujaban con radio NaN
+       * — que el canvas ignora EN SILENCIO. El globo salia sin un solo punto y
+       * sin un solo error en consola. */
+      z: z
     };
   }
 
@@ -134,6 +143,7 @@
   var still = reduced || coarse;   /* fotograma fijo: ni bucle ni deriva */
 
   var rings = null;                /* costa, cuando llegue */
+  var dots = null;                 /* puntos de tierra, cuando lleguen */
   var visible = false;
   var raf = 0;
   var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
@@ -224,8 +234,37 @@
     if (rings) {
       ctx.beginPath();
       for (var r = 0; r < rings.length; r++) ring(rings[r], cam, cx, cy);
-      ctx.fillStyle = INK.land; ctx.fill();
-      ctx.strokeStyle = INK.landStroke; ctx.lineWidth = 0.9; ctx.stroke();
+      if (dots) {
+        /* Punteado: se conserva el trazo de costa, fino y tenue, porque los
+         * puntos difuminan el contorno. Los puntos dan la textura; el trazo
+         * mantiene la forma exacta. Sin relleno. */
+        ctx.strokeStyle = INK.landDotStroke; ctx.lineWidth = 0.9; ctx.stroke();
+      } else {
+        ctx.fillStyle = INK.land; ctx.fill();
+        ctx.strokeStyle = INK.landStroke; ctx.lineWidth = 0.9; ctx.stroke();
+      }
+    }
+
+    if (dots) {
+      /* Tres pasadas por profundidad: la opacidad no puede variar dentro de un
+       * mismo fill(), y 2.960 fill() sueltos costarian mas que tres cambios de
+       * estado. z es el coseno del angulo con el eje de camara, asi que los
+       * puntos del limbo se apagan y se encogen solos. */
+      for (var bd = 0; bd < 3; bd++) {
+        var zMin = bd === 0 ? 0.62 : bd === 1 ? 0.3 : -0.02;
+        var zMax = bd === 0 ? 1.01 : bd === 1 ? 0.62 : 0.3;
+        ctx.fillStyle = 'rgba(' + INK.landDot + ', ' +
+          (bd === 0 ? 0.92 : bd === 1 ? 0.62 : 0.3) + ')';
+        ctx.beginPath();
+        for (var di = 0; di < dots.length; di += 2) {
+          var dp = project(dots[di], dots[di + 1], cam);
+          if (!dp || dp.z < zMin || dp.z >= zMax) continue;
+          var dr = 0.75 + 0.95 * dp.z;
+          ctx.moveTo(cx + dp.x + dr, cy + dp.y);
+          ctx.arc(cx + dp.x, cy + dp.y, dr, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      }
     }
 
     for (var i = 0; i < routePts.length; i++) {
@@ -298,6 +337,20 @@
         draw((window.performance && performance.now) ? performance.now() : Date.now());
       })
       .catch(function () { /* sin costa: esfera + rutas */ });
+
+    /* Los puntos van DESPUES de la costa: si esta segunda peticion falla queda
+     * el trazo, que es geometria completa y no una version degradada de nada.
+     * Vienen en decimas de grado (mitad de fichero) y se pasan a grados una vez
+     * aqui, no 60 veces por segundo dentro del bucle. */
+    fetch('/assets/land-dots-110m.json')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var g = new Float64Array(d.dots.length), k;
+        for (k = 0; k < d.dots.length; k++) g[k] = d.dots[k] / 10;
+        dots = g;
+        draw((window.performance && performance.now) ? performance.now() : Date.now());
+      })
+      .catch(function () { /* sin puntos: queda el trazo de costa */ });
   }
 
   if ('IntersectionObserver' in window) {
