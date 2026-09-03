@@ -210,6 +210,45 @@
     </div>
   </section>
 
+  <section class="wrap s-reach" id="reach">
+    <p class="kicker">Reach</p>
+    <h2>A corridor is only as open as the water it crosses.</h2>
+    <p class="sub">Routes are drawn with great-circle geometry — the same calculation the
+      platform runs server-side, not straight lines on a flat map. The chokepoints are marked
+      at the coordinates the risk model actually evaluates.</p>
+
+    <div class="instrument">
+      <div class="inst-head">
+        <span>Chokepoints the model evaluates</span>
+        <span>Orthographic projection</span>
+      </div>
+      <figure class="globe-figure">
+        <div class="globe-key">
+          <p class="k-title">Evaluated at their real coordinates</p>
+          <ul>
+            <li>Dover</li><li>Gibraltar</li><li>Bosphorus</li><li>Suez</li>
+            <li>Bab el-Mandeb</li><li>Hormuz</li><li>Malacca</li><li>Panama</li>
+            <li>Cape of Good Hope</li>
+          </ul>
+          <p class="k-note">A closure at any one of them moves the risk of every
+            corridor that transits it — which is why the platform models them
+            individually rather than as one average.</p>
+        </div>
+        <div class="inst-body globe-body">
+          <canvas id="reach-globe" role="img" aria-labelledby="globe-alt"></canvas>
+          <p id="globe-alt" class="vh">A globe centred on Europe, Africa and Asia. Trade routes
+            follow great-circle geometry from Rotterdam to Shanghai by way of Gibraltar, Suez,
+            Bab el-Mandeb and Malacca, with the alternative around the Cape of Good Hope drawn
+            as a dashed line, plus transatlantic, transpacific and Gulf routes. The chokepoints
+            are marked at their real coordinates and named in the list beside it.</p>
+        </div>
+        <figcaption class="legend">
+          <span class="chip">Illustrative route selection · real geometry · Natural Earth 110m</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="wrap s-sources" id="sources">
     <p class="kicker">Provenance</p>
     <h2>Where the data comes from.</h2>
@@ -350,5 +389,6 @@
 }
 </script>
 
+<script src="/assets/globe.js" defer></script>
 </body>
 </html>

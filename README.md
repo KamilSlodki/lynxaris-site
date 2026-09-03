@@ -18,6 +18,8 @@ páginas, un generador solo añade dependencias y fricción, y el HTML plano da 
 | `about.html` · `security.html` · `privacy.html` · `terms.html` | Institucionales. Cloudflare Pages las sirve sin extensión (`/about`) |
 | `404.html` | Página de error. Pages la sirve con **código 404 real** |
 | `assets/site.css` | Todo el CSS. En archivo, no en línea: permite CSP sin `'unsafe-inline'` y se cachea |
+| `assets/globe.js` | El globo de la sección **Reach**. JS vanilla, sin build, mismo origen (la CSP no admite `'unsafe-inline'`) |
+| `assets/land-110m.json` | Geometría de costa del globo (62 KB, Natural Earth 1:110m, dominio público). **Diferida**: solo se descarga al acercarse la sección |
 | `assets/space-grotesk-subset.woff2` | Tipografía de titular, self-hosted (SIL OFL 1.1, licencia junto al archivo) |
 | `assets/og-image.png` | Tarjeta 1200×630 para LinkedIn y compartidos |
 | `_og-source.html` | **Fuente reproducible** de la og:image. `noindex` + `Disallow` |
@@ -59,6 +61,31 @@ El SVG del hero **no está dibujado a mano**: se deriva de los datos reales del 
   marítima que cruza Francia destruye la credibilidad del único gráfico de la página.
 - **Lo ilustrativo es el ESTADO**, no la geografía, y se declara en un chip visible. Es el mismo
   contrato de honestidad que rige el globo de la aplicación.
+
+## El globo de la sección Reach
+
+Portado del hero de la aplicación (`sanctionverify-frontend/lib/globe/projection.ts` +
+`components/landing/HeroGlobe.tsx`) a JS vanilla. **No se importa el componente React**: este
+sitio no tiene build, no llama a terceros y su CSP no admite `'unsafe-inline'`.
+
+- **El hero no se toca.** La pieza del corredor sigue siendo la primera lectura: responde al H1
+  («decide y muestra por qué») mejor que un planeta, que dice «somos globales». El globo entra
+  donde un planeta sí dice algo: el alcance.
+- **Tinta**: los tokens de `site.css`, no la paleta navy de la app. `--accent` **no aparece**:
+  D4 lo reserva para marca, enlaces y foco.
+- **No pinta estado de ningún corredor.** Un estado sin fecha ni fuente no se publica. Y
+  **enumera en vez de contar**, para no romper el guard «sin cifra de corredores/chokepoints».
+- **Rendimiento**: presupuesto de rasterizado por área (ADR-0068 del proyecto), bucle parado
+  fuera de viewport, con la pestaña oculta, en táctil y con `prefers-reduced-motion`.
+
+**Verificación por efecto** (las promesas de arriba son comportamiento, no código legible):
+
+```bash
+# desde sanctionverify-frontend/ — el arnés vive ahí porque ESM resuelve los
+# imports desde la carpeta del fichero y este repo no tiene node_modules
+(cd ../../github/lynxaris-site && python -m http.server 8099) &
+node tests/e2e/verify-lynxaris-globe.mjs      # 5/5, exit 0
+```
 
 ## Reglas de contenido (no negociables)
 

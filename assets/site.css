@@ -255,3 +255,41 @@ footer{border-top:1px solid var(--line);padding:2.6rem 0 3.4rem;color:var(--text
   .inst-head span:last-child{display:none}
   .hero{padding:4rem 0 3.5rem}
 }
+
+/* ---------------------------------------------------------------- alcance (globo) */
+/* Portado del hero de la aplicacion (canvas 2D, motor propio: assets/globe.js).
+ * La tinta la pone el JS con estos mismos tokens — el globo es hermano de la
+ * pieza del corredor, no un injerto de otra paleta.
+ * Sin JS el canvas queda vacio, asi que el contenedor lleva su propio fondo:
+ * un hueco negro se lee como error; un panel oscuro, como panel. */
+.s-reach{padding-block:clamp(3rem,7vw,5.5rem)}
+.s-reach .sub{max-width:62ch;color:var(--text-2);margin:.9rem 0 1.8rem}
+/* Retícula del panel: la lista manda a la izquierda y el globo ocupa el resto.
+ * Centrar el planeta en un panel de 1200px dejaba dos huecos muertos a los
+ * lados; un instrumento no tiene huecos, tiene lectura. */
+.globe-figure{margin:0;display:grid;grid-template-columns:minmax(200px,15rem) 1fr}
+.globe-figure .legend{grid-column:1/-1}
+.globe-key{border-right:1px solid var(--line);padding:1.1rem 1.2rem}
+.globe-key .k-title{margin:0 0 .7rem;font-family:var(--mono);font-size:.72rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.globe-key ul{margin:0;padding:0;list-style:none;font-family:var(--mono);
+  font-size:.84rem;color:var(--text-2);line-height:1.9}
+.globe-key li{padding-left:.9rem;position:relative}
+.globe-key li::before{content:"";position:absolute;left:0;top:.62em;
+  width:5px;height:5px;background:var(--text-3);border-radius:50%}
+.globe-key .k-note{margin:1.1rem 0 0;font-size:.86rem;line-height:1.6;color:var(--text-3)}
+.globe-body{padding:0;background:
+  radial-gradient(circle at 50% 50%,#0d262c 0%,#08191f 62%,var(--raise) 100%)}
+#reach-globe{display:block;width:100%;height:clamp(320px,38vw,440px)}
+@media(max-width:760px){
+  .globe-figure{grid-template-columns:1fr}
+  .globe-key{border-right:0;border-bottom:1px solid var(--line)}
+  .globe-key ul{columns:2;column-gap:1.2rem}
+  .globe-key li{break-inside:avoid}
+}
+
+/* Alternativa textual real para el canvas: la lee el lector de pantalla, no
+ * ocupa pixel. `clip-path` en vez de `display:none`, que la ocultaria tambien
+ * al arbol de accesibilidad. */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;border:0}
