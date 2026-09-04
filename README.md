@@ -29,6 +29,60 @@ páginas, un generador solo añade dependencias y fricción, y el HTML plano da 
 | `_redirects` | Redirects de Cloudflare Pages (incluye `www` → apex). **Aquí**, no en config de framework |
 | `_headers` | Cabeceras de seguridad, CSP y HSTS |
 
+## Medición y datos de campo
+
+Hasta el 2026-09-04 este sitio se medía en laboratorio y se llamaba «p75» al
+resultado. Un p75 es un percentil de una población de visitantes; una corrida en
+el portátil de quien programa no lo es. Hoy hay dos escalones:
+
+| Herramienta (repo de la app) | Qué mide | Qué NO es |
+|---|---|---|
+| `scripts/perf/field-vitals.mjs` | LCP, INP, CLS y TTFB **contra este dominio**: DNS, TLS, CDN y HTML reales | No es RUM: sigue siendo una máquina, no una población |
+| `scripts/perf/check-field-beacon.mjs` | Si hay analítica de campo activa, y si la CSP tiene permisos sin usar | — |
+
+Medido el 2026-09-04 contra `lynxaris.com`, móvil 390×844:
+
+| | sin freno | CPU ×4 |
+|---|---|---|
+| TTFB | 71 ms | 58 ms |
+| LCP | 240 ms | 584 ms |
+| INP | 32 ms | 24 ms |
+| CLS | 0 | 0 |
+
+Presupuestos del estudio externo (más estrictos que los «buenos» de Google a
+propósito): LCP ≤ 2.000 ms · INP ≤ 150 ms · CLS ≤ 0,05 · TTFB ≤ 500 ms. **Todos
+se cumplen con margen, también frenado.**
+
+> ⚠️ La primera versión del medidor daba TTFB 2.918 ms y LCP 3.192 ms contra un
+> sitio que con `curl` responde en 130 ms. La causa era la primera resolución DNS
+> de un contexto nuevo de Chromium en esa máquina (~2 s), el mismo DNS
+> intermitente que hace fallar a veces el runbook de Central. El script calienta
+> antes de medir y ahora imprime el desglose DNS/TCP/espera, para que un TTFB
+> alto se pueda atribuir en vez de culpar al servidor.
+
+### 🔴 Pendiente del owner: el permiso de CSP que nadie usa
+
+`_headers` autoriza `https://static.cloudflareinsights.com` en `script-src` y
+`https://cloudflareinsights.com` en `connect-src` desde el commit `8836c34`
+(2026-09-02), **sin razón declarada y sin que nada lo use**. Un permiso de CSP
+abierto y sin uso es superficie regalada. Solo caben dos finales:
+
+- **(a) Activar Cloudflare Web Analytics** — panel de Cloudflare → el dominio →
+  *Analytics & Logs* → *Web Analytics*. ~2 minutos, 0 €, sin cookies y sin
+  identificadores por visitante, así que no exige banner de consentimiento. En
+  modo automático el beacon se inyecta en el edge y **no hay que tocar el HTML
+  ni este repositorio**. Es la única vía a un p75 de verdad sin pagar.
+- **(b) Retirar el permiso** de `_headers`.
+
+Lo vigila `scripts/perf/check-field-beacon.mjs`, que **da exit 1** mientras siga
+abierto sin usar: no es un aviso que se pueda olvidar, falla.
+
+> El comentario que explica esto vivió unos minutos dentro de `_headers` y se
+> sacó a propósito: un error de parseo en ese fichero deja el sitio **sin CSP y
+> sin HSTS**, y aquí ya hubo un incidente por editarlo (la regla `www → apex`
+> con host absoluto tumbó el enrutado y devolvió 500 en toda ruta inexistente).
+> La documentación va donde no puede romper producción.
+
 ## Despliegue
 
 Cloudflare Pages, cuenta del owner. Coste 0 €.
