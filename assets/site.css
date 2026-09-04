@@ -122,9 +122,31 @@ nav.top a:hover{color:var(--text)}
 /* ---------------------------------------------------------------- hero */
 /* Reticula asimetrica (D2): texto 5 col, instrumento 7 col. El titular deja de
  * estar solo, que era el hallazgo P0 (L-02). */
-.hero{padding:7rem 0 6rem}
+/* El globo va A SANGRE detras del hero, y el texto se apoya en el: es la
+ * composicion de la aplicacion, traida aqui por decision del owner. El planeta
+ * manda; el texto ocupa la columna izquierda.
+ *
+ * `hero-stage` es absoluto y el hero NO cambia de altura por su culpa: si el
+ * canvas ocupara sitio en el flujo, todo lo de abajo se movería al montarse.
+ * `min-height` con `svh` y no `vh`: en movil la barra del navegador cambia de
+ * alto y `vh` deja un salto al hacer scroll. */
+.hero{position:relative;padding:6rem 0 5rem;min-height:min(88svh,860px);
+  display:flex;align-items:center;overflow:hidden}
+.hero-inner{width:var(--wrap);margin-inline:auto}
+.hero-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero-stage canvas{display:block;width:100%;height:100%}
+
+/* Velo direccional. El globo esta centrado, asi que la columna de texto cae
+ * SOBRE la esfera y sin esto el titular competiria con el campo de puntos. Se
+ * apoya en que los puntos del limbo ya se pintan al 30%: el borde es la zona
+ * naturalmente mas oscura. */
+.hero-veil{position:absolute;inset:0;
+  background:linear-gradient(to right,
+    rgba(7,26,31,.90) 0%, rgba(7,26,31,.74) 32%, rgba(7,26,31,.36) 62%, transparent 100%)}
+.hero-inner,.hero .hero-grid{position:relative;z-index:1}
 .hero-grid{display:grid;gap:3.5rem;align-items:center}
-@media(min-width:940px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem}}
+@media(min-width:940px){.hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem}}
+
 .lede{font-size:clamp(1.08rem,2.2vw,1.32rem);color:var(--text-2);max-width:52ch;margin:1.7rem 0 0}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.4rem}
 .btn{display:inline-block;padding:.8rem 1.5rem;border-radius:4px;font-weight:600;
@@ -312,7 +334,9 @@ footer{border-top:1px solid var(--line);padding:2.6rem 0 3.4rem;color:var(--text
 .globe-key .k-note{margin:1.1rem 0 0;font-size:.86rem;line-height:1.6;color:var(--text-3)}
 .globe-body{padding:0;background:
   radial-gradient(circle at 50% 50%,#0d262c 0%,#08191f 62%,var(--raise) 100%)}
-#reach-globe{display:block;width:100%;height:clamp(320px,38vw,440px)}
+/* El canvas se movio al hero (`.hero-stage canvas`). Esta regla se queda
+ * vacia a proposito NO: se retira, para que no quede CSS apuntando a un sitio
+ * donde el elemento ya no esta. */
 @media(max-width:760px){
   .globe-figure{grid-template-columns:1fr}
   .globe-key{border-right:0;border-bottom:1px solid var(--line)}
