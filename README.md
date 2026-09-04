@@ -18,8 +18,10 @@ páginas, un generador solo añade dependencias y fricción, y el HTML plano da 
 | `about.html` · `security.html` · `privacy.html` · `terms.html` | Institucionales. Cloudflare Pages las sirve sin extensión (`/about`) |
 | `404.html` | Página de error. Pages la sirve con **código 404 real** |
 | `assets/site.css` | Todo el CSS. En archivo, no en línea: permite CSP sin `'unsafe-inline'` y se cachea |
-| `assets/globe.js` | El globo de la sección **Reach**. JS vanilla, sin build, mismo origen (la CSP no admite `'unsafe-inline'`) |
-| `assets/land-110m.json` | Geometría de costa del globo (62 KB, Natural Earth 1:110m, dominio público). **Diferida**: solo se descarga al acercarse la sección |
+| `assets/globe.js` | El globo del **hero**, a sangre. JS vanilla, sin build, mismo origen (la CSP no admite `'unsafe-inline'`) |
+| `assets/land-110m.json` | Geometría de costa del globo (62 KB, Natural Earth 1:110m, dominio público) |
+| `assets/land-dots-110m.json` | Retícula de 2.960 puntos de tierra muestreada sobre esa misma costa (26 KB). Generada por `scripts/globe/build-land-dots.mjs` en el repo de la aplicación |
+| `assets/lynxaris-wordmark.png` | Wordmark, tinta blanca, 1110×128 (11 KB: el RGB es constante, solo el alfa lleva información) |
 | `assets/space-grotesk-subset.woff2` | Tipografía de titular, self-hosted (SIL OFL 1.1, licencia junto al archivo) |
 | `assets/og-image.png` | Tarjeta 1200×630 para LinkedIn y compartidos |
 | `_og-source.html` | **Fuente reproducible** de la og:image. `noindex` + `Disallow` |

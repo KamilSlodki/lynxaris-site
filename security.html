@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security — Lynxaris</title>
-<meta name="description" content="How Lynxaris is built: authentication, tenant isolation, append-only audit trail, PII handling and data sourcing — and an explicit list of what is not claimed.">
+<title>Security · Lynxaris</title>
+<meta name="description" content="How Lynxaris is built: authentication, tenant isolation, append-only audit trail, PII handling and data sourcing, and an explicit list of what is not claimed.">
 <link rel="canonical" href="https://lynxaris.com/security">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://lynxaris.com/security">
 <meta property="og:site_name" content="Lynxaris">
-<meta property="og:title" content="Security — Lynxaris">
+<meta property="og:title" content="Security · Lynxaris">
 <meta property="og:description" content="What is implemented, and an explicit list of what is not claimed.">
 <meta property="og:image" content="https://lynxaris.com/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
 <main id="main">
 <div class="wrap doc">
   <p class="kicker">Security</p>
-  <h1>What is implemented — and what is not claimed.</h1>
+  <h1>What is implemented, and what is not claimed.</h1>
   <p class="meta">Last reviewed 2 September 2026 · SatData Solutions</p>
 
   <p>
@@ -54,7 +54,7 @@
   <ul>
     <li><strong>Authentication is mandatory on every product route.</strong> The API surface is closed by default: a route is reachable only if it declares its authentication dependency, and the web layer denies any path not on an explicit public allowlist.</li>
     <li><strong>Two credential types, separated by purpose.</strong> Session tokens for people using the interface; API keys for programmatic access. They are not interchangeable.</li>
-    <li><strong>Five roles</strong> — owner, admin, analyst, viewer and machine — with authorisation checked per product tier, not only per route.</li>
+    <li><strong>Five roles</strong> (owner, admin, analyst, viewer and machine) with authorisation checked per product tier, not only per route.</li>
     <li><strong>Tenant isolation.</strong> Every query that touches customer data is scoped to the tenant, and exposure calculations are computed per tenant rather than globally.</li>
   </ul>
 
@@ -95,7 +95,7 @@
     <li>No SOC 2 report. No ISO 27001 certification. Neither has been started, and "ready" is not a certification.</li>
     <li>No independent penetration test or third-party security audit has been performed.</li>
     <li>No availability or uptime commitment, because nothing is measured against one yet.</li>
-    <li>No bug bounty programme. Reports are still welcome — see below.</li>
+    <li>No bug bounty programme. Reports are still welcome: see below.</li>
     <li>The platform is not yet generally available, so none of the above is presented as an operating track record.</li>
   </ul>
 
@@ -110,7 +110,7 @@
 
 <footer>
   <div class="wrap foot">
-    <div>Lynxaris — Trade Risk Intelligence · by SatData Solutions</div>
+    <div>Lynxaris: Trade Risk Intelligence · by SatData Solutions</div>
     <nav aria-label="Footer">
       <a href="/about">About</a>
       <a href="/security">Security</a>
