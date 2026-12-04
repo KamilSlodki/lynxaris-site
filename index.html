@@ -22,7 +22,7 @@
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23071a1f'/><text x='16' y='23' font-size='19' font-family='monospace' fill='%2340c4d6' text-anchor='middle'>L</text></svg>">
 <link rel="preload" href="/assets/space-grotesk-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20260904">
+<link rel="stylesheet" href="/assets/site.css?v=20261204">
 </head>
 <body>
 
@@ -37,10 +37,12 @@
   </div>
   <div class="subnav">
     <nav class="wrap top" aria-label="Primary">
-      <a href="#evidence">Evidence</a>
+      <a href="#decides">How it decides</a>
+      <a href="#questions" class="hide-s">Questions</a>
       <a href="#sources" class="hide-s">Sources</a>
       <a href="/security" class="hide-s">Security</a>
-      <a href="/about">About</a>
+      <a href="/about" class="hide-s">About</a>
+      <a href="#access" class="nav-cta">Request access</a>
     </nav>
   </div>
 </header>
@@ -112,8 +114,9 @@
         <h3>Route intelligence</h3>
         <p>
           Maritime corridors and chokepoints, with geopolitical events mapped to the legs they
-          actually affect, not to a country-wide colour. Routes follow great-circle geometry, so
-          a distance on screen is a distance at sea. Where geometry is unknown, it is declared;
+          actually affect, not to a country-wide colour. Sea corridors are traced through the passages
+          ships use and checked against the coastline, so a route never crosses land. Where geometry
+          is only approximate, it is declared;
           where a corridor is legally blocked, arithmetic does not override the block.
         </p>
         <p>
@@ -142,7 +145,7 @@
       <div class="cell">
         <span class="lbl">Entities</span>
         <h3>Sanctions screening</h3>
-        <p>Screening against official public sources (OFAC, UN, EU, UK and Canada) with fuzzy and phonetic matching for transliterated names, and auditable reason codes behind every match.</p>
+        <p>Screening against official public lists (OFAC, EU, UK and UN), matching every published alias and transliterated names word by word, with an auditable reason code behind every match.</p>
       </div>
       <div class="cell">
         <span class="lbl">Goods</span>
@@ -157,9 +160,46 @@
     </div>
   </section>
 
+  <section class="wrap s-decides" id="decides">
+    <p class="kicker">From operation to record</p>
+    <h2>One operation in, one record you can defend.</h2>
+    <p class="sub">
+      A check is an operation, not a name: who is involved, what the goods are and where they
+      travel. Each step below is a part of the product that exists today.
+    </p>
+    <div class="decides-grid">
+      <ol class="steps">
+        <li><b>Submit</b><p>Shipper, consignee and end user, the HS code, origin, destination and
+          route. Through the API or the workspace.</p></li>
+        <li><b>Evaluate</b><p>Parties against the OFAC, EU, UK and UN lists. Goods against EU Annex I
+          and active trade measures. The route leg by leg, through the chokepoints it crosses.</p></li>
+        <li><b>Decide</b><p>CLEAR, REVIEW or BLOCK, with the reason codes that produced it. Only a
+          legal reason blocks. What could not be checked is REVIEW, never CLEAR.</p></li>
+        <li><b>Defend</b><p>Stored with the request, the list versions and the ruleset, and hashed.
+          A case is closed by a recorded decision, and when the rules require it, a second
+          reviewer who is not its author. A decision under watch is re-checked when a list it
+          depends on changes.</p></li>
+      </ol>
+      <figure class="record" aria-labelledby="rec-cap">
+        <div class="rec-head"><span>Decision record</span><span>Illustrative values</span></div>
+        <dl>
+          <dt>verdict</dt><dd class="v-review">REVIEW</dd>
+          <dt>reasons</dt><dd>PARTY_FLAG:<wbr>consignee<br>ROUTE_MEDIUM<br>GOODS_NOT_EVALUATED:<wbr>export_control</dd>
+          <dt>risk_band</dt><dd>MEDIUM</dd>
+          <dt>dataset_versions</dt><dd>ofac_sdn · eu · uk · un, one version each</dd>
+          <dt>ruleset_version</dt><dd>2026-12-02.4</dd>
+          <dt>integrity_hash</dt><dd>sha-256 of the stored record</dd>
+          <dt>case</dt><dd>open · second reviewer required</dd>
+        </dl>
+        <figcaption id="rec-cap">Field names and reason codes as the product stores them. The
+          values are an example, not a customer record.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="s-evidence" id="how">
     <div class="wrap">
-      <p class="kicker">Worked example</p>
+      <p class="kicker">Worked example · illustrative</p>
       <h2>It does not score in silence.</h2>
       <p class="sub">
         An assertion needs converging evidence from independent lineages. Two restatements of the
@@ -183,12 +223,12 @@
           <span class="lbl">Lineage 2</span>
           <span class="val">Corporate registry</span>
           <p>The ownership chain that carries the designation across to the counterparty.</p>
-          <span class="src">GLEIF LEI relationship records</span>
+          <span class="src">GLEIF LEI relationship records · not loaded today</span>
         </div>
         <div class="verdict">
           <span class="lbl">Verdict</span>
           <span class="val">Converging · REVIEW</span>
-          <p>Two independent lineages agree, so the call stands. Had one been missing, the answer would be "not established", never a quiet zero.</p>
+          <p>When both lineages agree, the call stands. Today the ownership lineage is not loaded, so the product answers "not established", never a quiet zero.</p>
         </div>
       </div>
 
@@ -204,9 +244,9 @@
   <section class="wrap s-reach" id="reach">
     <p class="kicker">Reach</p>
     <h2>A corridor is only as open as the water it crosses.</h2>
-    <p class="sub">Routes are drawn with great-circle geometry: the same calculation the
-      platform runs server-side, not straight lines on a flat map. The chokepoints are marked
-      at the coordinates the risk model actually evaluates.</p>
+    <p class="sub">In the product, sea corridors follow the passages ships actually use and are
+      checked against the coastline. The drawing below is simpler; its chokepoints are the
+      coordinates the risk model evaluates.</p>
 
       <div class="instrument">
         <div class="inst-head">
@@ -246,8 +286,8 @@
     <h2>Where the data comes from.</h2>
     <p class="sub">
       There are no customer logos to show yet. What can be shown is every dataset behind a
-      decision, by name, with its licence and its official link. Only sources actually integrated
-      and cleared for commercial use are listed.
+      decision, by name, with its licence and its official link. Each has a connector in the
+      product and is cleared for commercial use. Those that deliver no data today are marked as such.
     </p>
 
     <div class="src-group">
@@ -257,7 +297,7 @@
         <li><a href="https://scsanctions.un.org" rel="noopener">UN Security Council Consolidated List</a><span class="lic">UN: free public use</span></li>
         <li><a href="https://webgate.ec.europa.eu/fsd/fsf" rel="noopener">EU Financial Sanctions Files (FSF)</a><span class="lic">© EU, Decision 2011/833/EU</span></li>
         <li><a href="https://sanctionslist.fcdo.gov.uk" rel="noopener">UK OFSI/FCDO Consolidated List</a><span class="lic">UK Open Government Licence v3.0</span></li>
-        <li><a href="https://www.international.gc.ca" rel="noopener">Canada Consolidated Autonomous Sanctions (SEMA)</a><span class="lic">Open Government Licence: Canada</span></li>
+        <li><a href="https://www.international.gc.ca" rel="noopener">Canada Consolidated Autonomous Sanctions (SEMA)</a><span class="lic">Open Government Licence: Canada</span><span class="st">connector built · no data today</span></li>
       </ul>
     </div>
 
@@ -278,8 +318,8 @@
       <ul class="src-list">
         <li><a href="https://aisstream.io" rel="noopener">AISStream.io live AIS</a><span class="lic">AISStream.io ToS: public AIS data</span></li>
         <li><a href="https://www.barentswatch.no" rel="noopener">BarentsWatch / Kystverket Arctic AIS</a><span class="lic">NLOD: attribution required</span></li>
-        <li><a href="https://msi.nga.mil" rel="noopener">NGA MSI Broadcast Warnings</a><span class="lic">US Government public domain</span></li>
-        <li><a href="https://www.maritime.dot.gov" rel="noopener">US MARAD maritime advisories</a><span class="lic">US Government public domain</span></li>
+        <li><a href="https://msi.nga.mil" rel="noopener">NGA MSI Broadcast Warnings</a><span class="lic">US Government public domain</span><span class="st">connector built · no data today</span></li>
+        <li><a href="https://www.maritime.dot.gov" rel="noopener">US MARAD maritime advisories</a><span class="lic">US Government public domain</span><span class="st">connector built · no data today</span></li>
         <li><a href="https://portwatch.imf.org" rel="noopener">IMF PortWatch open data</a><span class="lic">IMF PortWatch: attribution required</span></li>
       </ul>
     </div>
@@ -299,10 +339,42 @@
     <div class="src-group">
       <h3>Corporate &amp; open intelligence</h3>
       <ul class="src-list">
-        <li><a href="https://www.gleif.org" rel="noopener">GLEIF LEI / relationship records</a><span class="lic">CC0 1.0 (GLEIF)</span></li>
-        <li><a href="https://www.gdeltproject.org" rel="noopener">GDELT DOC 2.0 events</a><span class="lic">GDELT: free / open</span></li>
+        <li><a href="https://www.gleif.org" rel="noopener">GLEIF LEI / relationship records</a><span class="lic">CC0 1.0 (GLEIF)</span><span class="st">connector built · no data today</span></li>
+        <li><a href="https://www.gdeltproject.org" rel="noopener">GDELT 2.0 Events</a><span class="lic">GDELT: free / open</span></li>
       </ul>
     </div>
+  </section>
+
+  <section class="wrap s-questions" id="questions">
+    <p class="kicker">For the reviewer</p>
+    <h2>What a compliance reviewer asks first.</h2>
+    <dl class="qa">
+      <div><dt>What does it cover?</dt>
+        <dd>Sanctions: OFAC SDN, EU Financial Sanctions Files, the UK consolidated list and the UN
+        Security Council list. Goods: EU Annex I of Regulation 2021/821 with its TARIC
+        correlation, and US and EU trade measures. Routes: sea, air, rail and road corridors, and
+        the nine maritime chokepoints listed above.</dd></div>
+      <div><dt>How fresh is the data?</dt>
+        <dd>Lists are ingested daily and their freshness is checked one list at a time, so a list
+        that stops updating is flagged on its own instead of hiding behind the newest one. Hazard
+        and event feeds are read every two hours. Every figure on screen carries its as_of.</dd></div>
+      <div><dt>How are the hard cases handled?</dt>
+        <dd>Every alias a list publishes is matched. Names are transliterated to Latin script and
+        compared word by word, so punctuation and word order do not move the score. An entry
+        leaves the match set when it leaves the list.</dd></div>
+      <div><dt>What does the system decide, and what does a person decide?</dt>
+        <dd>The system proposes CLEAR, REVIEW or BLOCK and shows why. A person closes the case by
+        recording a decision; a decision that needs four eyes cannot be approved by its author, and
+        read-only roles cannot change a case.</dd></div>
+      <div><dt>Can a decision be reproduced months later?</dt>
+        <dd>Yes. It is stored with its request, the matches, the list versions, the ruleset version
+        and an integrity hash, and it exports as an evidence PDF with its digest.</dd></div>
+      <div><dt>What does it not do?</dt>
+        <dd>It is not legal advice and not a licence determination. Corporate ownership records are
+        not loaded today, so exposure through ownership comes back as not established, never as
+        clear. Official maritime security notices are not arriving; press reports near a route are
+        labelled as press and do not move the score. It is not yet in production.</dd></div>
+    </dl>
   </section>
 
   <section class="s-close" id="access">
