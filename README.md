@@ -118,7 +118,21 @@ El SVG del hero **no está dibujado a mano**: se deriva de los datos reales del 
 - **Lo ilustrativo es el ESTADO**, no la geografía, y se declara en un chip visible. Es el mismo
   contrato de honestidad que rige el globo de la aplicación.
 
-## El globo de la sección Reach
+## El mapa de la red (`assets/network.svg`, 04/12)
+
+**Generado, no dibujado**: `Sanctionverify/scripts/geo/build_site_network.py` lee los corredores del
+producto (`get_all_corridors` + `build_geojson_linestring`, lo que sirve `/v1/routes/corridors`), los nueve
+chokepoints canónicos y la tierra de `land-dots-110m.json`, en proyección Equal Earth. El trazado por pasos
+reales (`reference`, ADR-0083) va sólido; la aproximación entre nodos (`strategic`), más tenue, y la leyenda
+lo dice. **No pinta estado**. Debajo, la misma red como texto (`<details>`), generada de los mismos datos.
+Regenerar tras cambiar corredores:
+
+```bash
+cd Sanctionverify/sanctionverify-api
+PYTHONPATH=. ../venv/Scripts/python.exe ../scripts/geo/build_site_network.py C:/Proyectos/github/lynxaris-site
+```
+
+## El globo (hoy en el hero; la sección Reach se retiró el 04/12)
 
 Portado del hero de la aplicación (`sanctionverify-frontend/lib/globe/projection.ts` +
 `components/landing/HeroGlobe.tsx`) a JS vanilla. **No se importa el componente React**: este

@@ -57,7 +57,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 img,svg{max-width:100%}
 
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;font-weight:600}
-h1{font-size:clamp(2.4rem,6.2vw,4.2rem);letter-spacing:-.03em;max-width:15ch}
+h1{font-size:clamp(2.6rem,7vw,5.4rem);letter-spacing:-.035em;line-height:1.02;max-width:14ch}
 h2{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.02em}
 h3{font-size:1.15rem;letter-spacing:-.01em}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -386,3 +386,65 @@ footer{border-top:1px solid var(--line);padding:2.6rem 0 3.4rem;color:var(--text
 .qa dd{margin:0;color:var(--text-2);line-height:1.6;font-size:.95rem}
 .src-list .st{display:block;width:100%;margin-top:.15rem;font:400 .7rem/1.3 var(--mono);
   color:var(--review);letter-spacing:.02em}
+
+/* ---------------------------------------------------------------- 2026-12-04 · escaparate */
+/* Franja de instrumentos del hero: qué lee el sistema, sin una sola cifra. */
+.instr{display:grid;grid-template-columns:repeat(2,1fr);margin:3.2rem 0 0;border-top:1px solid var(--line-2);
+  max-width:60rem;position:relative}
+@media(min-width:900px){.instr{grid-template-columns:repeat(4,1fr)}}
+.instr div{padding:.9rem 1rem .2rem 0}
+.instr dt{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.instr dd{margin:.35rem 0 0;font-size:.8rem;color:var(--text-2)}
+/* Declaración: una idea, a gran tamaño. */
+.manifesto{border-block:1px solid var(--line);background:var(--raise);padding:7rem 0 6rem}
+.manifesto .big{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1.02;
+  font-size:clamp(2.4rem,6.4vw,5rem);max-width:16ch;margin:.6rem 0 0;color:var(--text)}
+.manifesto .sub{font-size:1.08rem;margin-top:1.8rem}
+.manifesto .chip{margin-top:2rem}
+/* La red: la pieza dominante, a casi todo el ancho. */
+.s-network{padding:6.5rem 0 5rem}
+.netfig{margin:2.8rem auto 0;width:min(1400px,100% - 1.5rem)}
+.netfig img{display:block;width:100%;height:auto}
+.legend{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;
+  font-size:.75rem;color:var(--text-2)}
+.legend li{display:flex;align-items:center;gap:.55rem}
+.lg{display:inline-block;width:26px;height:0;border-top:2px solid #a9e3ec}
+.lg.air{border-top:2px dotted #f2f7f8}
+.lg.rail{border-top:2px dashed #7fb0e6}
+.lg.road{border-top:2px dashed #b4bde0}
+.lg.cp{width:8px;height:8px;border:1.2px solid #eaf3f5;background:var(--canvas)}
+.lg.faint{opacity:.55}
+.src-note{font-size:.7rem;color:var(--text-3);margin:1rem 0 0}
+.nettext{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1rem}
+.nettext summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+.net-cols{display:grid;gap:1.4rem;margin-top:1.2rem}
+@media(min-width:900px){.net-cols{grid-template-columns:repeat(3,1fr)}}
+.net-cols h3{font-size:.95rem;margin-bottom:.4rem}
+.net-cols ul{margin:0;padding-left:1rem;color:var(--text-2);font-size:.85rem;line-height:1.6}
+/* Bajo el capó: siete etapas en un raíl. */
+.s-system{border-block:1px solid var(--line);background:var(--raise);padding:6.5rem 0}
+.pipeline{list-style:none;margin:3rem 0 0;padding:0;counter-reset:pl;display:grid;gap:0;
+  border-top:1px solid var(--line-2)}
+@media(min-width:1000px){.pipeline{grid-template-columns:repeat(7,1fr)}}
+.pipeline li{counter-increment:pl;position:relative;padding:1.6rem 1.1rem 1.4rem 0}
+@media(min-width:1000px){.pipeline li+li{border-left:1px solid var(--line);padding-left:1.1rem}}
+@media(max-width:999px){.pipeline li{border-bottom:1px solid var(--line)}}
+.pipeline li::before{content:counter(pl,decimal-leading-zero);display:block;font:500 .72rem/1 var(--mono);
+  color:var(--accent);letter-spacing:.08em;margin-bottom:.9rem;font-variant-numeric:tabular-nums}
+.pipeline li::after{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;
+  background:var(--canvas);border:1px solid var(--accent)}
+@media(min-width:1000px){.pipeline li+li::after{left:-4px}}
+.pipeline b{font-family:var(--display);font-size:1.12rem;letter-spacing:-.01em}
+.pipeline p{margin:.5rem 0 0;color:var(--text-2);font-size:.86rem;line-height:1.55}
+.s-system .record{margin-top:3rem;max-width:44rem}
+/* Libro de reglas. */
+.s-rules{padding:6.5rem 0}
+.ledger{list-style:none;margin:2.6rem 0 0;padding:0;border-top:1px solid var(--line)}
+.ledger li{display:grid;gap:.3rem 2rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.ledger li{grid-template-columns:9rem 1fr 1.2fr;align-items:baseline}}
+.ledger .id{font:500 .74rem/1.4 var(--mono);color:var(--accent);letter-spacing:.04em}
+.ledger b{font-family:var(--display);font-size:1.08rem;font-weight:600;letter-spacing:-.01em}
+.ledger p{margin:0;color:var(--text-2);font-size:.92rem;line-height:1.55}
+.cp-title{font-size:1rem;margin:2.2rem 0 0}
+.cp-grid{max-width:none;column-gap:2.5rem}
+@media(min-width:900px){.cp-grid{grid-template-columns:repeat(3,1fr)}}
