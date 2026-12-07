@@ -466,5 +466,10 @@ footer{border-top:1px solid var(--line);padding:2.6rem 0 3.4rem;color:var(--text
 .ledger b{font-family:var(--display);font-size:1.08rem;font-weight:600;letter-spacing:-.01em}
 .ledger p{margin:0;color:var(--text-2);font-size:.92rem;line-height:1.55}
 .cp-title{font-size:1rem;margin:2.2rem 0 0}
+/* En pantalla estrecha el mapa lleva NUMEROS en los estrechos (network-mobile.svg): a 390 px
+ * los nombres quedaban en 3,4 px. El numero se ve en la lista solo donde el mapa lo usa. */
+.cp-list{list-style:none}
+.cp-list .cp-n{display:none;color:var(--text);font-weight:600;margin-right:.6rem}
+@media(max-width:700px){.cp-list .cp-n{display:inline}}
 .cp-grid{max-width:none;column-gap:2.5rem}
 @media(min-width:900px){.cp-grid{grid-template-columns:repeat(3,1fr)}}

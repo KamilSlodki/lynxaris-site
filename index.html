@@ -23,7 +23,7 @@
 <link rel="icon" href="/assets/favicon.svg?v=20261207" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
 <link rel="preload" href="/assets/space-grotesk-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261207b">
+<link rel="stylesheet" href="/assets/site.css?v=20261207bb">
 </head>
 <body>
 
@@ -118,8 +118,11 @@
       </p>
     </div>
     <figure class="netfig">
-      <img src="/assets/network.svg?v=20261204" width="1200" height="521" loading="lazy" decoding="async"
-           alt="World map of the corridor network: sea lanes, air, rail and road corridors, and the nine maritime chokepoints. The same network is listed as text below.">
+      <picture>
+        <source media="(max-width:700px)" srcset="/assets/network-mobile.svg?v=20261207">
+        <img src="/assets/network.svg?v=20261204" width="1200" height="521" loading="lazy" decoding="async"
+             alt="World map of the corridor network: sea lanes, air, rail and road corridors, and the nine maritime chokepoints. The same network is listed as text below.">
+      </picture>
     </figure>
     <div class="wrap">
       <ul class="legend mono" aria-label="Legend">
@@ -132,7 +135,7 @@
       </ul>
       <p class="src-note mono">Geometry and chokepoints from the product · land: Natural Earth 1:110m · Equal Earth projection · no operating state shown</p>
       <h3 class="cp-title">The nine maritime chokepoints</h3>
-      <ul class="cp-list cp-grid"><li><span>Strait of Malacca</span><span class="mono">2.40° N · 101.83° E</span></li><li><span>Strait of Hormuz</span><span class="mono">26.57° N · 56.25° E</span></li><li><span>Bab-el-Mandeb Strait</span><span class="mono">12.58° N · 43.33° E</span></li><li><span>Suez Canal</span><span class="mono">30.50° N · 32.35° E</span></li><li><span>Bosphorus Strait</span><span class="mono">41.12° N · 29.07° E</span></li><li><span>Cape of Good Hope</span><span class="mono">34.40° S · 18.50° E</span></li><li><span>Strait of Dover</span><span class="mono">51.00° N · 1.50° E</span></li><li><span>Strait of Gibraltar</span><span class="mono">35.90° N · 5.30° W</span></li><li><span>Panama Canal</span><span class="mono">9.08° N · 79.68° W</span></li></ul>
+      <ol class="cp-list cp-grid"><li><span><b class="cp-n mono" aria-hidden="true">1</b>Strait of Hormuz</span><span class="mono">26.57° N · 56.25° E</span></li><li><span><b class="cp-n mono" aria-hidden="true">2</b>Bab-el-Mandeb Strait</span><span class="mono">12.58° N · 43.33° E</span></li><li><span><b class="cp-n mono" aria-hidden="true">3</b>Suez Canal</span><span class="mono">30.50° N · 32.35° E</span></li><li><span><b class="cp-n mono" aria-hidden="true">4</b>Bosphorus Strait</span><span class="mono">41.12° N · 29.07° E</span></li><li><span><b class="cp-n mono" aria-hidden="true">5</b>Strait of Malacca</span><span class="mono">2.40° N · 101.83° E</span></li><li><span><b class="cp-n mono" aria-hidden="true">6</b>Panama Canal</span><span class="mono">9.08° N · 79.68° W</span></li><li><span><b class="cp-n mono" aria-hidden="true">7</b>Strait of Gibraltar</span><span class="mono">35.90° N · 5.30° W</span></li><li><span><b class="cp-n mono" aria-hidden="true">8</b>Cape of Good Hope</span><span class="mono">34.40° S · 18.50° E</span></li><li><span><b class="cp-n mono" aria-hidden="true">9</b>Strait of Dover</span><span class="mono">51.00° N · 1.50° E</span></li></ol>
       <details class="nettext">
         <summary>Read the network as text</summary>
         <div class="net-cols"><div><h3>Sea</h3><ul><li>Africa to Asia (Indian Ocean) · traced</li><li>Arctic Northern Sea Route (NSR) · traced</li><li>Asia to North America (Transpacific Maritime) · traced</li><li>Asia to Oceania (South China Sea / Coral Sea) · traced</li><li>Europe to Africa (West Mediterranean) · traced</li><li>Europe to Asia (Maritime via Cape of Good Hope) · traced</li><li>Europe to Asia (Maritime via Suez Canal) · traced</li><li>Europe to East Africa (via Suez) · traced</li><li>Europe to North America (Transatlantic Maritime) · traced</li><li>Europe to South America (South Atlantic) · traced</li><li>Middle East to Asia (Gulf Route) · traced</li><li>North America to South America (Americas Coastal) · traced</li></ul></div><div><h3>Air</h3><ul><li>Asia to Africa (Air Freight) · approximated</li><li>Asia to North America (Transpacific Air Freight) · approximated</li><li>Europe to Asia (Air Freight) · approximated</li><li>Europe to North America (Air Freight) · approximated</li><li>Middle East to Europe (Air Freight via Gulf Hubs) · approximated</li></ul></div><div><h3>Rail</h3><ul><li>China to Europe (Belt &amp; Road Rail / New Silk Road) · approximated</li><li>China to Southeast Asia (Kunming-Singapore Rail) · approximated</li><li>Europe to Asia (Northern Route via Russia) · approximated</li><li>India to Middle East to Europe (IMEEC Corridor) · approximated</li></ul></div><div><h3>Rail and sea</h3><ul><li>Europe to Asia (Middle Corridor via Turkey) · approximated</li></ul></div><div><h3>Road</h3><ul><li>China to Pakistan (CPEC / Karakoram Highway) · approximated</li><li>Europe to Asia (Road via Turkey &amp; Iran) · approximated</li><li>Europe to China (Road via Turkey-Iran-Central Asia) · approximated</li><li>Trans-African (Lagos to Mombasa Road Corridor) · approximated</li></ul></div></div>

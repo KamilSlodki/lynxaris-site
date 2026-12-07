@@ -119,6 +119,12 @@ producto (`get_all_corridors` + `build_geojson_linestring`, lo que sirve `/v1/ro
 chokepoints canónicos y la tierra de `land-dots-110m.json`, en proyección Equal Earth. El trazado por pasos
 reales (`reference`, ADR-0083) va sólido; la aproximación entre nodos (`strategic`), más tenue, y la leyenda
 lo dice. **No pinta estado**. Debajo, la misma red como texto (`<details>`), generada de los mismos datos.
+
+**Variante móvil (07/12)**: el mismo generador escribe `assets/network-mobile.svg`, que se sirve por
+debajo de 700 px (`<picture>`). Trazos más gruesos y, en cada estrecho, su **número** en lugar del nombre:
+a 390 px los nombres quedaban en 3,4 px; el número queda en ~12. La lista de estrechos de la página va en
+el mismo orden (`CHOKEPOINT_COORDS`) y enseña el número solo en pantalla estrecha. Si cambia el orden de
+los estrechos en el producto, hay que reordenar la lista: el generador imprime el orden al terminar.
 Regenerar tras cambiar corredores:
 
 ```bash
