@@ -60,22 +60,16 @@ se cumplen con margen, también frenado.**
 > antes de medir y ahora imprime el desglose DNS/TCP/espera, para que un TTFB
 > alto se pueda atribuir en vez de culpar al servidor.
 
-### 🔴 Pendiente del owner: el permiso de CSP que nadie usa
+### El permiso de CSP de Cloudflare Insights: en uso desde que se activó la medición
 
 `_headers` autoriza `https://static.cloudflareinsights.com` en `script-src` y
-`https://cloudflareinsights.com` en `connect-src` desde el commit `8836c34`
-(2026-09-02), **sin razón declarada y sin que nada lo use**. Un permiso de CSP
-abierto y sin uso es superficie regalada. Solo caben dos finales:
+`https://cloudflareinsights.com` en `connect-src`. Hasta el 07/12/2026 este README lo daba por
+no usado. **Se usa**: Cloudflare inyecta en el edge `beacon.min.js` (comprobado el 07/12 cargando
+`https://lynxaris.com/` en un navegador; con `curl` no aparece, porque la inyección no llega a
+todo cliente). No está en el HTML de este repositorio.
 
-- **(a) Activar Cloudflare Web Analytics** — panel de Cloudflare → el dominio →
-  *Analytics & Logs* → *Web Analytics*. ~2 minutos, 0 €, sin cookies y sin
-  identificadores por visitante, así que no exige banner de consentimiento. En
-  modo automático el beacon se inyecta en el edge y **no hay que tocar el HTML
-  ni este repositorio**. Es la única vía a un p75 de verdad sin pagar.
-- **(b) Retirar el permiso** de `_headers`.
-
-Lo vigila `scripts/perf/check-field-beacon.mjs`, que **da exit 1** mientras siga
-abierto sin usar: no es un aviso que se pueda olvidar, falla.
+Consecuencia: `privacy.html` nombra esa excepción a «todo se sirve desde este dominio». Si la
+medición se apaga en el panel de Cloudflare, retirar el permiso de `_headers` y la frase.
 
 > El comentario que explica esto vivió unos minutos dentro de `_headers` y se
 > sacó a propósito: un error de parseo en ese fichero deja el sitio **sin CSP y
