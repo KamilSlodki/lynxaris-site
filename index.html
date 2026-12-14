@@ -153,7 +153,7 @@
       </p>
       <ol class="pipeline">
         <li><b>Ingest</b><p>Official lists, tariff schedules, vessel positions, hazard and event
-          feeds. Each source sits behind a licence gate: without commercial clearance, it is never read.</p></li>
+          feeds. Each source sits behind a licence gate: without commercial clearance, it is not read in production.</p></li>
         <li><b>Normalise</b><p>Names transliterated to Latin script, punctuation stripped, every
           published alias kept. An entry that leaves a list leaves the match set.</p></li>
         <li><b>Screen</b><p>Every party against the OFAC, EU, UK and UN lists, with a reason code
@@ -255,7 +255,8 @@
     <p class="sub">
       There are no customer logos to show yet. What can be shown is every dataset behind a
       decision, by name, with its licence and its official link. Each has a connector in the
-      product and is cleared for commercial use. Those that deliver no data today are marked as such.
+      product. Sources whose commercial terms are still pending, and those that deliver no data today,
+      are marked as such.
     </p>
 
     <div class="src-group">
@@ -284,11 +285,11 @@
     <div class="src-group">
       <h3>Maritime &amp; ports</h3>
       <ul class="src-list">
-        <li><a href="https://aisstream.io" rel="noopener">AISStream.io live AIS</a><span class="lic">AISStream.io ToS: public AIS data</span></li>
+        <li><a href="https://aisstream.io" rel="noopener">AISStream.io live AIS</a><span class="lic">AISStream.io beta API</span><span class="st">evaluation only · commercial terms pending</span></li>
         <li><a href="https://www.barentswatch.no" rel="noopener">BarentsWatch / Kystverket Arctic AIS</a><span class="lic">NLOD: attribution required</span></li>
         <li><a href="https://msi.nga.mil" rel="noopener">NGA MSI Broadcast Warnings</a><span class="lic">US Government public domain</span><span class="st">connector built · no data today</span></li>
         <li><a href="https://www.maritime.dot.gov" rel="noopener">US MARAD maritime advisories</a><span class="lic">US Government public domain</span><span class="st">connector built · no data today</span></li>
-        <li><a href="https://portwatch.imf.org" rel="noopener">IMF PortWatch open data</a><span class="lic">IMF PortWatch: attribution required</span></li>
+        <li><a href="https://portwatch.imf.org" rel="noopener">IMF PortWatch open data</a><span class="lic">IMF PortWatch: attribution required</span><span class="st">evaluation only · commercial terms pending</span></li>
       </ul>
     </div>
 
@@ -307,7 +308,7 @@
     <div class="src-group">
       <h3>Corporate &amp; open intelligence</h3>
       <ul class="src-list">
-        <li><a href="https://www.gleif.org" rel="noopener">GLEIF LEI / relationship records</a><span class="lic">CC0 1.0 (GLEIF)</span><span class="st">connector built · no data today</span></li>
+        <li><a href="https://www.gleif.org" rel="noopener">GLEIF LEI / relationship records</a><span class="lic">CC0 1.0 (GLEIF)</span><span class="st">queried live per check · no bulk records loaded</span></li>
         <li><a href="https://www.gdeltproject.org" rel="noopener">GDELT 2.0 Events</a><span class="lic">GDELT: free / open</span></li>
       </ul>
     </div>
