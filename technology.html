@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology: how Lynxaris decides</title>
+<meta name="description" content="The seven stages between a question and an answer, the corridor network the route model reasons over, and the rules the system will not break.">
+<link rel="canonical" href="https://lynxaris.com/technology">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lynxaris.com/technology">
+<meta property="og:site_name" content="Lynxaris">
+<meta property="og:title" content="Technology: how Lynxaris decides">
+<meta property="og:image" content="https://lynxaris.com/assets/og-image.png?v=20260904b">
+<link rel="icon" href="/assets/favicon.svg?v=20261207" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
+<link rel="preload" href="/assets/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lx.css?v=20261215">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="lx-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Lynxaris home">
+      <img src="/assets/lynxaris-wordmark.svg?v=20261207" width="1110" height="128" alt="Lynxaris" decoding="async">
+    </a>
+    <nav class="lx-nav" aria-label="Primary">
+      <a href="/#platform" class="hide-s">Platform</a>
+      <a href="/technology" aria-current="page">Technology</a>
+      <a href="/trust">Trust</a>
+      <a href="/about" class="hide-s">About</a>
+      <a href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access" class="nav-cta" data-track="cta-access-nav">Request access</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Technology</p>
+      <h1 class="display">A shipment is not <b>a name on a list.</b></h1>
+      <p class="lede">It is a set of parties, a classification and a path across water and borders.
+        Each of those is its own discipline, with its own law, its own data and its own ways of
+        failing. Lynxaris holds all three in one model, and it refuses to answer what it cannot prove.</p>
+    </div>
+  </section>
+
+  <section class="block" id="system">
+    <div class="wrap">
+      <p class="idx">Under the hood</p>
+      <h2 class="h2">Seven stages between a question <b>and an answer.</b></h2>
+      <p class="sub">A check is an operation, not a name: who is involved, what the goods are and where
+        they travel. This is what happens to it, in order. Every stage exists in the product today.</p>
+      <ol class="pipeline">
+        <li><b>Ingest</b><p>Official lists, tariff schedules, vessel positions, hazard and event
+          feeds. Each source sits behind a licence gate: without commercial clearance, it is not read in production.</p></li>
+        <li><b>Normalise</b><p>Names transliterated to Latin script, punctuation stripped, every
+          published alias kept. An entry that leaves a list leaves the match set.</p></li>
+        <li><b>Screen</b><p>Every party against the OFAC, EU, UK and UN lists, with a reason code
+          behind each match.</p></li>
+        <li><b>Classify</b><p>The goods, by HS code, against EU Annex I of Regulation 2021/821
+          and the trade measures in force.</p></li>
+        <li><b>Route</b><p>Leg by leg, through the chokepoints crossed. The worst leg decides, and
+          risk that cannot be placed on a leg is declared, not averaged away.</p></li>
+        <li><b>Gate</b><p>One answer: CLEAR, REVIEW or BLOCK. Legal and security reasons travel on
+          separate axes, and only the legal one can block.</p></li>
+        <li><b>Record</b><p>Stored with its request, matches, list versions and ruleset, and
+          hashed. A case closes only with a recorded decision and, when required, a second reviewer.</p></li>
+      </ol>
+      <figure class="record" aria-labelledby="rec-cap">
+        <div class="rec-head"><span>Decision record · what stage 07 writes</span><span>Illustrative values</span></div>
+        <dl>
+          <dt>verdict</dt><dd class="v-review">REVIEW</dd>
+          <dt>reasons</dt><dd>PARTY_FLAG:<wbr>consignee<br>ROUTE_MEDIUM<br>GOODS_NOT_EVALUATED:<wbr>export_control</dd>
+          <dt>dataset_versions</dt><dd>ofac_sdn · eu · uk · un, one version each</dd>
+          <dt>ruleset_version</dt><dd>2026-12-02.4</dd>
+          <dt>integrity_hash</dt><dd>sha-256 of the stored record</dd>
+          <dt>case</dt><dd>open · second reviewer required</dd>
+        </dl>
+        <figcaption id="rec-cap">Field names and reason codes as the product stores them. The
+          values are an example, not a customer record.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block on-steel" id="network">
+    <div class="wrap">
+      <p class="idx">The network</p>
+      <h2 class="h2">The world it <b>reasons over.</b></h2>
+      <p class="sub">Every corridor the route model evaluates, by sea, air, rail and road, drawn from the
+        product's own geometry. Sea lanes are traced through the passages ships actually use and
+        checked against the coastline. The fainter lines are approximations between nodes, and the
+        model knows the difference.</p>
+    </div>
+    <figure class="net">
+      <picture>
+        <source media="(max-width:700px)" srcset="/assets/network-mobile.svg?v=20261215">
+        <img src="/assets/network.svg?v=20261215" width="1200" height="521" loading="lazy" decoding="async"
+             alt="World map of the corridor network: sea lanes, air, rail and road corridors, and the nine maritime chokepoints. The same network is listed as text below.">
+      </picture>
+    </figure>
+    <div class="wrap">
+      <ul class="legend mono" aria-label="Legend">
+        <li><i class="lg sea"></i>Sea, traced through real passages</li>
+        <li><i class="lg air"></i>Air</li>
+        <li><i class="lg rail"></i>Rail</li>
+        <li><i class="lg road"></i>Road</li>
+        <li><i class="lg cp"></i>Chokepoint</li>
+        <li><i class="lg faint"></i>Fainter: approximated between nodes</li>
+      </ul>
+      <p class="src-note mono">Geometry and chokepoints from the product · land: Natural Earth 1:110m · Equal Earth projection · no operating state shown</p>
+      <h3 class="cp-title">The nine maritime chokepoints</h3>
+      <ol class="cp-list"><li><span>Strait of Hormuz</span><span class="mono">26.57° N · 56.25° E</span></li><li><span>Bab-el-Mandeb Strait</span><span class="mono">12.58° N · 43.33° E</span></li><li><span>Suez Canal</span><span class="mono">30.50° N · 32.35° E</span></li><li><span>Bosphorus Strait</span><span class="mono">41.12° N · 29.07° E</span></li><li><span>Strait of Malacca</span><span class="mono">2.40° N · 101.83° E</span></li><li><span>Panama Canal</span><span class="mono">9.08° N · 79.68° W</span></li><li><span>Strait of Gibraltar</span><span class="mono">35.90° N · 5.30° W</span></li><li><span>Cape of Good Hope</span><span class="mono">34.40° S · 18.50° E</span></li><li><span>Strait of Dover</span><span class="mono">51.00° N · 1.50° E</span></li></ol>
+      <details class="nettext">
+        <summary>Read the network as text</summary>
+        <div class="net-cols"><div><h3>Sea</h3><ul><li>Africa to Asia (Indian Ocean) · traced</li><li>Arctic Northern Sea Route (NSR) · traced</li><li>Asia to North America (Transpacific Maritime) · traced</li><li>Asia to Oceania (South China Sea / Coral Sea) · traced</li><li>Europe to Africa (West Mediterranean) · traced</li><li>Europe to Asia (Maritime via Cape of Good Hope) · traced</li><li>Europe to Asia (Maritime via Suez Canal) · traced</li><li>Europe to East Africa (via Suez) · traced</li><li>Europe to North America (Transatlantic Maritime) · traced</li><li>Europe to South America (South Atlantic) · traced</li><li>Middle East to Asia (Gulf Route) · traced</li><li>North America to South America (Americas Coastal) · traced</li></ul></div><div><h3>Air</h3><ul><li>Asia to Africa (Air Freight) · approximated</li><li>Asia to North America (Transpacific Air Freight) · approximated</li><li>Europe to Asia (Air Freight) · approximated</li><li>Europe to North America (Air Freight) · approximated</li><li>Middle East to Europe (Air Freight via Gulf Hubs) · approximated</li></ul></div><div><h3>Rail</h3><ul><li>China to Europe (Belt &amp; Road Rail / New Silk Road) · approximated</li><li>China to Southeast Asia (Kunming-Singapore Rail) · approximated</li><li>Europe to Asia (Northern Route via Russia) · approximated</li><li>India to Middle East to Europe (IMEEC Corridor) · approximated</li></ul></div><div><h3>Rail and sea</h3><ul><li>Europe to Asia (Middle Corridor via Turkey) · approximated</li></ul></div><div><h3>Road</h3><ul><li>China to Pakistan (CPEC / Karakoram Highway) · approximated</li><li>Europe to Asia (Road via Turkey &amp; Iran) · approximated</li><li>Europe to China (Road via Turkey-Iran-Central Asia) · approximated</li><li>Trans-African (Lagos to Mombasa Road Corridor) · approximated</li></ul></div></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="rules">
+    <div class="wrap">
+      <p class="idx">Engineering ledger</p>
+      <h2 class="h2">Rules the system <b>will not break.</b></h2>
+      <p class="sub">Each one exists because a real failure was found and closed as a class, not patched
+        as a point. They are written down as architecture decisions and held by tests that were first
+        seen to fail.</p>
+      <ol class="ledger">
+        <li><span class="id">ADR-0077</span><b>Only a legal reason can block.</b><p>A security signal can send a decision to review. It cannot stop a lawful shipment.</p></li>
+        <li><span class="id">ADR-0079</span><b>Goods that were not evaluated are never clear.</b><p>"Not checked" and "clean" are different answers, and they stay different.</p></li>
+        <li><span class="id">ADR-0086</span><b>An empty list is not "no match".</b><p>If a sanctions list fails to load, nothing comes back clear.</p></li>
+        <li><span class="id">ADR-0058</span><b>No scenario lifts a sanctions block.</b><p>A what-if that reopens a strait cannot turn a blocked corridor green.</p></li>
+        <li><span class="id">ADR-0080</span><b>A route is as risky as its worst leg.</b><p>Risk that cannot be placed on a leg is declared as such.</p></li>
+        <li><span class="id">ADR-0083</span><b>Sea corridors never cross land.</b><p>Lanes follow the passages ships use and are checked against the coastline.</p></li>
+        <li><span class="id">ADR-0090</span><b>The press alone does not move a score.</b><p>A news report weighs only when an official source confirms it.</p></li>
+        <li><span class="id">SV-PII-URL-01</span><b>A screened name never travels in a URL.</b><p>Names go in the request body, so they never reach access logs or error trackers.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block on-steel" id="how">
+    <div class="wrap">
+      <p class="idx">Worked example · illustrative</p>
+      <h2 class="h2">It does not score <b>in silence.</b></h2>
+      <p class="sub">An assertion needs converging evidence from independent lineages. Two restatements
+        of the same article count as one source, not two. Below is the shape of a single call: the same
+        shape the product exports when a decision has to be defended.</p>
+      <div class="strip">
+        <div>
+          <span class="lbl">Assertion</span>
+          <span class="val">Entity A is listed</span>
+          <p>A counterparty appears on a consolidated list under an ownership relationship, not by direct designation.</p>
+        </div>
+        <div>
+          <span class="lbl">Lineage 1</span>
+          <span class="val">Official list record</span>
+          <p>The designation itself, with its legal basis and programme.</p>
+          <span class="src">EU Financial Sanctions Files · OFAC SDN</span>
+        </div>
+        <div>
+          <span class="lbl">Lineage 2</span>
+          <span class="val">Corporate registry</span>
+          <p>The ownership chain that carries the designation across to the counterparty.</p>
+          <span class="src">GLEIF LEI relationship records · not loaded today</span>
+        </div>
+        <div class="verdict">
+          <span class="lbl">Verdict</span>
+          <span class="val">Converging · REVIEW</span>
+          <p>When both lineages agree, the call stands. Today the ownership lineage is not loaded, so the product answers "not established", never a quiet zero.</p>
+        </div>
+      </div>
+      <ul class="plain">
+        <li>A missing signal is shown as missing. A zero that means "we could not measure" is never displayed as a zero that means "no risk".</li>
+        <li>Provenance cannot be hidden: not in exports, not in screenshots, not in presentation mode.</li>
+        <li>A legal block outranks the arithmetic: if a corridor is blocked, no favourable scenario turns it green.</li>
+        <li>The platform supports the decision and shows the reasoning. It does not issue legal verdicts.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="lx-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/lynxaris-wordmark.svg?v=20261207" width="1110" height="128" alt="Lynxaris" loading="lazy" decoding="async">
+        <p>Global trade &amp; risk intelligence.<br>Built by SatData Solutions · Valencia, Spain · EU</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/#platform">Platform</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/trust">Sources and limits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 SatData Solutions</span>
+      <span>No cookies · cookieless measurement described in <a href="/privacy">privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/lyx-analytics.js?v=20261215" defer></script>
+</body>
+</html>
