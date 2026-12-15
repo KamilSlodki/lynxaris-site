@@ -79,9 +79,10 @@
 
   <h2>What this website collects</h2>
   <ul>
-    <li><strong>No cookies.</strong> This site sets none, not for analytics, not for preferences, not for advertising. That is why you were not asked to consent to any.</li>
-    <li><strong>No cross-site tracking, no advertising pixels, no social widgets, no third-party fonts.</strong> Every asset on the page is served from this domain, with one exception: the script that counts page views (next point) is added by our network provider, Cloudflare, and loads from <code>static.cloudflareinsights.com</code>.</li>
-    <li><strong>Aggregate traffic measurement.</strong> Page views are counted in an aggregate, cookieless way that does not build a profile of you and does not follow you across sites.</li>
+    <li><strong>No cookies.</strong> This site sets none, not for analytics, not for preferences, not for advertising. Nothing is stored on or read from your device (no cookies, no local storage). That is why you were not asked to consent to any.</li>
+    <li><strong>No cross-site tracking, no advertising pixels, no social widgets, no third-party fonts.</strong> Every asset on the page is served from this domain, with one exception: the script that counts page views for our network provider, Cloudflare, loads from <code>static.cloudflareinsights.com</code>.</li>
+    <li><strong>Our own usage measurement.</strong> A small script of ours (<code>/assets/lyx-analytics.js</code>) sends to our own server (<code>api.lynxaris.com</code>) each page you open and each link or button you click. What is kept: the page path (without anything after <code>?</code>), the technical name of the button or the domain of an outside link (never any text you type or read), the domain you came from, whether the device is a phone, tablet or computer, and the country your network provider reports. Your IP address is <strong>not stored</strong>: it is only used, together with your browser type, to compute a code that changes every day and whose key is deleted after two days, so a visit can be counted once per day but cannot be followed from one day to the next. Records are deleted after 13 months. Known bots are not counted. If your browser sends <em>Global Privacy Control</em> or <em>Do Not Track</em>, nothing is sent at all. The same measurement applies inside the Lynxaris application.</li>
+    <li><strong>Aggregate traffic measurement by Cloudflare.</strong> Page views are also counted by Cloudflare in an aggregate, cookieless way that does not build a profile of you and does not follow you across sites.</li>
     <li><strong>Server and network logs.</strong> The hosting and network provider processes technical connection data (including IP address) to deliver the page and to defend against abuse. This is standard infrastructure logging, retained for a short period.</li>
   </ul>
 
@@ -96,7 +97,7 @@
   <h2>Legal bases</h2>
   <ul>
     <li>Serving the page and keeping it secure: legitimate interest (Art. 6(1)(f)).</li>
-    <li>Aggregate, cookieless measurement: legitimate interest (Art. 6(1)(f)); no consent banner is required because no information is stored on or read from your device for this purpose.</li>
+    <li>Our own usage measurement and Cloudflare's aggregate measurement, both cookieless: legitimate interest (Art. 6(1)(f)) in knowing which pages and features are used, to improve them; no consent banner is required because no information is stored on or read from your device for this purpose. You can object at any time by enabling Global Privacy Control or Do Not Track in your browser, or by writing to us.</li>
     <li>Answering an enquiry: legitimate interest and pre-contractual steps (Art. 6(1)(f) and (b)).</li>
   </ul>
 
@@ -136,5 +137,6 @@
     <div class="mono">Valencia, Spain · EU</div>
   </div>
 </footer>
+<script src="/assets/lyx-analytics.js?v=20261215" defer></script>
 </body>
 </html>

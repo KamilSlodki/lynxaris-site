@@ -60,6 +60,18 @@ se cumplen con margen, también frenado.**
 > antes de medir y ahora imprime el desglose DNS/TCP/espera, para que un TTFB
 > alto se pueda atribuir en vez de culpar al servidor.
 
+### Medición propia sin cookies (15/12/2026)
+
+Decisión del owner (opción A, alineada con S-02 de Central: sin cookies y sin banner): `assets/lyx-analytics.js`
+manda por `sendBeacon` (texto, sin comprobación CORS previa) cada página vista y cada clic en un enlace o
+botón a `https://api.lynxaris.com/v1/analytics/events` (por eso `connect-src` incluye `api.lynxaris.com`).
+Nada se guarda en el navegador; el servidor no guarda la IP (resumen diario con sal que se borra a los dos
+días), ni nada de bots, ni de quien manda GPC/DNT; 13 meses de retención. Clics: `data-track` del elemento
+(`cta-*` para las llamadas a la acción), `nav-<ancla>`, `link:<ruta>`, `out:<dominio>` o `mailto`. Lo ve el
+superadmin en `https://app.lynxaris.com/app/admin/analytics`. Código del servidor:
+`Sanctionverify/sanctionverify-api/services/web_analytics.py`. `/privacy` lo describe tal cual: si cambia lo que
+se mide, cambia la política en el mismo commit (lección LEG-06 de SelloQR).
+
 ### El permiso de CSP de Cloudflare Insights: en uso desde que se activó la medición
 
 `_headers` autoriza `https://static.cloudflareinsights.com` en `script-src` y
