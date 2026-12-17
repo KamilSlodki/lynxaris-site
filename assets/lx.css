@@ -430,3 +430,78 @@ h1,h2,h3{font-family:var(--sans);margin:0;letter-spacing:-.025em}
 @media (max-width:760px){.hero-ship .hero-bg picture{height:auto}}
 @media (min-width:761px){.hero-ship .hero-bg::after{background:linear-gradient(90deg,rgba(0,9,13,1) 0,rgba(0,9,13,.9) 26%,rgba(0,9,13,0) 56%),linear-gradient(180deg,rgba(0,9,13,.5) 0,rgba(0,9,13,0) 16%)}}
 .hero-ship .hero-foot{margin:0 auto}
+
+/* ================================================================== tipografía v5 (17/12/2026)
+ * Owner: el titular «parece escrito en un Word». Geist (SIL OFL 1.1, assets/geist-OFL.txt) sustituye a
+ * Manrope en todo el sitio: grotesca más estrecha y seca. El titular del hero se compone en dos líneas con
+ * contraste de peso y tono por línea, y el punto final lleva el ámbar de la anotación de la imagen. */
+@font-face{font-family:"Geist";src:url("geist-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{font-feature-settings:normal;letter-spacing:-.005em}
+.display,.h2{font-weight:500;letter-spacing:-.04em}
+.hero-ship .display{font-size:clamp(46px,6.3vw,100px);line-height:.94;letter-spacing:-.05em;font-weight:500}
+.hero-ship .display span{display:block}
+.hero-ship .display .l1{font-weight:300;color:#b8c3cb;letter-spacing:-.045em}
+.hero-ship .display .l2{font-weight:600;color:#fff}
+.hero-ship .display .pt{font-style:normal;color:#e8a23a}
+.hero-ship .lede{font-size:clamp(17px,1.3vw,20px);line-height:1.5;letter-spacing:-.01em;border-left:1px solid rgba(239,230,210,.45);padding-left:20px;max-width:23em}
+.hero-ship .btn-1{font-weight:500;letter-spacing:-.005em}
+@media (max-height:680px) and (min-width:761px){.hero-ship .display{font-size:clamp(42px,5.4vw,72px)}}
+
+/* ================================================================== v6 (17/12/2026): hoja de decisión y barra
+ * Owner: «cuadrícula mala, las líneas pisan texto». Fuera cajas, conectores y verticales: una hoja con filetes
+ * horizontales, tres columnas alineadas y el veredicto como cierre. */
+.sheet{margin-top:clamp(44px,5.5vw,84px);border-top:1px solid var(--line-d2)}
+.sh-head,.sh-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);column-gap:clamp(24px,4vw,72px);align-items:baseline}
+.sh-head{padding:14px 0;font:500 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-d3);border-bottom:1px solid var(--line-d)}
+.sh-row{padding:clamp(24px,2.6vw,36px) 0;border-bottom:1px solid var(--line-d)}
+.sh-row h3{display:flex;align-items:baseline;gap:18px;font-weight:500;font-size:clamp(22px,2vw,30px);letter-spacing:-.03em}
+.sh-row h3 i{font:500 12px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:var(--text-d3)}
+.sh-row p{margin:0}
+.sh-row .how{color:var(--text-d2);font-size:16px;line-height:1.55;max-width:30em}
+.sh-row .found{position:relative;padding-left:26px;color:var(--text-d);font-size:17px;line-height:1.5;max-width:28em}
+.st{position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%}
+.st-flag{background:#e8a23a}
+.st-none{box-shadow:inset 0 0 0 1.5px var(--text-d3)}
+.sh-verdict{border-top:1px solid #efe6d2;border-bottom:0;margin-top:-1px;padding-top:clamp(28px,3vw,44px);padding-bottom:clamp(20px,2.4vw,32px)}
+.sh-verdict h3{font:500 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-d3)}
+.sh-verdict .verdict-t{position:relative;padding-left:30px;font-size:clamp(28px,3vw,46px);font-weight:500;line-height:1.05;letter-spacing:-.04em;color:#fff}
+.sh-verdict .verdict-t .st{top:.42em;width:12px;height:12px}
+.sh-verdict .found{padding-left:0;color:var(--text-d2)}
+.sheet .evidence{border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
+.sheet .evidence summary{padding:18px 0;justify-content:flex-start;gap:14px;color:#efe6d2}
+.sheet .evidence summary::after{order:-1;width:12px}
+.ev{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,10fr);column-gap:clamp(24px,4vw,72px);margin:0;padding:4px 0 10px;font:400 13px/1.6 var(--mono)}
+.ev dt{color:var(--text-d3);padding:7px 0}
+.ev dd{margin:0;padding:7px 0;color:var(--text-d)}
+.ev .v-review{color:#e8a23a}
+.sheet .ev-note{padding:0 0 20px}
+@media (max-width:860px){
+  .sh-head{display:none}
+  .sh-row{grid-template-columns:1fr;row-gap:10px}
+  .ev{grid-template-columns:1fr}.ev dt{padding-bottom:0}
+}
+
+/* Barra superior: integrada en la escena. Sin caja blanca ni filete; el acceso es un enlace con flecha. */
+.lx-head{background:rgba(0,9,13,.62);border-bottom-color:transparent;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+.lx-head .wrap{height:76px}
+.lx-head .brand img{width:172px}
+.lx-nav{gap:clamp(18px,3vw,48px);font-size:14.5px;font-weight:450;letter-spacing:0}
+.lx-nav a{color:#c9d2d8;position:relative;padding:6px 0}
+.lx-nav a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#efe6d2;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.lx-nav a:not(.nav-cta):hover::after,.lx-nav a[aria-current="page"]::after{transform:scaleX(1)}
+.lx-nav .nav-cta{background:none;color:#fff;padding:6px 0;border-radius:0;font-weight:500;border-bottom:1px solid rgba(239,230,210,.55);transition:border-color .2s}
+.lx-nav .nav-cta::after{content:"\2197";margin-left:10px;color:#efe6d2;display:inline-block;transition:transform .2s}
+.lx-nav .nav-cta:hover{background:none;color:#fff;border-color:#efe6d2}
+.lx-nav .nav-cta:hover::after{transform:translate(2px,-2px)}
+.hero{margin-top:-76px;padding-top:76px}
+html{scroll-padding-top:92px}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .lx-head{animation:lx-head-in linear both;animation-timeline:scroll();animation-range:0 160px}
+    @keyframes lx-head-in{from{background:rgba(0,9,13,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}to{background:rgba(0,9,13,.72);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}}
+  }
+}
+@media (max-width:760px){.lx-head .wrap{height:62px}.lx-head .brand img{width:128px}.hero{margin-top:-62px;padding-top:62px}}
+.hero-ship .display{font-size:clamp(46px,5.9vw,96px)}
+@media (min-width:761px){.hero-ship .hero-bg::after{background:linear-gradient(180deg,rgba(0,9,13,.94) 0,rgba(0,9,13,.86) 64px,rgba(0,9,13,0) 150px),linear-gradient(90deg,rgba(0,9,13,1) 0,rgba(0,9,13,.9) 26%,rgba(0,9,13,0) 56%)}}

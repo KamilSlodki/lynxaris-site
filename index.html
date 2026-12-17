@@ -22,9 +22,9 @@
 
 <link rel="icon" href="/assets/favicon.svg?v=20261207" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
-<link rel="preload" href="/assets/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/img/hero-ship-2400.webp" type="image/webp" media="(min-width:1201px)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/lx.css?v=20261217b">
+<link rel="stylesheet" href="/assets/lx.css?v=20261217d">
 </head>
 <body>
 
@@ -57,7 +57,7 @@
     </div>
     <div class="wrap">
       <p class="eyebrow">Trade risk intelligence</p>
-      <h1 id="h-hero" class="display">Know the risk<br> before you ship.</h1>
+      <h1 id="h-hero" class="display"><span class="l1">Know the risk</span> <span class="l2">before you ship<i class="pt">.</i></span></h1>
       <p class="lede">Check the parties, goods and route behind each shipment. See what needs review
         and why.</p>
       <div class="cta">
@@ -79,36 +79,45 @@
         <p class="lede">The same shipment, taken through the product: who is involved, what is
           shipped and which way it goes.</p>
       </div>
-      <div class="flow">
-        <ol class="flow-in">
-          <li><span class="k">Parties</span><b>Screened against the OFAC, EU, UK and UN lists.</b><span class="d">Every match carries a reason code.</span></li>
-          <li><span class="k">Goods</span><b>HS code checked against Annex I of Regulation (EU) 2021/821.</b><span class="d">Goods that were not evaluated are never reported as clear.</span></li>
-          <li><span class="k">Route</span><b>Scored leg by leg through the chokepoints it crosses.</b><span class="d">The worst leg decides.</span></li>
-        </ol>
-        <div class="flow-gate" aria-hidden="true"><span>Gate</span></div>
-        <figure class="record verdict">
-          <div class="rec-head"><span>Decision</span><span>Demonstration data</span></div>
-          <p class="v-line"><i class="v-dot"></i>Review required</p>
-          <ul class="v-why">
-            <li><span>Parties</span>The consignee matches a sanctions list entry.</li>
-            <li><span>Goods</span>Export control was not evaluated. It is reported, not cleared.</li>
-            <li><span>Route</span>Medium exposure on one leg.</li>
-          </ul>
-          <p class="v-next">A second reviewer must sign before the case can close.</p>
-          <details class="evidence">
-            <summary data-track="inspect-evidence">Inspect the evidence</summary>
-            <dl>
-              <dt>verdict</dt><dd class="v-review">REVIEW</dd>
-              <dt>reasons</dt><dd>PARTY_FLAG: consignee<br>ROUTE_MEDIUM<br>GOODS_NOT_EVALUATED: export_control</dd>
-              <dt>dataset_versions</dt><dd>ofac_sdn · eu · uk · un, one version each</dd>
-              <dt>ruleset_version</dt><dd>2026-12-02.4</dd>
-              <dt>integrity_hash</dt><dd>sha-256 of the stored record</dd>
-              <dt>case</dt><dd>open · second reviewer required</dd>
-            </dl>
-            <p class="ev-note">Field names and reason codes as the product stores them. The values are
-              an example, not a customer record.</p>
-          </details>
-        </figure>
+      <div class="sheet" role="table" aria-label="Shipment 024, demonstration">
+        <div class="sh-head" role="row">
+          <span role="columnheader">Check</span>
+          <span role="columnheader">What is checked</span>
+          <span role="columnheader">Found in this shipment</span>
+        </div>
+        <div class="sh-row" role="row">
+          <h3 role="cell"><i>01</i>Parties</h3>
+          <p role="cell" class="how">Screened against the OFAC, EU, UK and UN lists. Every match carries a reason code.</p>
+          <p role="cell" class="found"><b class="st st-flag"></b>The consignee matches a sanctions list entry.</p>
+        </div>
+        <div class="sh-row" role="row">
+          <h3 role="cell"><i>02</i>Goods</h3>
+          <p role="cell" class="how">HS code checked against Annex I of Regulation (EU) 2021/821.</p>
+          <p role="cell" class="found"><b class="st st-none"></b>Export control was not evaluated. It is reported, not cleared.</p>
+        </div>
+        <div class="sh-row" role="row">
+          <h3 role="cell"><i>03</i>Route</h3>
+          <p role="cell" class="how">Scored leg by leg through the chokepoints it crosses. The worst leg decides.</p>
+          <p role="cell" class="found"><b class="st st-flag"></b>Medium exposure on one leg.</p>
+        </div>
+        <div class="sh-row sh-verdict" role="row">
+          <h3 role="cell">Decision</h3>
+          <p role="cell" class="verdict-t"><b class="st st-flag"></b>Review required</p>
+          <p role="cell" class="found">A second reviewer must sign before the case can close.</p>
+        </div>
+        <details class="evidence">
+          <summary data-track="inspect-evidence">Inspect the evidence</summary>
+          <dl class="ev">
+            <dt>verdict</dt><dd class="v-review">REVIEW</dd>
+            <dt>reasons</dt><dd>PARTY_FLAG: consignee · ROUTE_MEDIUM · GOODS_NOT_EVALUATED: export_control</dd>
+            <dt>dataset_versions</dt><dd>ofac_sdn · eu · uk · un, one version each</dd>
+            <dt>ruleset_version</dt><dd>2026-12-02.4</dd>
+            <dt>integrity_hash</dt><dd>sha-256 of the stored record</dd>
+            <dt>case</dt><dd>open · second reviewer required</dd>
+          </dl>
+          <p class="ev-note">Field names and reason codes as the product stores them. The values are
+            an example, not a customer record.</p>
+        </details>
       </div>
     </div>
   </section>
