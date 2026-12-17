@@ -82,8 +82,8 @@
           <p class="idx">Shipment 024 · demonstration</p>
           <h2 id="h-one" class="h2">Every shipment ends in one decision.</h2>
         </div>
-        <p class="lede">The same shipment, taken through the product: who is involved, what is
-          shipped and which way it goes.</p>
+        <p class="lede">A test shipment taken through the product, with the result it returned: who
+          is involved, what is shipped and which way it goes.</p>
       </div>
       <div class="sheet" role="table" aria-label="Shipment 024, demonstration">
         <div class="sh-head" role="row">
@@ -99,30 +99,29 @@
         <div class="sh-row" role="row">
           <h3 role="cell"><i>02</i>Goods</h3>
           <p role="cell" class="how">HS code checked against Annex I of Regulation (EU) 2021/821.</p>
-          <p role="cell" class="found"><b class="st st-none"></b>Export control was not evaluated. It is reported, not cleared.</p>
+          <p role="cell" class="found"><b class="st st-flag"></b>The goods may be under export control: likely controlled, entry 0B001.</p>
         </div>
         <div class="sh-row" role="row">
           <h3 role="cell"><i>03</i>Route</h3>
           <p role="cell" class="how">Scored leg by leg through the chokepoints it crosses. The worst leg decides.</p>
-          <p role="cell" class="found"><b class="st st-flag"></b>Medium exposure on one leg.</p>
+          <p role="cell" class="found"><b class="st st-none"></b>No finding on this route.</p>
         </div>
         <div class="sh-row sh-verdict" role="row">
           <h3 role="cell">Decision</h3>
           <p role="cell" class="verdict-t"><b class="st st-flag"></b>Review required</p>
-          <p role="cell" class="found">A second reviewer must sign before the case can close.</p>
+          <p role="cell" class="found">A person has to review it before the shipment goes ahead.</p>
         </div>
         <details class="evidence">
           <summary data-track="inspect-evidence">Inspect the evidence</summary>
           <dl class="ev">
             <dt>verdict</dt><dd class="v-review">REVIEW</dd>
-            <dt>reasons</dt><dd>PARTY_FLAG: consignee · ROUTE_MEDIUM · GOODS_NOT_EVALUATED: export_control</dd>
-            <dt>dataset_versions</dt><dd>ofac_sdn · eu · uk · un, one version each</dd>
-            <dt>ruleset_version</dt><dd>2026-12-02.4</dd>
-            <dt>integrity_hash</dt><dd>sha-256 of the stored record</dd>
-            <dt>case</dt><dd>open · second reviewer required</dd>
+            <dt>reasons</dt><dd>PARTY_FLAG:counterparty · EXPORT_CONTROL:likely_controlled</dd>
+            <dt>lists</dt><dd>DUAL_USE_EU 2026-11-20 · EU 2026-12-15 · OFAC SDN 2026-12-17 · UN 2026-12-17 · UK 2026-12-17</dd>
+            <dt>jurisdiction</dt><dd>EU</dd>
+            <dt>input</dt><dd>DE → AE · one counterparty · HS 848180</dd>
           </dl>
-          <p class="ev-note">Field names and reason codes as the product stores them. The values are
-            an example, not a customer record.</p>
+          <p class="ev-note">Reason codes and list versions as the product returned them on 17 December 2026
+            for a test shipment with an invented counterparty. Not a customer record.</p>
         </details>
       </div>
     </div>
