@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
 <link rel="preload" href="/assets/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/img/hero-ship-2400.webp" type="image/webp" media="(min-width:1201px)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/lx.css?v=20261217d">
+<link rel="stylesheet" href="/assets/lx.css?v=20261217e">
 </head>
 <body>
 
@@ -56,12 +56,18 @@
       </picture>
     </div>
     <div class="wrap">
-      <p class="eyebrow">Trade risk intelligence</p>
-      <h1 id="h-hero" class="display"><span class="l1">Know the risk</span> <span class="l2">before you ship<i class="pt">.</i></span></h1>
-      <p class="lede">Check the parties, goods and route behind each shipment. See what needs review
-        and why.</p>
-      <div class="cta">
-        <a class="btn btn-1" data-track="cta-explore" href="#decision">Explore the example <span aria-hidden="true">→</span></a>
+      <div class="hb">
+        <div class="hb-top"><span>Trade risk intelligence</span><span>Private beta</span></div>
+        <h1 id="h-hero" class="hb-title">Know the risk<br> before you ship.</h1>
+        <div class="hb-body">
+          <p class="hb-lede">Check the parties, goods and route behind each shipment. See what needs review and why.</p>
+          <a class="hb-cta" data-track="cta-explore" href="#decision">Explore the example <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="hb-meta">
+          <div><dt>Parties</dt><dd>OFAC · EU · UK · UN</dd></div>
+          <div><dt>Goods</dt><dd>EU dual-use, Annex I</dd></div>
+          <div><dt>Route</dt><dd>Leg by leg</dd></div>
+        </dl>
       </div>
     </div>
     <div class="wrap hero-foot">
@@ -69,7 +75,7 @@
     </div>
   </section>
 
-  <section class="sec" id="decision" aria-labelledby="h-one">
+  <section class="sec on-light" id="decision" aria-labelledby="h-one">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -187,7 +193,7 @@
     </div>
   </section>
 
-  <section class="sec on-steel" id="how-it-decides" aria-labelledby="h-how">
+  <section class="sec on-light" id="how-it-decides" aria-labelledby="h-how">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -197,7 +203,7 @@
         <p class="lede">A check is an operation, not a name. This is what happens to it, in order.
           Every stage exists in the product today.</p>
       </div>
-      <ol class="pipeline pipeline-n">
+      <ol class="pipeline pipeline-l pipeline-n">
         <li><b>Ingest</b><p>Official lists, tariffs, vessels and hazard feeds, each behind a licence gate.</p></li>
         <li><b>Normalise</b><p>Names transliterated, every published alias kept.</p></li>
         <li><b>Screen</b><p>Every party against the lists, with a reason per match.</p></li>
@@ -206,13 +212,7 @@
         <li><b>Gate</b><p>CLEAR, REVIEW or BLOCK. Legal and security reasons on separate axes.</p></li>
         <li><b>Record</b><p>Stored with its list versions and ruleset, and hashed.</p></li>
       </ol>
-      <dl class="readout" aria-label="What the system covers">
-        <div><dt>Lists</dt><dd>OFAC · EU · UK · UN</dd></div>
-        <div><dt>Controls</dt><dd>EU 2021/821 · Annex I</dd></div>
-        <div><dt>Routes</dt><dd>Sea · Air · Rail · Road</dd></div>
-        <div><dt>Decision</dt><dd>CLEAR · REVIEW · BLOCK</dd></div>
-      </dl>
-      <div class="deeper deeper-d">
+      <div class="deeper">
         <a class="deeper-card" data-track="cta-technology" href="/technology">
           <span class="k">Technology</span>
           <span class="t">The seven stages in full and the corridor network, listed as text.</span>
@@ -255,7 +255,7 @@
     </figure>
   </section>
 
-  <section class="sec close" id="access" aria-labelledby="h-four">
+  <section class="sec on-light close" id="access" aria-labelledby="h-four">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -271,7 +271,7 @@
           </div>
         </div>
       </div>
-      <div class="state state-d">
+      <div class="state">
         <div><b>Status</b>Private beta. Not yet generally available.</div>
         <div><b>Not</b>Legal advice or a licence determination.</div>
         <div><b>Shown here</b>No customer logos, badges or uptime figures until they are true.</div>
