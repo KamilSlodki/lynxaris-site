@@ -374,3 +374,59 @@ h1,h2,h3{font-family:var(--sans);margin:0;letter-spacing:-.025em}
 .close .h2{max-width:14em}
 .hero .display{max-width:none}
 @media (max-width:1100px){.br-d{display:none}}
+
+/* ================================================================== portada v4 (17/12/2026)
+ * Dirección del owner: una sola escena. El buque ocupa el 60 % derecho, el mar se funde a tinta bajo el
+ * texto, y la tecnología se enseña como una anotación sobre la propia imagen, sin paneles ni franjas. */
+.hero-ship{min-height:100svh;justify-content:center;background:#00090d}
+.hero-ship .hero-bg img{object-position:100% 50%}
+.hero-ship .hero-bg::after{background:linear-gradient(180deg,rgba(8,13,18,.5) 0,rgba(8,13,18,0) 16%)}
+.hero-ov{position:absolute;inset:0;width:100%;height:100%}
+.hero-ov path{fill:none;stroke:#efe6d2;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.hero-ov .course{stroke-dasharray:2 7;stroke-width:1.4}
+.hero-ov .lead{stroke-opacity:.75}
+.hero-ov text{font-family:var(--mono);fill:#eceFee}
+.hero-ov .a1{font-size:20px;letter-spacing:.16em;fill:#a9b6c2}
+.hero-ov .a2{font-family:var(--sans);font-size:30px;font-weight:600;letter-spacing:-.01em}
+.hero-ov .a3{font-size:20px;letter-spacing:.04em;fill:#a9b6c2}
+.hero-ov .dot{fill:var(--review)}
+.hero-ship .wrap{padding-top:0}
+.hero-ship .eyebrow{display:flex;align-items:center;gap:14px;color:var(--text-d2);margin-bottom:30px}
+.hero-ship .eyebrow::before{content:"";width:36px;height:1px;background:#efe6d2}
+.hero-ship .display{font-size:clamp(44px,5.7vw,88px);font-weight:520;line-height:1;letter-spacing:-.035em;max-width:none}
+.hero-ship .lede{max-width:24em;margin-top:34px;color:var(--text-d2)}
+.hero-ship .cta{margin-top:40px}
+.hero-ship .btn-1{background:#efe6d2;border-radius:0;padding:15px 24px}
+.hero-ship .btn-1:hover{background:#fff}
+.hero-ship .hero-foot{position:absolute;left:0;right:0;bottom:0;margin:0;padding-bottom:18px}
+.hero-ship .credit{border:0;padding:0;opacity:.8}
+@media (max-height:680px) and (min-width:761px){.hero-ship .display{font-size:clamp(40px,5vw,68px)}.hero-ship .lede{margin-top:22px}.hero-ship .cta{margin-top:28px}.hero-ship .eyebrow{margin-bottom:20px}}
+@media (max-width:760px){
+  .hero-ship{min-height:auto;justify-content:flex-start}
+  .hero-ship .wrap{padding-top:56px}
+  .hero-ship .hero-bg::after{background:linear-gradient(180deg,rgba(8,13,18,1) 0,rgba(8,13,18,0) 26%)}
+  .hero-ov{display:none}
+  .hero-ship .hero-foot{position:static;padding-top:14px}
+}
+
+/* La decisión en lenguaje llano; los campos técnicos, dentro de «Inspect the evidence». */
+.record.verdict{padding-bottom:6px}
+.v-line{display:flex;align-items:center;gap:14px;margin:0;padding:26px 24px 6px;font-size:clamp(24px,2.3vw,34px);font-weight:600;letter-spacing:-.02em}
+.v-dot{width:11px;height:11px;border-radius:50%;background:var(--review);flex:none}
+.v-why{list-style:none;margin:14px 0 0;padding:0 24px}
+.v-why li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line-d);font-size:16px;color:var(--text-d)}
+.v-why span{font:500 11px/2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-d3)}
+.v-next{margin:0;padding:16px 24px 20px;border-top:1px solid var(--line-d);font-size:15px;color:var(--text-d2)}
+.evidence{border-top:1px solid var(--line-d2)}
+.evidence summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:16px 24px;font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
+.evidence summary::-webkit-details-marker{display:none}
+.evidence summary::after{content:"+";font-size:16px;letter-spacing:0}
+.evidence[open] summary::after{content:"–"}
+.flow .record .evidence dl{padding:0 24px 8px}
+.ev-note{margin:0;padding:0 24px 18px;font-size:12px;color:var(--text-d3)}
+.pipeline-n + .readout{margin:clamp(40px,5vw,64px) 0 0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+@media (max-width:480px){.v-why li{grid-template-columns:1fr;gap:2px}}
+.hero-ship .hero-bg picture{height:100%}
+@media (max-width:760px){.hero-ship .hero-bg picture{height:auto}}
+@media (min-width:761px){.hero-ship .hero-bg::after{background:linear-gradient(90deg,rgba(0,9,13,1) 0,rgba(0,9,13,.9) 26%,rgba(0,9,13,0) 56%),linear-gradient(180deg,rgba(0,9,13,.5) 0,rgba(0,9,13,0) 16%)}}
+.hero-ship .hero-foot{margin:0 auto}

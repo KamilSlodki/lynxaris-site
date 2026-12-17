@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://lynxaris.com/">
 <meta property="og:site_name" content="Lynxaris">
 <meta property="og:title" content="Lynxaris: Global Trade &amp; Risk Intelligence">
-<meta property="og:description" content="Decide whether a trade can proceed, and preserve the evidence: sanctions, export controls and route risk in one reviewable decision.">
+<meta property="og:description" content="Know the risk before you ship. Check the parties, goods and route behind each shipment, and see what needs review and why.">
 <meta property="og:image" content="https://lynxaris.com/assets/og-image.png?v=20260904b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,8 +23,8 @@
 <link rel="icon" href="/assets/favicon.svg?v=20261207" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
 <link rel="preload" href="/assets/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/img/hero-earth-2400.avif" type="image/avif" media="(min-width:761px)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/lx.css?v=20261217">
+<link rel="preload" as="image" href="/assets/img/hero-ship-2400.webp" type="image/webp" media="(min-width:1201px)" fetchpriority="high">
+<link rel="stylesheet" href="/assets/lx.css?v=20261217b">
 </head>
 <body>
 
@@ -47,47 +47,37 @@
 
 <main id="main">
 
-  <section class="hero" aria-labelledby="h-hero">
+  <section class="hero hero-ship" aria-labelledby="h-hero">
     <div class="hero-bg">
       <picture>
-        <source media="(max-width:760px)" type="image/avif" srcset="/assets/img/hero-earth-m.avif" width="900" height="720">
-        <source media="(max-width:760px)" type="image/webp" srcset="/assets/img/hero-earth-m.webp" width="900" height="720">
-        <source type="image/avif" srcset="/assets/img/hero-earth-1200.avif 1200w, /assets/img/hero-earth-2400.avif 2400w" sizes="100vw">
-        <source type="image/webp" srcset="/assets/img/hero-earth-1200.webp 1200w, /assets/img/hero-earth-2400.webp 2400w" sizes="100vw">
-        <img src="/assets/img/hero-earth-2400.jpg" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
+        <source media="(max-width:760px)" type="image/webp" srcset="/assets/img/hero-ship-m.webp" width="900" height="900">
+        <source type="image/webp" srcset="/assets/img/hero-ship-1200.webp 1200w, /assets/img/hero-ship-2400.webp 2400w" sizes="100vw">
+        <img src="/assets/img/hero-ship-2400.jpg" width="2400" height="1200" alt="A loaded container ship seen from above, with a demonstration annotation: shipment 024, review required, consignee match." fetchpriority="high" decoding="async">
       </picture>
     </div>
     <div class="wrap">
-      <p class="eyebrow">Sanctions · Export controls · Route risk</p>
-      <h1 id="h-hero" class="display">Decide whether a trade can proceed.<br class="br-d"> Preserve the evidence.</h1>
-      <p class="lede">Lynxaris screens the parties, classifies the goods and scores the route of an
-        operation. It returns one decision with its reasons, its sources and the list versions it used.</p>
+      <p class="eyebrow">Trade risk intelligence</p>
+      <h1 id="h-hero" class="display">Know the risk<br> before you ship.</h1>
+      <p class="lede">Check the parties, goods and route behind each shipment. See what needs review
+        and why.</p>
       <div class="cta">
-        <a class="btn btn-1" data-track="cta-access-hero" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request private access</a>
-        <a class="link-line" data-track="cta-explore" href="#decision">See how it decides</a>
+        <a class="btn btn-1" data-track="cta-explore" href="#decision">Explore the example <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="wrap hero-foot">
-      <dl class="readout" aria-label="What the system covers">
-        <div><dt>Lists</dt><dd>OFAC · EU · UK · UN</dd></div>
-        <div><dt>Controls</dt><dd>EU 2021/821 · Annex I</dd></div>
-        <div><dt>Routes</dt><dd>Sea · Air · Rail · Road</dd></div>
-        <div><dt>Decision</dt><dd>CLEAR · REVIEW · BLOCK</dd></div>
-      </dl>
-      <p class="credit">Earth at night: NASA Earth Observatory, Black Marble 2016 (public domain).
-        Corridors and the nine maritime chokepoints: the Lynxaris route model. No operating state shown.</p>
+      <p class="credit">Illustration, not a photograph of a real vessel. The annotation is demonstration data.</p>
     </div>
   </section>
 
-  <section class="sec grid-bg" id="decision" aria-labelledby="h-one">
+  <section class="sec" id="decision" aria-labelledby="h-one">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="idx">The decision</p>
-          <h2 id="h-one" class="h2">Every operation ends in one decision.</h2>
+          <p class="idx">Shipment 024 · demonstration</p>
+          <h2 id="h-one" class="h2">Every shipment ends in one decision.</h2>
         </div>
-        <p class="lede">Three checks run on the same operation. What comes out is a single record:
-          the verdict, the reasons behind it, the list versions used and a hash that makes it reproducible.</p>
+        <p class="lede">The same shipment, taken through the product: who is involved, what is
+          shipped and which way it goes.</p>
       </div>
       <div class="flow">
         <ol class="flow-in">
@@ -96,18 +86,28 @@
           <li><span class="k">Route</span><b>Scored leg by leg through the chokepoints it crosses.</b><span class="d">The worst leg decides.</span></li>
         </ol>
         <div class="flow-gate" aria-hidden="true"><span>Gate</span></div>
-        <figure class="record">
-          <div class="rec-head"><span>Decision record</span><span>Illustrative values</span></div>
-          <dl>
-            <dt>verdict</dt><dd class="v-review">REVIEW</dd>
-            <dt>reasons</dt><dd>PARTY_FLAG: consignee<br>ROUTE_MEDIUM<br>GOODS_NOT_EVALUATED: export_control</dd>
-            <dt>dataset_versions</dt><dd>ofac_sdn · eu · uk · un, one version each</dd>
-            <dt>ruleset_version</dt><dd>2026-12-02.4</dd>
-            <dt>integrity_hash</dt><dd>sha-256 of the stored record</dd>
-            <dt>case</dt><dd>open · second reviewer required</dd>
-          </dl>
-          <figcaption>Field names and reason codes as the product stores them. The values are an
-            example, not a customer record.</figcaption>
+        <figure class="record verdict">
+          <div class="rec-head"><span>Decision</span><span>Demonstration data</span></div>
+          <p class="v-line"><i class="v-dot"></i>Review required</p>
+          <ul class="v-why">
+            <li><span>Parties</span>The consignee matches a sanctions list entry.</li>
+            <li><span>Goods</span>Export control was not evaluated. It is reported, not cleared.</li>
+            <li><span>Route</span>Medium exposure on one leg.</li>
+          </ul>
+          <p class="v-next">A second reviewer must sign before the case can close.</p>
+          <details class="evidence">
+            <summary data-track="inspect-evidence">Inspect the evidence</summary>
+            <dl>
+              <dt>verdict</dt><dd class="v-review">REVIEW</dd>
+              <dt>reasons</dt><dd>PARTY_FLAG: consignee<br>ROUTE_MEDIUM<br>GOODS_NOT_EVALUATED: export_control</dd>
+              <dt>dataset_versions</dt><dd>ofac_sdn · eu · uk · un, one version each</dd>
+              <dt>ruleset_version</dt><dd>2026-12-02.4</dd>
+              <dt>integrity_hash</dt><dd>sha-256 of the stored record</dd>
+              <dt>case</dt><dd>open · second reviewer required</dd>
+            </dl>
+            <p class="ev-note">Field names and reason codes as the product stores them. The values are
+              an example, not a customer record.</p>
+          </details>
         </figure>
       </div>
     </div>
@@ -197,6 +197,12 @@
         <li><b>Gate</b><p>CLEAR, REVIEW or BLOCK. Legal and security reasons on separate axes.</p></li>
         <li><b>Record</b><p>Stored with its list versions and ruleset, and hashed.</p></li>
       </ol>
+      <dl class="readout" aria-label="What the system covers">
+        <div><dt>Lists</dt><dd>OFAC · EU · UK · UN</dd></div>
+        <div><dt>Controls</dt><dd>EU 2021/821 · Annex I</dd></div>
+        <div><dt>Routes</dt><dd>Sea · Air · Rail · Road</dd></div>
+        <div><dt>Decision</dt><dd>CLEAR · REVIEW · BLOCK</dd></div>
+      </dl>
       <div class="deeper deeper-d">
         <a class="deeper-card" data-track="cta-technology" href="/technology">
           <span class="k">Technology</span>
