@@ -563,3 +563,16 @@ html{scroll-padding-top:92px}
     -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 11%,#000 89%,transparent 100%);
     mask-image:linear-gradient(180deg,transparent 0,#000 11%,#000 89%,transparent 100%)}
 }
+
+/* v9 (17/12): el titular vuelve a ser un bloque contenido, más pequeño, que no pisa el buque. Orden en una
+   columna: etiqueta, titular, frase, acción; los tres ámbitos debajo, en pequeño. */
+.hero-ship .hb{max-width:420px}
+.hero-ship .hb-top{padding-bottom:12px;font-size:10.5px;letter-spacing:.22em}
+.hero-ship .hb-title{margin-top:26px;font-size:clamp(30px,2.5vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:500}
+.hero-ship .hb-body{display:block;margin-top:18px}
+.hero-ship .hb-lede{font-size:15px;line-height:1.6;max-width:25em;color:#aab7c2}
+.hero-ship .hb-cta{margin-top:26px;padding:11px 18px;font-size:14px}
+.hero-ship .hb-meta{margin-top:34px}
+.hero-ship .hb-meta div{padding-top:12px}
+.hero-ship .hb-meta dd{font-size:13px}
+@media (min-width:761px){.hero-ship .hb-meta{grid-template-columns:auto auto 1fr}.hero-ship .hb-meta dd{white-space:nowrap}}
