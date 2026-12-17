@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lynxaris: Global Trade &amp; Risk Intelligence</title>
-<meta name="description" content="Lynxaris checks the parties, goods and route of a shipment against sanctions lists, EU dual-use controls and the chokepoints it crosses, and gives one answer with the evidence behind it.">
+<meta name="description" content="Lynxaris screens the parties, classifies the goods and scores the route of a trade operation, and returns one decision with its reasons, its sources and the list versions it used.">
 <link rel="canonical" href="https://lynxaris.com/">
 <meta name="robots" content="index, follow">
 
@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://lynxaris.com/">
 <meta property="og:site_name" content="Lynxaris">
 <meta property="og:title" content="Lynxaris: Global Trade &amp; Risk Intelligence">
-<meta property="og:description" content="Know whether a shipment can go before it leaves: sanctions, dual-use controls and route risk in one answer, with the evidence kept.">
+<meta property="og:description" content="Decide whether a trade can proceed, and preserve the evidence: sanctions, export controls and route risk in one reviewable decision.">
 <meta property="og:image" content="https://lynxaris.com/assets/og-image.png?v=20260904b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
 <link rel="preload" href="/assets/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/img/hero-earth-2400.avif" type="image/avif" media="(min-width:761px)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/lx.css?v=20261215">
+<link rel="stylesheet" href="/assets/lx.css?v=20261217">
 </head>
 <body>
 
@@ -58,47 +58,93 @@
       </picture>
     </div>
     <div class="wrap">
-      <p class="eyebrow">Trade compliance for exporters</p>
-      <h1 id="h-hero" class="display">Know if a shipment can go <b>before it leaves.</b></h1>
-      <p class="lede">Lynxaris checks who is involved, what is being shipped and which way it goes, and
-        returns one answer: clear, review or block. The evidence behind it is kept.</p>
+      <p class="eyebrow">Sanctions · Export controls · Route risk</p>
+      <h1 id="h-hero" class="display">Decide whether a trade can proceed.<br class="br-d"> Preserve the evidence.</h1>
+      <p class="lede">Lynxaris screens the parties, classifies the goods and scores the route of an
+        operation. It returns one decision with its reasons, its sources and the list versions it used.</p>
       <div class="cta">
         <a class="btn btn-1" data-track="cta-access-hero" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request private access</a>
-        <a class="link-line" data-track="cta-explore" href="#platform">Explore the platform</a>
+        <a class="link-line" data-track="cta-explore" href="#decision">See how it decides</a>
       </div>
     </div>
     <div class="wrap hero-foot">
+      <dl class="readout" aria-label="What the system covers">
+        <div><dt>Lists</dt><dd>OFAC · EU · UK · UN</dd></div>
+        <div><dt>Controls</dt><dd>EU 2021/821 · Annex I</dd></div>
+        <div><dt>Routes</dt><dd>Sea · Air · Rail · Road</dd></div>
+        <div><dt>Decision</dt><dd>CLEAR · REVIEW · BLOCK</dd></div>
+      </dl>
       <p class="credit">Earth at night: NASA Earth Observatory, Black Marble 2016 (public domain).
         Corridors and the nine maritime chokepoints: the Lynxaris route model. No operating state shown.</p>
     </div>
   </section>
 
-  <section class="sec on-light" aria-labelledby="h-one">
-    <div class="wrap split">
-      <div>
-        <p class="idx">What it checks</p>
-        <h2 id="h-one" class="h2">Four questions <b>behind every shipment.</b></h2>
+  <section class="sec grid-bg" id="decision" aria-labelledby="h-one">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="idx">The decision</p>
+          <h2 id="h-one" class="h2">Every operation ends in one decision.</h2>
+        </div>
+        <p class="lede">Three checks run on the same operation. What comes out is a single record:
+          the verdict, the reasons behind it, the list versions used and a hash that makes it reproducible.</p>
       </div>
-      <ul class="dims">
-        <li><span class="k">Parties</span><p>Is anyone on the OFAC, EU, UK or UN lists? <span>Every match shows why it matched.</span></p></li>
-        <li><span class="k">Goods</span><p>Is the HS code covered by EU dual-use Annex I? <span>If it cannot be checked, it is not cleared.</span></p></li>
-        <li><span class="k">Route</span><p>Which chokepoints does it cross, and how risky is each leg? <span>The riskiest leg sets the result.</span></p></li>
-        <li><span class="k">Evidence</span><p>Could you show it to an auditor next year? <span>Each decision is saved with the list versions it used.</span></p></li>
+      <div class="flow">
+        <ol class="flow-in">
+          <li><span class="k">Parties</span><b>Screened against the OFAC, EU, UK and UN lists.</b><span class="d">Every match carries a reason code.</span></li>
+          <li><span class="k">Goods</span><b>HS code checked against Annex I of Regulation (EU) 2021/821.</b><span class="d">Goods that were not evaluated are never reported as clear.</span></li>
+          <li><span class="k">Route</span><b>Scored leg by leg through the chokepoints it crosses.</b><span class="d">The worst leg decides.</span></li>
+        </ol>
+        <div class="flow-gate" aria-hidden="true"><span>Gate</span></div>
+        <figure class="record">
+          <div class="rec-head"><span>Decision record</span><span>Illustrative values</span></div>
+          <dl>
+            <dt>verdict</dt><dd class="v-review">REVIEW</dd>
+            <dt>reasons</dt><dd>PARTY_FLAG: consignee<br>ROUTE_MEDIUM<br>GOODS_NOT_EVALUATED: export_control</dd>
+            <dt>dataset_versions</dt><dd>ofac_sdn · eu · uk · un, one version each</dd>
+            <dt>ruleset_version</dt><dd>2026-12-02.4</dd>
+            <dt>integrity_hash</dt><dd>sha-256 of the stored record</dd>
+            <dt>case</dt><dd>open · second reviewer required</dd>
+          </dl>
+          <figcaption>Field names and reason codes as the product stores them. The values are an
+            example, not a customer record.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec on-ocean" aria-labelledby="h-rules">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="idx">Engineering rules</p>
+          <h2 id="h-rules" class="h2">Rules the system will not break.</h2>
+        </div>
+        <p class="lede">Each one is an architecture decision, written down and held by tests that
+          were first seen to fail.</p>
+      </div>
+      <ul class="ledger ledger-xl">
+        <li><span class="id">ADR-0077</span><b>Only a legal reason can block.</b><p>A security signal can send a decision to review. It cannot stop a lawful shipment.</p></li>
+        <li><span class="id">ADR-0079</span><b>Goods that were not evaluated are never clear.</b><p>"Not checked" and "clean" are different answers, and they stay different.</p></li>
+        <li><span class="id">ADR-0086</span><b>An empty list is not "no match".</b><p>If a sanctions list fails to load, nothing comes back clear.</p></li>
+        <li><span class="id">ADR-0080</span><b>A route is as risky as its worst leg.</b><p>Risk that cannot be placed on a leg is declared as such.</p></li>
       </ul>
+      <p class="more"><a class="link-line" data-track="cta-deeper-technology" href="/technology">All the rules and a worked example</a></p>
     </div>
   </section>
 
   <section class="sec" id="platform" aria-labelledby="h-two">
     <div class="wrap">
-      <p class="idx">The product</p>
-      <h2 id="h-two" class="h2">What you work with <b>every day.</b></h2>
-      <div class="shots">
+      <div class="sec-head">
+        <div>
+          <p class="idx">The product</p>
+          <h2 id="h-two" class="h2">The product, as it runs today.</h2>
+        </div>
+        <p class="lede">Two screens from the private beta. Both show demonstration data and are
+          labelled as such.</p>
+      </div>
+      <div class="shots shots-xl">
         <article class="shot">
-          <div class="shot-txt">
-            <h3>The corridor <b>monitor.</b></h3>
-            <p>Each trade corridor, leg by leg, with the recommended decision and its reasons.
-              Data that is missing or out of date is marked, not hidden.</p>
-          </div>
           <figure class="frame">
             <div class="frame-bar"><span>Monitor · Operations Grid</span><span>Demonstration data</span></div>
             <picture>
@@ -107,13 +153,13 @@
                    alt="The Lynxaris monitor: a map of trade corridors with one corridor selected and its recommended decision, REVIEW, with the reasons and the data that is not up to date.">
             </picture>
           </figure>
+          <div class="shot-txt">
+            <h3>Monitor</h3>
+            <p>Every corridor, leg by leg, with the recommended decision and its reasons. Data that
+              is missing or out of date is marked on screen, never hidden.</p>
+          </div>
         </article>
         <article class="shot">
-          <div class="shot-txt">
-            <h3>The decision <b>record.</b></h3>
-            <p>One answer per shipment, with the reasons and the list versions it used. Export it as a
-              PDF, watch it for list changes or open a case from it.</p>
-          </div>
           <figure class="frame">
             <div class="frame-bar"><span>Decision record</span><span>Demonstration data · public list entry</span></div>
             <picture>
@@ -122,28 +168,39 @@
                    alt="A decision for a shipment from Turkey to Germany: Blocked, with reason codes, the sanctions list entries matched and the list versions used.">
             </picture>
           </figure>
+          <div class="shot-txt">
+            <h3>Decision record</h3>
+            <p>The verdict for one operation, the list entries it matched and the list versions
+              used. It exports as a PDF and can be watched for list changes.</p>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="sec on-light" id="how-it-decides" aria-labelledby="h-how">
+  <section class="sec on-steel" id="how-it-decides" aria-labelledby="h-how">
     <div class="wrap">
-      <p class="idx">How a decision is made</p>
-      <h2 id="h-how" class="h2">From official sources <b>to an answer you can defend.</b></h2>
-      <ol class="pipeline pipeline-l">
-        <li><b>Ingest</b><p>Official lists, tariffs, vessel and hazard feeds, each used under its licence.</p></li>
-        <li><b>Normalise</b><p>Names are transliterated and every published alias is kept.</p></li>
-        <li><b>Screen</b><p>Parties are matched against the lists, with a score and a reason.</p></li>
-        <li><b>Classify</b><p>HS codes are compared with the dual-use annex.</p></li>
-        <li><b>Route</b><p>Each leg and chokepoint is scored.</p></li>
-        <li><b>Decide</b><p>Clear, review or block. Only a legal reason can block.</p></li>
-        <li><b>Record</b><p>The result is stored and hashed so it can be reproduced.</p></li>
+      <div class="sec-head">
+        <div>
+          <p class="idx">Pipeline</p>
+          <h2 id="h-how" class="h2">Seven stages between a question and an answer.</h2>
+        </div>
+        <p class="lede">A check is an operation, not a name. This is what happens to it, in order.
+          Every stage exists in the product today.</p>
+      </div>
+      <ol class="pipeline pipeline-n">
+        <li><b>Ingest</b><p>Official lists, tariffs, vessels and hazard feeds, each behind a licence gate.</p></li>
+        <li><b>Normalise</b><p>Names transliterated, every published alias kept.</p></li>
+        <li><b>Screen</b><p>Every party against the lists, with a reason per match.</p></li>
+        <li><b>Classify</b><p>The goods, by HS code, against the dual-use annex.</p></li>
+        <li><b>Route</b><p>Leg by leg through the chokepoints crossed.</p></li>
+        <li><b>Gate</b><p>CLEAR, REVIEW or BLOCK. Legal and security reasons on separate axes.</p></li>
+        <li><b>Record</b><p>Stored with its list versions and ruleset, and hashed.</p></li>
       </ol>
-      <div class="deeper">
-        <a class="deeper-card" data-track="cta-deeper-technology" href="/technology">
+      <div class="deeper deeper-d">
+        <a class="deeper-card" data-track="cta-technology" href="/technology">
           <span class="k">Technology</span>
-          <span class="t">The seven stages in full, the rules the system will not break and a worked example.</span>
+          <span class="t">The seven stages in full and the corridor network, listed as text.</span>
         </a>
         <a class="deeper-card" data-track="cta-deeper-trust" href="/trust">
           <span class="k">Trust</span>
@@ -153,12 +210,16 @@
     </div>
   </section>
 
-  <section class="sec on-steel" aria-labelledby="h-three">
+  <section class="sec on-ocean" aria-labelledby="h-three">
     <div class="wrap">
-      <p class="idx">The route network</p>
-      <h2 id="h-three" class="h2">The corridors <b>it evaluates.</b></h2>
-      <p class="lede">Sea, air, rail and road corridors used by the route model, drawn from the same
-        geometry as the product.</p>
+      <div class="sec-head">
+        <div>
+          <p class="idx">The network</p>
+          <h2 id="h-three" class="h2">The corridors it evaluates.</h2>
+        </div>
+        <p class="lede">Sea, air, rail and road corridors, drawn from the product's own geometry.
+          Sea lanes follow the passages ships use and are checked against the coastline.</p>
+      </div>
     </div>
     <figure class="net">
       <picture>
@@ -175,22 +236,27 @@
       </ul>
       <figcaption class="net-cap">
         <span class="credit">Land: Natural Earth 1:110m · Equal Earth projection · no operating state shown</span>
-        <a class="link-line" data-track="cta-technology" href="/technology">How it decides</a>
       </figcaption>
     </figure>
   </section>
 
-  <section class="sec on-light close" id="access" aria-labelledby="h-four">
+  <section class="sec close" id="access" aria-labelledby="h-four">
     <div class="wrap">
-      <p class="idx">Private beta</p>
-      <h2 id="h-four" class="h2">Tell us about <b>your shipments.</b></h2>
-      <p class="lede">Lynxaris is in private beta. Access starts with a short call about the
-        decisions you need to make and defend.</p>
-      <div class="cta">
-        <a class="btn btn-1" data-track="cta-access-close" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request private access</a>
-        <a class="link-line" data-track="cta-trust" href="/trust">Sources and limits</a>
+      <div class="sec-head">
+        <div>
+          <p class="idx">Private beta</p>
+          <h2 id="h-four" class="h2">Bring an operation you need to defend.</h2>
+        </div>
+        <div>
+          <p class="lede">Lynxaris is in private beta. Access starts with a conversation about a
+            real decision: the parties, the goods and the route.</p>
+          <div class="cta">
+            <a class="btn btn-1" data-track="cta-access-close" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request private access</a>
+            <a class="link-line" data-track="cta-trust" href="/trust">Sources and limits</a>
+          </div>
+        </div>
       </div>
-      <div class="state">
+      <div class="state state-d">
         <div><b>Status</b>Private beta. Not yet generally available.</div>
         <div><b>Not</b>Legal advice or a licence determination.</div>
         <div><b>Shown here</b>No customer logos, badges or uptime figures until they are true.</div>
@@ -205,7 +271,7 @@
     <div class="foot-grid">
       <div>
         <img src="/assets/lynxaris-wordmark.svg?v=20261207" width="1110" height="128" alt="Lynxaris" loading="lazy" decoding="async">
-        <p>Trade compliance and route risk.<br>Built by SatData Solutions · Valencia, Spain · EU</p>
+        <p>Trade risk intelligence.<br>Built by SatData Solutions · Valencia, Spain · EU</p>
       </div>
       <div>
         <h4>Platform</h4>
