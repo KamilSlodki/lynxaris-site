@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
 <link rel="preload" href="/assets/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/img/hero-ship-1774.webp" type="image/webp" media="(min-width:1201px)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/lx.css?v=20261217g">
+<link rel="stylesheet" href="/assets/lx.css?v=20261227">
 </head>
 <body>
 
@@ -154,17 +154,17 @@
           <p class="idx">The product</p>
           <h2 id="h-two" class="h2">The product, as it runs today.</h2>
         </div>
-        <p class="lede">Two screens from the private beta. Both show demonstration data and are
-          labelled as such.</p>
+        <p class="lede">Two screens from the private beta. The shipment is a test; the list entries
+          and the events on the map come from public sources.</p>
       </div>
       <div class="shots shots-xl">
         <article class="shot">
           <figure class="frame">
-            <div class="frame-bar"><span>Monitor · Operations Grid</span><span>Demonstration data</span></div>
+            <div class="frame-bar"><span>Monitor</span><span>Private beta · 27 December 2026</span></div>
             <picture>
-              <source type="image/avif" srcset="/assets/img/product-monitor.avif">
-              <img src="/assets/img/product-monitor.webp" width="1600" height="1000" loading="lazy" decoding="async"
-                   alt="The Lynxaris monitor: a map of trade corridors with one corridor selected and its recommended decision, REVIEW, with the reasons and the data that is not up to date.">
+              <source type="image/avif" srcset="/assets/img/product-monitor-1227.avif">
+              <img src="/assets/img/product-monitor-1227.webp" width="2400" height="1500" loading="lazy" decoding="async"
+                   alt="The Lynxaris monitor: a map of sea, air, rail and road corridors with Europe to Asia via Suez selected. Recommended decision: reroute via the Cape of Good Hope, with the points each reason adds and a note that the baseline is not measured.">
             </picture>
           </figure>
           <div class="shot-txt">
@@ -175,11 +175,11 @@
         </article>
         <article class="shot">
           <figure class="frame">
-            <div class="frame-bar"><span>Decision record</span><span>Demonstration data · public list entry</span></div>
+            <div class="frame-bar"><span>Decision record · shipment 024</span><span>Test shipment · public list entries</span></div>
             <picture>
-              <source type="image/avif" srcset="/assets/img/product-decision.avif">
-              <img src="/assets/img/product-decision.webp" width="1600" height="1000" loading="lazy" decoding="async"
-                   alt="A decision for a shipment from Turkey to Germany: Blocked, with reason codes, the sanctions list entries matched and the list versions used.">
+              <source type="image/avif" srcset="/assets/img/product-decision-024.avif">
+              <img src="/assets/img/product-decision-024.webp" width="2400" height="749" loading="lazy" decoding="async"
+                   alt="The decision for shipment 024: Review, because the counterparty matches sanctions list entries and the goods may be under export control. It shows each matched entry, the list versions used and that the value was not declared.">
             </picture>
           </figure>
           <div class="shot-txt">
@@ -188,6 +188,46 @@
               used. It exports as a PDF and can be watched for list changes.</p>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec on-ocean" id="who" aria-labelledby="h-who">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="idx">Who uses it</p>
+          <h2 id="h-who" class="h2">Four jobs, one record.</h2>
+        </div>
+        <p class="lede">The same operation is read by different people, each with a question of
+          their own.</p>
+      </div>
+      <div class="sheet sheet-plain" role="table" aria-label="Who uses Lynxaris and what they get">
+        <div class="sh-head" role="row">
+          <span role="columnheader">Role</span>
+          <span role="columnheader">The question</span>
+          <span role="columnheader">What they leave with</span>
+        </div>
+        <div class="sh-row" role="row">
+          <h3 role="cell">Freight forwarder</h3>
+          <p role="cell" class="how">Can this shipment go out?</p>
+          <p role="cell" class="found">A verdict on the parties, the goods and the countries, with the reason for each finding.</p>
+        </div>
+        <div class="sh-row" role="row">
+          <h3 role="cell">Export compliance</h3>
+          <p role="cell" class="how">Can I defend this decision later?</p>
+          <p role="cell" class="found">The list entry, its version and a PDF. Cases can require a second person to approve.</p>
+        </div>
+        <div class="sh-row" role="row">
+          <h3 role="cell">Customs broker</h3>
+          <p role="cell" class="how">What did I decide, and against which lists?</p>
+          <p role="cell" class="found">A register of past decisions, each with the list versions used that day.</p>
+        </div>
+        <div class="sh-row" role="row">
+          <h3 role="cell">Logistics and risk</h3>
+          <p role="cell" class="how">What changed on my routes?</p>
+          <p role="cell" class="found">Corridors with their exposure and alternatives, and a notice when a watched decision is affected.</p>
+        </div>
       </div>
     </div>
   </section>

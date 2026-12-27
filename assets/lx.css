@@ -576,3 +576,6 @@ html{scroll-padding-top:92px}
 .hero-ship .hb-meta div{padding-top:12px}
 .hero-ship .hb-meta dd{font-size:13px}
 @media (min-width:761px){.hero-ship .hb-meta{grid-template-columns:auto auto 1fr}.hero-ship .hb-meta dd{white-space:nowrap}}
+
+/* Hoja sin punto de estado (perfiles): el texto no lleva sangría */
+.sheet-plain .sh-row .found{padding-left:0}
