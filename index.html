@@ -22,518 +22,123 @@
 
 <link rel="icon" href="/assets/favicon.svg?v=20261207" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
-<link rel="preload" href="/assets/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/img/hero-ship-1774.webp" type="image/webp" media="(min-width:1201px)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/lx.css?v=20261228d">
+<link rel="stylesheet" href="/assets/d.css?v=20261228">
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="lx-head">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Lynxaris home">
-      <img src="/assets/lynxaris-wordmark.svg?v=20261207" width="1110" height="128" alt="Lynxaris" decoding="async">
-    </a>
-    <nav class="lx-nav" aria-label="Primary">
-      <a href="/#platform" class="hide-s">Platform</a>
-      <a href="/technology">Technology</a>
-      <a href="/trust">Trust</a>
-      <a href="/about" class="hide-s">About</a>
-      <a href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access" class="nav-cta" data-track="cta-access-nav">Request access</a>
-    </nav>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="Lynxaris home"><img src="/assets/lynxaris-wordmark.svg?v=20261207" alt="Lynxaris" width="150" height="17"></a>
+<nav aria-label="Primary"><a class="nav-b" href="/#capabilities" data-mega aria-expanded="false">Platform</a><a href="/#solutions">Solutions</a><a href="/intelligence/">Intelligence</a><a href="/technology">Technology</a><a href="/trust">Sources and limits</a></nav>
+<a class="top-cta" data-track="cta-access-nav" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request access</a></div>
+<div class="mega" hidden data-group><div class="wrap"><ul class="mega-idx"><li><button type="button" data-pick="c1" aria-pressed="true">Counterparty intelligence</button></li><li><button type="button" data-pick="c2" aria-pressed="false">Export control intelligence</button></li><li><button type="button" data-pick="c3" aria-pressed="false">Route intelligence</button></li><li><button type="button" data-pick="c4" aria-pressed="false">Monitoring</button></li><li><button type="button" data-pick="c5" aria-pressed="false">Decision record and cases</button></li><li><button type="button" data-pick="c6" aria-pressed="false">Evidence and audit</button></li></ul><div class="mega-pan"><div data-show="c1"><p class="mq">Who are we dealing with?</p><p class="md">Names are screened against the OFAC, EU, UK and UN lists. Every alias is matched, and each match carries its list and legal reference.</p><img class="" src="/assets/img/sc-024-screening.webp" alt="Counterparty intelligence" loading="lazy"></div><div data-show="c2"><p class="mq">Can these goods be exported?</p><p class="md">The description is compared with Annex I of the EU dual-use regulation. A candidate control is shown as a candidate, not as a ruling.</p><img class="" src="/assets/img/product-decision-024.webp" alt="Export control intelligence" loading="lazy"></div><div data-show="c3"><p class="mq">What could disrupt this shipment?</p><p class="md">Each corridor carries a recommendation with the points behind every reason, and a simulation of closing a chokepoint.</p><img class="" src="/assets/img/sc-suez-monitor.webp" alt="Route intelligence" loading="lazy"></div><div data-show="c4"><p class="mq">What has changed since we decided?</p><p class="md">Lists are ingested daily. When an entry behind a stored decision changes, an alert reopens it.</p><img class="" src="/assets/img/product-alert-1228.webp" alt="Monitoring" loading="lazy"></div><div data-show="c5"><p class="mq">How do we resolve the risk?</p><p class="md">Every decision is stored with its inputs. A case opens from it, and a decision that needs four eyes cannot be approved by its author.</p><img class="" src="/assets/img/product-register-1228.webp" alt="Decision record and cases" loading="lazy"></div><div data-show="c6"><p class="mq">Can we demonstrate our decision?</p><p class="md">The decision exports as a PDF with its digest, the matches and the version of every list it used.</p><img class="" src="/assets/img/sc-wine-decision.webp" alt="Evidence and audit" loading="lazy"></div></div></div></div></header>
 
 <main id="main">
+<section class="hero dark"><img class="hero-bg" src="/assets/img/hero-ship-1774.webp" alt="">
+<div class="wrap"><p class="eyebrow">Trade risk intelligence</p><h1>Know the risk<br>before you ship.</h1>
+<p class="lede">Screen counterparties, assess export controls and identify route exposure in a single, evidence-backed decision.</p>
+<p class="acts"><a class="btn" href="#platform">Explore a shipment</a><a class="lnk" href="#demo">Request a demonstration</a></p></div>
+<div class="hero-dims"><div class="wrap"><p class="dims-n">From the test operations on this page</p>
+<a href="#platform"><span>Parties</span>The consignee matches entries on two sanctions lists</a>
+<a href="#platform"><span>Goods</span>Candidate dual-use control 0B001</a>
+<a href="#route"><span>Route</span>Suez corridor at critical risk; the Cape scores 54 points lower</a></div></div>
+<p class="credit">Illustration, not a photograph.</p></section>
 
-  <section class="hero hero-ship" aria-labelledby="h-hero">
-    <div class="hero-bg">
-      <picture>
-        <source media="(max-width:760px)" type="image/webp" srcset="/assets/img/hero-ship-m.webp" width="887" height="887">
-        <source type="image/webp" srcset="/assets/img/hero-ship-1200.webp 1200w, /assets/img/hero-ship-1774.webp 1774w" sizes="100vw">
-        <img src="/assets/img/hero-ship-1774.jpg" width="1774" height="887" alt="A loaded container ship seen from above, with a demonstration annotation: shipment 024, review required, consignee match." fetchpriority="high" decoding="async">
-      </picture>
-    </div>
-    <div class="wrap">
-      <div class="hb">
-        <div class="hb-top"><span>Trade risk intelligence</span><span>Private beta</span></div>
-        <h1 id="h-hero" class="hb-title">Know the risk<br> before you ship.</h1>
-        <div class="hb-body">
-          <p class="hb-lede">Check the parties, goods and route behind each shipment. See what needs review and why.</p>
-          <a class="hb-cta" data-track="cta-product" href="#platform">See the product <span aria-hidden="true">→</span></a>
-        </div>
-        <dl class="hb-meta">
-          <div><dt>Parties</dt><dd>OFAC · EU · UK · UN</dd></div>
-          <div><dt>Goods</dt><dd>EU dual-use, Annex I</dd></div>
-          <div><dt>Route</dt><dd>Leg by leg</dd></div>
-        </dl>
-      </div>
-    </div>
-    <div class="wrap hero-foot">
-      <p class="credit">Illustration, not a photograph of a real vessel. The annotation is demonstration data.</p>
-    </div>
-  </section>
+<section class="ivory sec" id="platform"><div class="wrap">
+<p class="eyebrow">The platform</p><h2>One operation.<br>A connected intelligence system.</h2>
+<p class="sec-lede">Shipment 024 is a test operation: a manufacturer in Germany, a consignee in the Emirates. One screen holds the whole decision. Choose what to look at.</p>
+<div class="xp" data-group data-state="decision"><div class="xp-tabs" role="group" aria-label="Part of the decision"><button type="button" data-pick="decision" aria-pressed="true">Decision</button><button type="button" data-pick="parties" aria-pressed="false">Parties</button><button type="button" data-pick="goods" aria-pressed="false">Goods</button><button type="button" data-pick="evidence" aria-pressed="false">Evidence</button><button type="button" data-pick="monitoring" aria-pressed="false">Monitoring</button></div>
+<div class="xp-frame"><img class="xp-main" src="/assets/img/product-decision-024.webp" alt="Decision screen for shipment 024: Review, with matches, export control, list versions and actions">
+<img class="xp-alt" src="/assets/img/product-alert-1228.webp" alt="Alert raised when a list entry behind a decision changes"></div>
+<div class="xp-cap"><p data-show="decision">Review, with the two reasons stated at the top.</p><p data-show="parties">The consignee matches entries on two lists. Each one carries its list and legal reference.</p><p data-show="goods">A candidate control, 0B001, marked as likely. Trade measures for HS 848180: no signal found. Value not declared, so value rules are not evaluated.</p><p data-show="evidence">The version of every list behind the decision, and a PDF that carries its digest.</p><p data-show="monitoring">When a list entry behind the decision changes, an alert reopens it.</p></div>
+<p class="note">Private beta &middot; 28 December 2026 &middot; test data &middot; <a href="/assets/img/product-decision-024.webp" target="_blank" rel="noopener">open the full screen</a></p></div>
+</div></section>
 
-  <section class="sec scn" id="platform" aria-labelledby="h-two">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="idx">The product, by operation</p>
-          <h2 id="h-two" class="h2">What are you planning to do?</h2>
-        </div>
-        <p class="lede">Three operations taken through the product. The screens are from the private
-          beta; party names are test data and the list entries are public.</p>
-      </div>
-      <div class="sc-cards">
-        <a class="sc-card" href="#sc-wine" data-pick="sc-wine" data-track="scenario-wine">
-          <span class="sc-route">Importing · China → Spain</span>
-          <strong>Can I buy from this supplier?</strong>
-          <span class="sc-desc">An importer in Spain is offered bottled wine by a producer in China, through an agent it has never worked with.</span>
-          <span class="sc-who">Importers · Procurement · Freight forwarders</span>
-          <span class="sc-go">Explore scenario <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="sc-card" href="#sc-machinery" data-pick="sc-machinery" data-track="scenario-machinery">
-          <span class="sc-route">Exporting · Germany → United Arab Emirates</span>
-          <strong>Can this shipment leave?</strong>
-          <span class="sc-desc">A manufacturer is about to ship equipment to a consignee in the Emirates. Shipment 024, a test operation taken through the product.</span>
-          <span class="sc-who">Exporters · Export compliance · Customs brokers</span>
-          <span class="sc-go">Explore scenario <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="sc-card" href="#sc-suez" data-pick="sc-suez" data-track="scenario-suez">
-          <span class="sc-route">Routing · Asia → Europe</span>
-          <strong>What happens to my cargo if Suez closes?</strong>
-          <span class="sc-desc">A logistics manager has cargo booked through the Red Sea and needs to know how exposed it is and what the alternative costs in time.</span>
-          <span class="sc-who">Logistics · Supply chain risk · Freight forwarders</span>
-          <span class="sc-go">Explore scenario <span aria-hidden="true">→</span></span>
-        </a>
-      </div>
-      <div class="sc-view" data-viewer>
-      <section class="sc" id="sc-wine" data-scenario aria-labelledby="sc-wine-h">
-        <header class="sc-head">
-          <p class="sc-route">Importing · China → Spain</p>
-          <h3 id="sc-wine-h">Buying wine from a new supplier</h3>
-          <p class="sc-desc">An importer in Spain is offered bottled wine by a producer in China, through an agent it has never worked with.</p>
-          <ol class="sc-steps"><li><a href="#sc-wine-1" data-go><i>01</i>Parties</a></li><li><a href="#sc-wine-2" data-go><i>02</i>Goods</a></li><li><a href="#sc-wine-3" data-go><i>03</i>Route</a></li><li><a href="#sc-wine-4" data-go><i>04</i>Decision</a></li></ol>
-        </header>
-        <article class="sc-step" id="sc-wine-1" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>01</i>Parties</p>
-            <h4>Who am I dealing with?</h4>
-            <p>Both names are screened against the OFAC, EU, UK and UN lists. The winery returns no match. The agent it proposes resembles a listed entity, so a person has to confirm who it is before any payment.</p>
-            <p class="sc-lim">Test names; the list entry is public. Ownership is shown as it came back: no record in GLEIF.</p>
-          </div>
-          <figure class="frame sc-shot">
-            <div class="frame-bar"><span>Decision · parties</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/sc-wine-parties.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source type="image/avif" srcset="/assets/img/sc-wine-parties.avif">
-              <img src="/assets/img/sc-wine-parties.webp" width="1250" height="566" loading="lazy" decoding="async"
-                   alt="Two counterparties screened. Helan Ridge Winery: no signal found, no record in GLEIF. China Precision Machinery Trading: review, possible match with an entry on the OFAC SDN list.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <article class="sc-step" id="sc-wine-2" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>02</i>Goods</p>
-            <h4>Is the product restricted?</h4>
-            <p>The HS code is checked against the EU dual-use list and against the trade measures loaded. For bottled wine neither returns a signal.</p>
-            <p class="sc-lim">Duty rates are not calculated yet. Lynxaris says whether a measure applies, not what you will pay.</p>
-          </div>
-          <figure class="frame sc-shot">
-            <div class="frame-bar"><span>Decision · goods</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/sc-wine-goods.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source type="image/avif" srcset="/assets/img/sc-wine-goods.avif">
-              <img src="/assets/img/sc-wine-goods.webp" width="1250" height="310" loading="lazy" decoding="async"
-                   alt="Export control: no match on the list checked. Trade measures for HS 220421: no signal found. Declared value: not declared, value rules not evaluated. The list versions used are shown.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <article class="sc-step" id="sc-wine-3" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>03</i>Route</p>
-            <h4>Is the route safe?</h4>
-            <p>Cargo from China to Spain sails through the Red Sea and the Suez Canal. The monitor scores that corridor and shows the points each reason adds. Today it recommends rerouting.</p>
-            <p class="sc-lim">The corridor baseline is a reference value, not a measurement. The screen says so.</p>
-          </div>
-          <figure class="frame sc-shot sc-narrow">
-            <div class="frame-bar"><span>Monitor · corridor</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/sc-suez-why.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source type="image/avif" srcset="/assets/img/sc-suez-why.avif">
-              <img src="/assets/img/sc-suez-why.webp" width="833" height="1158" loading="lazy" decoding="async"
-                   alt="Corridor Europe to Asia via the Suez Canal. Recommended decision: reroute via the Cape of Good Hope. Reasons with their points: corridor baseline (not measured), conflict and war-risk zones, trade measures, active hazard alerts, sanctions exposure.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <article class="sc-step" id="sc-wine-4" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>04</i>Decision</p>
-            <h4>What do I do next?</h4>
-            <p>One verdict for the whole operation: Review, with its reasons. It is saved with the list versions used, exports as a PDF, can be watched for list changes and can open a case for a second person.</p>
-            <p class="sc-lim">Lynxaris proposes; a person decides. It is not legal advice.</p>
-          </div>
-          <figure class="frame sc-shot">
-            <div class="frame-bar"><span>Decision · China to Spain</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/sc-wine-decision.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source type="image/avif" srcset="/assets/img/sc-wine-decision.avif">
-              <img src="/assets/img/sc-wine-decision.webp" width="1250" height="1040" loading="lazy" decoding="async"
-                   alt="The full decision: Review. Reasons: critical security risk on the route and a possible sanctions match on a counterparty. Actions: Download PDF, Monitor, Open case.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <footer class="sc-foot" data-nav hidden>
-          <button type="button" data-prev>← Previous</button>
-          <span class="sc-count" data-count aria-live="polite"></span>
-          <button type="button" data-next>Next →</button>
-        </footer>
-      </section>
-      <section class="sc" id="sc-machinery" data-scenario aria-labelledby="sc-machinery-h">
-        <header class="sc-head">
-          <p class="sc-route">Exporting · Germany → United Arab Emirates</p>
-          <h3 id="sc-machinery-h">Shipping industrial equipment</h3>
-          <p class="sc-desc">A manufacturer is about to ship equipment to a consignee in the Emirates. Shipment 024, a test operation taken through the product.</p>
-          <ol class="sc-steps"><li><a href="#sc-machinery-1" data-go><i>01</i>Consignee</a></li><li><a href="#sc-machinery-2" data-go><i>02</i>Decision</a></li><li><a href="#sc-machinery-3" data-go><i>03</i>Record</a></li><li><a href="#sc-machinery-4" data-go><i>04</i>Afterwards</a></li></ol>
-        </header>
-        <article class="sc-step" id="sc-machinery-1" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>01</i>Consignee</p>
-            <h4>Is the consignee listed?</h4>
-            <p>One name, one verdict. Six entries need an analyst: each shows the list it comes from, its legal reference and how closely the name matches, plus the reasons behind the verdict.</p>
-            <p class="sc-lim">A US list entry is marked as informative in the EU unless there is a nexus.</p>
-          </div>
-          <figure class="frame sc-shot">
-            <div class="frame-bar"><span>Screening · consignee</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/sc-024-screening.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source media="(max-width:760px)" type="image/webp" srcset="/assets/img/sc-024-screening-m.webp" width="1277" height="520">
-              <source type="image/avif" srcset="/assets/img/sc-024-screening.avif">
-              <img src="/assets/img/sc-024-screening.webp" width="1277" height="1712" loading="lazy" decoding="async"
-                   alt="Screening of the consignee. Verdict: Review. Six matches on the OFAC SDN and EU lists with their legal references and match percentages. Reasons: part of the name matches, a high-risk programme, a sanctioned jurisdiction, a well-established alias.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <article class="sc-step" id="sc-machinery-2" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>02</i>Decision</p>
-            <h4>What does the operation come to?</h4>
-            <p>Review, for two reasons: the consignee matches list entries, and the goods may be controlled under entry 0B001 of the EU dual-use list.</p>
-            <p class="sc-lim">The dual-use result is an indication from the description and the HS code, not a classification.</p>
-          </div>
-          <figure class="frame sc-shot">
-            <div class="frame-bar"><span>Decision · shipment 024</span><span>Test shipment · public list entries</span></div>
-            <a class="frame-zoom" href="/assets/img/product-decision-024.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source media="(max-width:760px)" type="image/webp" srcset="/assets/img/sc-024-decision-m.webp" width="1250" height="749">
-              <source type="image/avif" srcset="/assets/img/product-decision-024.avif">
-              <img src="/assets/img/product-decision-024.webp" width="2400" height="749" loading="lazy" decoding="async"
-                   alt="The decision for shipment 024: Review. The counterparty matches sanctions list entries and the goods are likely controlled, entry 0B001. The list versions used are shown.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <article class="sc-step" id="sc-machinery-3" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>03</i>Record</p>
-            <h4>Where is this kept?</h4>
-            <p>Every decision stays in one register with its date and verdict. Each record keeps the list versions in force that day, and decisions taken under earlier rules are marked.</p>
-            <p class="sc-lim">The evidence PDF carries a SHA-256 integrity hash. It is not a signature.</p>
-          </div>
-          <figure class="frame sc-shot">
-            <div class="frame-bar"><span>Operations · register</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/product-register-1228.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source media="(max-width:760px)" type="image/webp" srcset="/assets/img/sc-024-register-m.webp" width="1300" height="1240">
-              <source type="image/avif" srcset="/assets/img/product-register-1228.avif">
-              <img src="/assets/img/product-register-1228.webp" width="2400" height="1470" loading="lazy" decoding="async"
-                   alt="The decision register: one row per operation with verdict, origin and destination, parties and date. Some rows are marked as monitored or as decided under earlier rules.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <article class="sc-step" id="sc-machinery-4" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>04</i>Afterwards</p>
-            <h4>What if a list changes later?</h4>
-            <p>A decision can be watched. When the lists behind it change, a notice appears with the facts that changed, to acknowledge or resolve.</p>
-            <p class="sc-lim">A watched decision cannot be unwatched from this screen yet.</p>
-          </div>
-          <figure class="frame sc-shot">
-            <div class="frame-bar"><span>Intelligence · watch alert</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/product-alert-1228.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source media="(max-width:760px)" type="image/webp" srcset="/assets/img/sc-024-alert-m.webp" width="780" height="450">
-              <source type="image/avif" srcset="/assets/img/product-alert-1228.avif">
-              <img src="/assets/img/product-alert-1228.webp" width="2400" height="570" loading="lazy" decoding="async"
-                   alt="The alert queue with one pending notice on a watched decision and the actions Acknowledge and Mark as resolved.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <footer class="sc-foot" data-nav hidden>
-          <button type="button" data-prev>← Previous</button>
-          <span class="sc-count" data-count aria-live="polite"></span>
-          <button type="button" data-next>Next →</button>
-        </footer>
-      </section>
-      <section class="sc" id="sc-suez" data-scenario aria-labelledby="sc-suez-h">
-        <header class="sc-head">
-          <p class="sc-route">Routing · Asia → Europe</p>
-          <h3 id="sc-suez-h">A disruption on the Suez corridor</h3>
-          <p class="sc-desc">A logistics manager has cargo booked through the Red Sea and needs to know how exposed it is and what the alternative costs in time.</p>
-          <ol class="sc-steps"><li><a href="#sc-suez-1" data-go><i>01</i>Monitor</a></li><li><a href="#sc-suez-2" data-go><i>02</i>Reasons</a></li><li><a href="#sc-suez-3" data-go><i>03</i>What if</a></li><li><a href="#sc-suez-4" data-go><i>04</i>Alternative</a></li></ol>
-        </header>
-        <article class="sc-step" id="sc-suez-1" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>01</i>Monitor</p>
-            <h4>Which corridors are exposed?</h4>
-            <p>Sea, air, rail and road corridors on one map, coloured by risk, with the hazards and events near them. Where a source is missing the screen says “not assessed”, which is not the same as “no events”.</p>
-            <p class="sc-lim">Coverage is partial and labelled as such. Air, rail and road traces are approximate.</p>
-          </div>
-          <figure class="frame sc-shot">
-            <div class="frame-bar"><span>Monitor</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/sc-suez-monitor.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source media="(max-width:760px)" type="image/webp" srcset="/assets/img/sc-suez-map.webp" width="2000" height="1482">
-              <source type="image/avif" srcset="/assets/img/sc-suez-monitor.avif">
-              <img src="/assets/img/sc-suez-monitor.webp" width="2000" height="1200" loading="lazy" decoding="async"
-                   alt="The monitor: a map from Europe to Asia with corridors coloured by risk, hazard and event markers, and the corridor through the Suez Canal selected.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <article class="sc-step" id="sc-suez-2" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>02</i>Reasons</p>
-            <h4>Why this recommendation?</h4>
-            <p>The corridor card gives a recommended decision and the points each reason adds: conflict and war-risk zones, trade measures, hazard alerts, sanctions exposure.</p>
-            <p class="sc-lim">The baseline is a reference value, not a measurement, and the card says so.</p>
-          </div>
-          <figure class="frame sc-shot sc-narrow">
-            <div class="frame-bar"><span>Monitor · corridor</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/sc-suez-why.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source type="image/avif" srcset="/assets/img/sc-suez-why.avif">
-              <img src="/assets/img/sc-suez-why.webp" width="833" height="1158" loading="lazy" decoding="async"
-                   alt="Recommended decision: reroute via the Cape of Good Hope. Reasons with their points and the detail behind them.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <article class="sc-step" id="sc-suez-3" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>03</i>What if</p>
-            <h4>What if the canal closes?</h4>
-            <p>Pick a chokepoint and simulate its closure. This corridor is already at the top of the scale, so the score does not move. The consequence does: the sea route is lost and the detour adds 14 days.</p>
-            <p class="sc-lim">A fixed rule, not a forecast. Transit days are catalogue averages.</p>
-          </div>
-          <figure class="frame sc-shot sc-narrow">
-            <div class="frame-bar"><span>Monitor · what-if</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/sc-suez-whatif.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source type="image/avif" srcset="/assets/img/sc-suez-whatif.avif">
-              <img src="/assets/img/sc-suez-whatif.webp" width="833" height="568" loading="lazy" decoding="async"
-                   alt="What-if: closure of the Suez Canal. Risk unchanged at 100 per cent. The closure eliminates the primary sea route; rerouting via the Cape of Good Hope adds 14 transit days.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <article class="sc-step" id="sc-suez-4" data-step>
-          <div class="sc-text">
-            <p class="sc-num"><i>04</i>Alternative</p>
-            <h4>What is the alternative?</h4>
-            <p>The route by the Cape of Good Hope scores 54 points lower and takes 14 days longer.</p>
-            <p class="sc-lim">Cost is shown as “not comparable” because it has not been measured. No freight price is given.</p>
-          </div>
-          <figure class="frame sc-shot sc-narrow">
-            <div class="frame-bar"><span>Monitor · alternative</span><span>Private beta · 28 December 2026</span></div>
-            <a class="frame-zoom" href="/assets/img/sc-suez-alt.webp" aria-label="Open this screen at full size">
-            <picture>
-              <source type="image/avif" srcset="/assets/img/sc-suez-alt.avif">
-              <img src="/assets/img/sc-suez-alt.webp" width="833" height="432" loading="lazy" decoding="async"
-                   alt="Alternative: Europe to Asia via the Cape of Good Hope. ETA plus 14 days, cost not comparable, score 54 points lower.">
-            </picture>
-            </a>
-          </figure>
-        </article>
-        <footer class="sc-foot" data-nav hidden>
-          <button type="button" data-prev>← Previous</button>
-          <span class="sc-count" data-count aria-live="polite"></span>
-          <button type="button" data-next>Next →</button>
-        </footer>
-      </section>
-      </div>
-      <p class="sc-cta"><a class="link-line" href="#access" data-track="cta-scenario-access">Bring an operation of your own</a></p>
-    </div>
-  </section>
+<section class="dark sec" id="parties"><div class="wrap">
+<p class="eyebrow">Counterparty intelligence</p><h2>Know who stands behind<br>the transaction.</h2>
+<p class="sec-lede">A Spanish importer is offered bottled wine by a producer in China, through an agent it has never worked with. Choose a party.</p>
+<div class="cp" data-group data-state="agent"><svg class="cpg" viewBox="60 0 1140 560" role="group" aria-label="Parties of the wine purchase and what screening returned">
+<path class="e" d="M150,280H560M560,280H980"/><path class="e warn" d="M560,280V108"/><path class="e ok" d="M980,280V452"/><path class="e na" d="M560,280L770,452M980,280L770,452"/>
+<text class="el" x="355" y="266">buys through</text><text class="el" x="770" y="266">sells for</text>
+<g><circle class="n" cx="150" cy="280" r="13"/><text class="nk" x="150" y="334">Importer</text><text class="nn" x="150" y="368">Spain</text></g>
+<g data-pick="agent" role="button" tabindex="0" aria-pressed="true"><rect class="hit" x="380" y="20" width="360" height="355"/><circle class="n warn" cx="560" cy="280" r="17"/><text class="nk" x="560" y="334">Agent</text><text class="nn" x="560" y="368">China Precision Machinery Trading Co.</text>
+<rect class="n warn sq" x="545" y="78" width="30" height="30"/><text class="nk" x="560" y="30">OFAC SDN entry</text><text class="nn" x="560" y="62">possible match</text></g>
+<g data-pick="producer" role="button" tabindex="0" aria-pressed="false"><rect class="hit" x="790" y="180" width="380" height="350"/><circle class="n ok" cx="980" cy="280" r="17"/><text class="nk" x="980" y="206">Producer</text><text class="nn" x="980" y="240">Helan Ridge Winery Co., Ltd.</text>
+<circle class="n ok sm" cx="980" cy="452" r="9"/><text class="nk" x="980" y="496">OFAC &#183; EU &#183; UK &#183; UN</text><text class="nn" x="980" y="528">no match</text></g>
+<g data-pick="owner" role="button" tabindex="0" aria-pressed="false"><rect class="hit" x="680" y="425" width="135" height="105"/><circle class="n na sm" cx="770" cy="452" r="9"/><text class="nk" x="770" y="496">Ownership &#183; GLEIF</text><text class="nn" x="770" y="528">no record</text></g></svg><div class="cp-list" role="group" aria-label="Party"><button type="button" data-pick="agent" aria-pressed="true">Agent</button><button type="button" data-pick="producer" aria-pressed="false">Producer</button><button type="button" data-pick="owner" aria-pressed="false">Ownership</button></div>
+<div class="cp-side"><div class="cp-pan"><div data-show="agent"><p class="cp-k">Agent</p><p class="cp-n">China Precision Machinery Trading Co.</p><p class="cp-t">Possible match with an entry on the OFAC SDN list. A person confirms the agent&rsquo;s identity before any payment.</p></div><div data-show="producer"><p class="cp-k">Producer</p><p class="cp-n">Helan Ridge Winery Co., Ltd.</p><p class="cp-t">No match on the OFAC, EU, UK or UN lists.</p></div><div data-show="owner"><p class="cp-k">Ownership</p><p class="cp-n">No record in GLEIF for either party</p><p class="cp-t">Shown as it came back: ownership not established, never read as clear.</p></div></div><p class="cp-v"><span>Review</span>One possible match. Every reason is listed in the decision.</p>
+<a class="more" href="/assets/img/sc-wine-parties.webp" target="_blank" rel="noopener">Open the real screen</a></div></div>
+<p class="note">A test operation. The diagram shows the parties of the operation and what screening returned for each; ownership links are drawn only when a registry returns them. Private beta &middot; 28 December 2026 &middot; test data</p>
+</div></section>
 
-  <section class="sec on-light" id="decision" aria-labelledby="h-one">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="idx">Shipment 024 · demonstration</p>
-          <h2 id="h-one" class="h2">Every shipment ends in one decision.</h2>
-        </div>
-        <p class="lede">A test shipment taken through the product, with the result it returned: who
-          is involved, what is shipped and which way it goes.</p>
-      </div>
-      <div class="sheet" role="table" aria-label="Shipment 024, demonstration">
-        <div class="sh-head" role="row">
-          <span role="columnheader">Check</span>
-          <span role="columnheader">What is checked</span>
-          <span role="columnheader">Found in this shipment</span>
-        </div>
-        <div class="sh-row" role="row">
-          <h3 role="cell"><i>01</i>Parties</h3>
-          <p role="cell" class="how">Screened against the OFAC, EU, UK and UN lists. Every match carries a reason code.</p>
-          <p role="cell" class="found"><b class="st st-flag"></b>The consignee matches a sanctions list entry.</p>
-        </div>
-        <div class="sh-row" role="row">
-          <h3 role="cell"><i>02</i>Goods</h3>
-          <p role="cell" class="how">HS code checked against Annex I of Regulation (EU) 2021/821.</p>
-          <p role="cell" class="found"><b class="st st-flag"></b>The goods may be under export control: likely controlled, entry 0B001.</p>
-        </div>
-        <div class="sh-row" role="row">
-          <h3 role="cell"><i>03</i>Route</h3>
-          <p role="cell" class="how">Scored leg by leg through the chokepoints it crosses. The worst leg decides.</p>
-          <p role="cell" class="found"><b class="st st-none"></b>No finding on this route.</p>
-        </div>
-        <div class="sh-row sh-verdict" role="row">
-          <h3 role="cell">Decision</h3>
-          <p role="cell" class="verdict-t"><b class="st st-flag"></b>Review required</p>
-          <p role="cell" class="found">A person has to review it before the shipment goes ahead.</p>
-        </div>
-        <details class="evidence">
-          <summary data-track="inspect-evidence">Inspect the evidence</summary>
-          <dl class="ev">
-            <dt>verdict</dt><dd class="v-review">REVIEW</dd>
-            <dt>reasons</dt><dd>PARTY_FLAG:counterparty · EXPORT_CONTROL:likely_controlled</dd>
-            <dt>lists</dt><dd>DUAL_USE_EU 2026-11-20 · EU 2026-12-15 · OFAC SDN 2026-12-17 · UN 2026-12-17 · UK 2026-12-17</dd>
-            <dt>jurisdiction</dt><dd>EU</dd>
-            <dt>input</dt><dd>DE → AE · one counterparty · HS 848180</dd>
-          </dl>
-          <p class="ev-note">Reason codes and list versions as the product returned them on 17 December 2026
-            for a test shipment with an invented counterparty. Not a customer record.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+<section class="ivory sec" id="capabilities"><div class="wrap">
+<p class="eyebrow">Capabilities</p><h2>Six questions a shipment<br>has to answer.</h2>
+<div class="caps" data-group><ol class="caps-idx"><li><button type="button" data-pick="c1" aria-pressed="true"><span class="n">01</span><span class="q">Who are we dealing with?</span><span class="c">Counterparty intelligence</span></button></li><li><button type="button" data-pick="c2" aria-pressed="false"><span class="n">02</span><span class="q">Can these goods be exported?</span><span class="c">Export control intelligence</span></button></li><li><button type="button" data-pick="c3" aria-pressed="false"><span class="n">03</span><span class="q">What could disrupt this shipment?</span><span class="c">Route intelligence</span></button></li><li><button type="button" data-pick="c4" aria-pressed="false"><span class="n">04</span><span class="q">What has changed since we decided?</span><span class="c">Monitoring</span></button></li><li><button type="button" data-pick="c5" aria-pressed="false"><span class="n">05</span><span class="q">How do we resolve the risk?</span><span class="c">Decision record and cases</span></button></li><li><button type="button" data-pick="c6" aria-pressed="false"><span class="n">06</span><span class="q">Can we demonstrate our decision?</span><span class="c">Evidence and audit</span></button></li></ol><div class="caps-vis"><div class="cap-pan" data-show="c1"><figure class="shot"><a href="/assets/img/sc-024-screening.webp" target="_blank" rel="noopener"><img class="" src="/assets/img/sc-024-screening.webp" alt="Counterparty intelligence" loading="lazy"></a><figcaption>Private beta &middot; 28 December 2026 &middot; test data &middot; open full size</figcaption></figure><p class="cap-d">Names are screened against the OFAC, EU, UK and UN lists. Every alias is matched, and each match carries its list and legal reference.</p><a class="more" href="/trust">How names are matched</a></div><div class="cap-pan" data-show="c2"><figure class="shot"><a href="/assets/img/product-decision-024.webp" target="_blank" rel="noopener"><img class="" src="/assets/img/product-decision-024.webp" alt="Export control intelligence" loading="lazy"></a><figcaption>Private beta &middot; 28 December 2026 &middot; test data &middot; open full size</figcaption></figure><p class="cap-d">The description is compared with Annex I of the EU dual-use regulation. A candidate control is shown as a candidate, not as a ruling.</p><a class="more" href="/technology">What the comparison covers</a></div><div class="cap-pan" data-show="c3"><figure class="shot"><a href="/assets/img/sc-suez-monitor.webp" target="_blank" rel="noopener"><img class="" src="/assets/img/sc-suez-monitor.webp" alt="Route intelligence" loading="lazy"></a><figcaption>Private beta &middot; 28 December 2026 &middot; test data &middot; open full size</figcaption></figure><p class="cap-d">Each corridor carries a recommendation with the points behind every reason, and a simulation of closing a chokepoint.</p><a class="more" href="/technology">How a corridor is scored</a></div><div class="cap-pan" data-show="c4"><figure class="shot"><a href="/assets/img/product-alert-1228.webp" target="_blank" rel="noopener"><img class="" src="/assets/img/product-alert-1228.webp" alt="Monitoring" loading="lazy"></a><figcaption>Private beta &middot; 28 December 2026 &middot; test data &middot; open full size</figcaption></figure><p class="cap-d">Lists are ingested daily. When an entry behind a stored decision changes, an alert reopens it.</p><a class="more" href="/trust">How freshness is checked</a></div><div class="cap-pan" data-show="c5"><figure class="shot"><a href="/assets/img/product-register-1228.webp" target="_blank" rel="noopener"><img class="" src="/assets/img/product-register-1228.webp" alt="Decision record and cases" loading="lazy"></a><figcaption>Private beta &middot; 28 December 2026 &middot; test data &middot; open full size</figcaption></figure><p class="cap-d">Every decision is stored with its inputs. A case opens from it, and a decision that needs four eyes cannot be approved by its author.</p><a class="more" href="/trust">What a person decides</a></div><div class="cap-pan" data-show="c6"><figure class="shot"><a href="/assets/img/sc-wine-decision.webp" target="_blank" rel="noopener"><img class="" src="/assets/img/sc-wine-decision.webp" alt="Evidence and audit" loading="lazy"></a><figcaption>Private beta &middot; 28 December 2026 &middot; test data &middot; open full size</figcaption></figure><p class="cap-d">The decision exports as a PDF with its digest, the matches and the version of every list it used.</p><a class="more" href="/trust">What is stored</a></div></div></div></div></section>
 
-  <section class="sec on-ocean" aria-labelledby="h-rules">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="idx">Engineering rules</p>
-          <h2 id="h-rules" class="h2">Rules the system will not break.</h2>
-        </div>
-        <p class="lede">Each one is an architecture decision, written down and held by tests that
-          were first seen to fail.</p>
-      </div>
-      <ul class="ledger ledger-xl">
-        <li><span class="id">ADR-0077</span><b>Only a legal reason can block.</b><p>A security signal can send a decision to review. It cannot stop a lawful shipment.</p></li>
-        <li><span class="id">ADR-0079</span><b>Goods that were not evaluated are never clear.</b><p>"Not checked" and "clean" are different answers, and they stay different.</p></li>
-        <li><span class="id">ADR-0086</span><b>An empty list is not "no match".</b><p>If a sanctions list fails to load, nothing comes back clear.</p></li>
-        <li><span class="id">ADR-0080</span><b>A route is as risky as its worst leg.</b><p>Risk that cannot be placed on a leg is declared as such.</p></li>
-      </ul>
-      <p class="more"><a class="link-line" data-track="cta-deeper-technology" href="/technology">All the rules and a worked example</a></p>
-    </div>
-  </section>
+<section class="dark sec route" id="route" data-group data-state="mon">
+<div class="wrap route-head"><div><p class="eyebrow">Route intelligence</p><h2>See disruption before it reaches your supply chain.</h2></div>
+<p class="sec-lede">Cargo between Asia and Europe sails through the Red Sea and the Suez Canal. That corridor is at the top of the risk scale.</p></div>
+<div class="wrap"><div class="route-tabs" role="group" aria-label="Route view"><button type="button" data-pick="mon" aria-pressed="true">The corridor</button><button type="button" data-pick="sim" aria-pressed="false">Close the canal</button><button type="button" data-pick="alt" aria-pressed="false">The alternative</button></div></div>
+<div class="route-band"><div class="route-map"><img class="map-land" src="/assets/img/map-route-land.svg?v=20261228" width="2150" height="1010" alt="" loading="lazy" decoding="async"><svg class="map" viewBox="0 0 2150 1010" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic map of the sea corridor between Europe and Asia, through the Suez Canal and around the Cape of Good Hope"><path class="rt cape" d="M1555.0,518.0C1537.5,540.0 1490.8,603.0 1450.0,650.0C1409.2,697.0 1361.7,759.2 1310.0,800.0C1258.3,840.8 1200.0,871.7 1140.0,895.0C1080.0,918.3 996.7,945.8 950.0,940.0C903.3,934.2 891.7,901.7 860.0,860.0C828.3,818.3 800.0,745.0 760.0,690.0C720.0,635.0 655.0,576.7 620.0,530.0C585.0,483.3 558.3,448.3 550.0,410.0C541.7,371.7 556.7,331.7 570.0,300.0C583.3,268.3 616.5,237.0 630.0,220.0C643.5,203.0 647.5,201.7 651.0,198.0"/><path class="rt suez" d="M1970.0,260.0C1967.5,270.8 1968.3,298.3 1955.0,325.0C1941.7,351.7 1914.2,386.7 1890.0,420.0C1865.8,453.3 1827.0,502.0 1810.0,525.0C1793.0,548.0 1800.5,559.8 1788.0,558.0C1775.5,556.2 1758.0,521.0 1735.0,514.0C1712.0,507.0 1680.0,515.3 1650.0,516.0C1620.0,516.7 1595.0,526.5 1555.0,518.0C1515.0,509.5 1457.5,477.8 1410.0,465.0C1362.5,452.2 1307.7,444.3 1270.0,441.0C1232.3,437.7 1203.5,452.7 1184.0,445.0C1164.5,437.3 1164.3,414.2 1153.0,395.0C1141.7,375.8 1127.3,348.2 1116.0,330.0C1104.7,311.8 1092.0,298.5 1085.0,286.0C1078.0,273.5 1084.8,263.8 1074.0,255.0C1063.2,246.2 1044.0,239.3 1020.0,233.0C996.0,226.7 956.3,223.7 930.0,217.0C903.7,210.3 887.0,196.7 862.0,193.0C837.0,189.3 808.0,192.1 780.0,195.0C752.0,197.9 715.5,210.0 694.0,210.5C672.5,211.0 659.0,210.7 651.0,198.0C643.0,185.2 639.3,153.2 646.0,134.0C652.7,114.8 671.7,95.2 691.0,83.0C710.3,70.8 745.5,66.5 762.0,61.0C778.5,55.5 785.3,51.8 790.0,50.0"/><g class="cut"><circle cx="1074.0" cy="264.0" r="17"/><path d="M1064.0,254.0 l20,20 M1084.0,254.0 l-20,20"/></g><circle class="dot " cx="1970.0" cy="260.0" r="5"/><text class="lbl " x="1952.0" y="242.0">Shanghai</text><circle class="dot e" cx="1788.0" cy="558.0" r="5"/><text class="lbl e" x="1774.0" y="594.0">Singapore</text><circle class="dot " cx="1184.0" cy="445.0" r="5"/><text class="lbl " x="1198.0" y="475.0">Bab el-Mandeb</text><circle class="dot key" cx="1074.0" cy="264.0" r="5"/><text class="lbl key" x="1100.0" y="250.0">Suez Canal</text><circle class="dot alt" cx="950.0" cy="940.0" r="5"/><text class="lbl alt" x="966.0" y="970.0">Cape of Good Hope</text><circle class="dot " cx="790.0" cy="50.0" r="5"/><text class="lbl " x="804.0" y="40.0">Rotterdam</text></svg></div>
+<dl class="figs"><div><dt>&minus;54 pts</dt><dd>Risk score difference, via the Cape</dd></div><div><dt>+14 days</dt><dd>Additional transit time</dd></div><div><dt>Reroute</dt><dd>Suggested action</dd></div></dl></div>
+<div class="wrap"><div class="route-ev"><p data-show="mon">The recommendation comes with the points behind each reason, its source and its date. <a href="/assets/img/sc-suez-why.webp" target="_blank" rel="noopener">See the reasons</a></p>
+<p data-show="sim">With the canal closed the sea route is lost. The score cannot rise further: it is already at the top. <a href="/assets/img/sc-suez-whatif.webp" target="_blank" rel="noopener">See the simulation</a></p>
+<p data-show="alt">Around the Cape of Good Hope the score is 54 points lower and transit 14 days longer. Cost is shown as not comparable. <a href="/assets/img/sc-suez-alt.webp" target="_blank" rel="noopener">See the comparison</a></p></div>
+<p class="note">A simulation under a fixed rule, not a forecast. Transit days are catalogue averages. Schematic map. Private beta &middot; 28 December 2026 &middot; test data</p></div></section>
 
-  <section class="sec on-light" id="how-it-decides" aria-labelledby="h-how">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="idx">Pipeline</p>
-          <h2 id="h-how" class="h2">Seven stages between a question and an answer.</h2>
-        </div>
-        <p class="lede">A check is an operation, not a name. This is what happens to it, in order.
-          Every stage exists in the product today.</p>
-      </div>
-      <ol class="pipeline pipeline-l pipeline-n">
-        <li><b>Ingest</b><p>Official lists, tariffs, vessels and hazard feeds, each behind a licence gate.</p></li>
-        <li><b>Normalise</b><p>Names transliterated, every published alias kept.</p></li>
-        <li><b>Screen</b><p>Every party against the lists, with a reason per match.</p></li>
-        <li><b>Classify</b><p>The goods, by HS code, against the dual-use annex.</p></li>
-        <li><b>Route</b><p>Leg by leg through the chokepoints crossed.</p></li>
-        <li><b>Gate</b><p>CLEAR, REVIEW or BLOCK. Legal and security reasons on separate axes.</p></li>
-        <li><b>Record</b><p>Stored with its list versions and ruleset, and hashed.</p></li>
-      </ol>
-      <div class="deeper">
-        <a class="deeper-card" data-track="cta-technology" href="/technology">
-          <span class="k">Technology</span>
-          <span class="t">The seven stages in full and the corridor network, listed as text.</span>
-        </a>
-        <a class="deeper-card" data-track="cta-deeper-trust" href="/trust">
-          <span class="k">Trust</span>
-          <span class="t">Every dataset by name, licence and link, and what a compliance reviewer asks first.</span>
-        </a>
-      </div>
-    </div>
-  </section>
+<section class="ivory sec" id="decision"><div class="wrap">
+<p class="eyebrow">Decision</p><h2>From complexity<br>to a single decision.</h2>
+<div class="ax"><a href="/assets/img/sc-024-screening.webp" target="_blank" rel="noopener"><span class="axk">Parties</span><span class="axv">Sanctions match</span><span class="axd">The consignee matches entries on the OFAC SDN and EU lists.</span><span class="more">View the screening</span></a>
+<a href="/assets/img/product-decision-024.webp" target="_blank" rel="noopener"><span class="axk">Goods</span><span class="axv">Likely controlled &middot; 0B001</span><span class="axd">A candidate control. Confirming it needs technical data.</span><span class="more">View the assessment</span></a>
+<a href="/assets/img/product-decision-024.webp" target="_blank" rel="noopener"><span class="axk">Value</span><span class="axv">Not declared</span><span class="axd">Value rules were not evaluated, and the screen says so.</span><span class="more">View the decision</span></a></div>
+<div class="verdict"><p class="v">Review</p><p>One verdict, with the reasons that produced it. The system proposes; a person decides.</p></div>
+<div class="after"><a href="/assets/img/sc-wine-decision.webp" target="_blank" rel="noopener"><b>Evidence record</b>A PDF with its digest, the matches and the list versions.<span class="more">See where it starts</span></a>
+<a href="/assets/img/product-register-1228.webp" target="_blank" rel="noopener"><b>Decision record</b>Stored with its inputs. A case opens from it; four eyes where required.<span class="more">View the record</span></a>
+<a href="/assets/img/product-alert-1228.webp" target="_blank" rel="noopener"><b>Monitoring</b>An alert when a list entry behind the decision changes.<span class="more">View an alert</span></a></div>
+</div></section>
 
-  <section class="sec on-ocean" aria-labelledby="h-three">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="idx">The network</p>
-          <h2 id="h-three" class="h2">The corridors it evaluates.</h2>
-        </div>
-        <p class="lede">Sea, air, rail and road corridors, drawn from the product's own geometry.
-          Sea lanes follow the passages ships use and are checked against the coastline.</p>
-      </div>
-    </div>
-    <figure class="net">
-      <picture>
-        <source media="(max-width:700px)" srcset="/assets/network-mobile.svg?v=20261215">
-        <img src="/assets/network.svg?v=20261215" width="1200" height="521" loading="lazy" decoding="async"
-             alt="World map of the corridor network: sea lanes, air, rail and road corridors, and the nine maritime chokepoints. The network is listed as text on the technology page.">
-      </picture>
-      <ul class="legend mono" aria-label="Legend">
-        <li><i class="lg sea"></i>Sea, traced through real passages</li>
-        <li><i class="lg air"></i>Air</li>
-        <li><i class="lg rail"></i>Rail</li>
-        <li><i class="lg road"></i>Road</li>
-        <li><i class="lg cp"></i>Chokepoint</li>
-      </ul>
-      <figcaption class="net-cap">
-        <span class="credit">Land: Natural Earth 1:110m · Equal Earth projection · no operating state shown</span>
-      </figcaption>
-    </figure>
-  </section>
+<section class="dark sec" id="monitoring"><div class="wrap mon">
+<div><p class="eyebrow">Monitoring</p><h2>Risk changes.<br>Your assessment should too.</h2>
+<ol class="steps"><li><b>A decision is put under monitoring</b>From its own screen, with one button.</li>
+<li><b>Lists are ingested daily</b>Freshness is checked one list at a time, so a list that stops updating is flagged on its own.</li>
+<li><b>An alert enters the queue when facts change</b>It states how many facts changed, since when, and the verdict before and after.</li>
+<li><b>A person acknowledges or resolves it</b>The alert on the right is real: two facts changed, the verdict stayed at Review.</li></ol></div>
+<figure class="shot"><a href="/assets/img/product-alert-1228.webp" target="_blank" rel="noopener"><img class="" src="/assets/img/sc-024-alert-m.webp" alt="Alert queue: one pending notice on a monitored decision, two facts changed, verdict Review before and after" loading="lazy"></a><figcaption>Private beta &middot; 28 December 2026 &middot; test data &middot; open the full screen</figcaption></figure></div></section>
 
-  <section class="sec on-light close" id="access" aria-labelledby="h-four">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="idx">Private beta</p>
-          <h2 id="h-four" class="h2">Bring an operation you need to defend.</h2>
-        </div>
-        <div>
-          <p class="lede">Lynxaris is in private beta. Access starts with a conversation about a
-            real decision: the parties, the goods and the route.</p>
-          <div class="cta">
-            <a class="btn btn-1" data-track="cta-access-close" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request private access</a>
-            <a class="link-line" data-track="cta-trust" href="/trust">Sources and limits</a>
-          </div>
-        </div>
-      </div>
-      <div class="state">
-        <div><b>Status</b>Private beta. Not yet generally available.</div>
-        <div><b>Not</b>Legal advice or a licence determination.</div>
-        <div><b>Shown here</b>No customer logos, badges or uptime figures until they are true.</div>
-      </div>
-    </div>
-  </section>
+<section class="ivory sec" id="data"><div class="wrap">
+<p class="eyebrow">Data and method</p><h2>Intelligence you can trace.</h2>
+<p class="sec-lede">Every dataset by name, with its licence. Sources that deliver no data today, or whose commercial terms are pending, are marked as such.</p>
+<div class="src" data-group><div class="src-tabs" role="group" aria-label="Source group"><button type="button" data-pick="g0" aria-pressed="true">Sanctions lists<span>5</span></button><button type="button" data-pick="g1" aria-pressed="false">Export controls &amp; tariffs<span>6</span></button><button type="button" data-pick="g2" aria-pressed="false">Maritime &amp; ports<span>5</span></button><button type="button" data-pick="g3" aria-pressed="false">Natural hazards &amp; weather<span>6</span></button><button type="button" data-pick="g4" aria-pressed="false">Corporate &amp; open intelligence<span>2</span></button></div><div class="src-pan"><table data-show="g0"><thead><tr><th>Source</th><th>Licence</th><th>Status</th></tr></thead><tbody><tr><td>OFAC SDN / Consolidated (US Treasury)</td><td>US Government public domain</td><td class="st-y">in use</td></tr><tr><td>UN Security Council Consolidated List</td><td>UN: free public use</td><td class="st-y">in use</td></tr><tr><td>EU Financial Sanctions Files (FSF)</td><td>&copy; EU, Decision 2011/833/EU</td><td class="st-y">in use</td></tr><tr><td>UK OFSI/FCDO Consolidated List</td><td>UK Open Government Licence v3.0</td><td class="st-y">in use</td></tr><tr><td>Canada Consolidated Autonomous Sanctions (SEMA)</td><td>Open Government Licence: Canada</td><td class="st-n">connector built &middot; no data today</td></tr></tbody></table><table data-show="g1"><thead><tr><th>Source</th><th>Licence</th><th>Status</th></tr></thead><tbody><tr><td>EU Dual-Use Annex I (Reg. 2021/821)</td><td>&copy; EU, Decision 2011/833/EU</td><td class="st-y">in use</td></tr><tr><td>EU Dual-Use / TARIC correlation</td><td>&copy; EU, Decision 2011/833/EU</td><td class="st-y">in use</td></tr><tr><td>EUR-Lex Publications Office (SPARQL)</td><td>&copy; EU, Decision 2011/833/EU</td><td class="st-y">in use</td></tr><tr><td>EU TARIC database</td><td>&copy; EU open data</td><td class="st-y">in use</td></tr><tr><td>USITC Harmonized Tariff Schedule</td><td>US Government public domain</td><td class="st-y">in use</td></tr><tr><td>USTR / Federal Register notices</td><td>US Government public domain</td><td class="st-y">in use</td></tr></tbody></table><table data-show="g2"><thead><tr><th>Source</th><th>Licence</th><th>Status</th></tr></thead><tbody><tr><td>AISStream.io live AIS</td><td>AISStream.io beta API</td><td class="st-n">evaluation only &middot; commercial terms pending</td></tr><tr><td>BarentsWatch / Kystverket Arctic AIS</td><td>NLOD: attribution required</td><td class="st-y">in use</td></tr><tr><td>NGA MSI Broadcast Warnings</td><td>US Government public domain</td><td class="st-n">connector built &middot; no data today</td></tr><tr><td>US MARAD maritime advisories</td><td>US Government public domain</td><td class="st-n">connector built &middot; no data today</td></tr><tr><td>IMF PortWatch open data</td><td>IMF PortWatch: attribution required</td><td class="st-n">evaluation only &middot; commercial terms pending</td></tr></tbody></table><table data-show="g3"><thead><tr><th>Source</th><th>Licence</th><th>Status</th></tr></thead><tbody><tr><td>GDACS Global Disaster Alert</td><td>GDACS free use (EC/UN)</td><td class="st-y">in use</td></tr><tr><td>USGS earthquake feeds</td><td>US public domain: attribute USGS</td><td class="st-y">in use</td></tr><tr><td>NOAA NHC tropical cyclone cones</td><td>US Government public domain</td><td class="st-y">in use</td></tr><tr><td>NOAA NWS alerts</td><td>US Government public domain</td><td class="st-y">in use</td></tr><tr><td>MET Norway weather alerts</td><td>NLOD / CC BY 4.0</td><td class="st-y">in use</td></tr><tr><td>WMO SWIC CAP feeds</td><td>WMO SWIC: free public use</td><td class="st-y">in use</td></tr></tbody></table><table data-show="g4"><thead><tr><th>Source</th><th>Licence</th><th>Status</th></tr></thead><tbody><tr><td>GLEIF LEI / relationship records</td><td>CC0 1.0 (GLEIF)</td><td class="st-n">queried live per check &middot; no bulk records loaded</td></tr><tr><td>GDELT 2.0 Events</td><td>GDELT: free / open</td><td class="st-y">in use</td></tr></tbody></table></div></div>
+<div class="qa"><h3>What a compliance reviewer asks first</h3><details open><summary>What does the system decide, and what does a person decide?</summary><p>The system proposes Clear, Review or Block and shows why. A person closes the case by recording a decision; a decision that needs four eyes cannot be approved by its author.</p></details><details><summary>Can a decision be reproduced months later?</summary><p>Yes. It is stored with its request, the matches, the list versions, the ruleset version and an integrity hash, and it exports as an evidence PDF with its digest.</p></details><details><summary>What does it not do?</summary><p>It is not legal advice and not a licence determination. Corporate ownership records are not loaded today, so exposure through ownership comes back as not established, never as clear. Duty rates are not calculated. It is not yet in production.</p></details></div>
+</div></section>
 
+<section class="dark sec cov" id="coverage" data-group data-state="all"><div class="wrap">
+<p class="eyebrow">Coverage</p><h2>Sea, air, rail and road.<br>One network.</h2>
+<div class="cov-tabs" role="group" aria-label="Transport mode"><button type="button" data-pick="all" aria-pressed="true">All</button><button type="button" data-pick="sea" aria-pressed="false">Sea</button><button type="button" data-pick="air" aria-pressed="false">Air</button><button type="button" data-pick="rail" aria-pressed="false">Rail and rail&ndash;sea</button><button type="button" data-pick="road" aria-pressed="false">Road</button></div></div>
+<div class="cov-band"><img class="map-land" src="/assets/img/map-world-land.svg?v=20261228" width="3600" height="1360" alt="" loading="lazy" decoding="async"><svg class="wmap" viewBox="0 0 3600 1360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="World map with the corridors of the product catalogue by mode and the nine maritime chokepoints"><path class="co m-rail gk-strategic" d="M1934,255L2010,258L2176,222L2569,348L2964,381"/><path class="co m-rail gk-strategic" d="M2090,370L2248,363L2299,376L2444,382L2569,348L2964,381"/><path class="co m-air gk-strategic" d="M1796,265L2354,528L3015,468"/><path class="co m-road gk-strategic" d="M1964,298L2004,332L2033,353L2090,370L2129,381L2233,396L2263,399L2314,423L2396,417L2383,400L2444,382L2569,348L2676,342"/><path class="co m-air gk-strategic" d="M1796,265L1062,374"/><path class="co m-rail gk-strategic" d="M2936,432L2676,342L2570,335L2514,268L2076,241L2010,258L1887,279L1868,268"/><path class="co m-rail gk-strategic" d="M2530,590L2353,527L2267,533L2275,487L2152,462L2150,452L2037,400"/><path class="co m-rail gk-strategic" d="M2827,530L2825,581L2826,600L2805,642L2817,749L2838,766"/><path class="co m-air gk-strategic" d="M3015,468L3064,405L3198,424M300,168L616,441L921,360"/><path class="co m-air gk-strategic" d="M2354,528L2316,527L2087,367L1886,280L1795,265"/><path class="co m-air gk-strategic" d="M2933,546L2354,528L2188,690L2169,793L2082,1041"/><path class="co m-road gk-strategic" d="M2560,385L2546,417L2543,421L2530,443L2470,531L2423,529"/><path class="co m-road gk-strategic" d="M1834,715L1875,689L1924,706L1986,736L2093,737L2126,776L2168,793L2197,820"/><path class="co m-road gk-strategic" d="M2090,370L2129,381L2194,388L2263,399L2314,423L2396,417L2383,400L2444,382L2560,385"/><path class="co m-sea gk-reference" d="M1845,261L1837,260L1826,264L1815,270L1785,278L1738,292L1715,320L1698,347L1698,394L1705,413L1728,420L1744,420L1765,420L1830,406L1909,403L1934,416L2040,440L2124,463L2123,467L2123,468L2123,468L2123,468L2123,468L2123,469L2123,469L2123,469L2123,470L2123,470L2123,470L2123,470L2123,471L2123,471L2123,471L2123,472L2123,472L2123,472L2123,473L2123,473L2123,473L2123,474L2123,474L2123,474L2123,474L2123,475L2123,475L2124,475L2124,476L2124,476L2124,476L2124,476L2124,476L2124,476L2124,476L2124,476L2124,477L2124,477L2124,477L2124,477L2124,477L2124,477L2124,477L2125,477L2125,477L2125,478L2125,478L2125,478L2125,478L2125,478L2125,478L2126,478L2126,479L2126,479L2126,479L2126,480L2126,480L2126,480L2126,480L2126,481L2126,482L2131,494L2140,504L2156,530L2186,580L2216,625L2229,646L2233,654L2250,659L2300,650L2345,644L2420,670L2530,703L2606,724L2700,720L2750,718L2785,730L2816,755L2829,764L2838,767L2846,766L2850,753L2875,720L2910,680L2940,630L2965,570L2995,537L3020,505L3028,472L3015,468"/><path class="co m-sea gk-reference" d="M1845,261L1837,260L1826,264L1815,270L1785,278L1738,292L1715,320L1698,347L1698,394L1602,445L1602,505L1610,570L1614,634L1650,705L1700,742L1750,780L1850,930L1945,1080L1984,1118L1984,1119L1984,1118L1983,1119L1983,1120L1983,1121L1983,1122L1984,1123L1985,1124L2000,1134L2060,1126L2117,1083L2180,1035L2215,950L2220,893L2300,830L2533,765L2620,740L2700,720L2750,718L2785,730L2816,755L2829,764L2838,767L2846,766L2850,753L2875,720L2910,680L2940,630L2965,570L2995,537L3020,505L3028,472L3015,468"/><path class="co m-sea gk-reference" d="M1845,261L1837,260L1826,264L1815,270L1785,278L1744,284L1700,285L1550,300L1350,345L1180,365L1105,377L1064,376L1058,373"/><path class="co m-sea gk-reference" d="M3015,468L3028,472L3102,484L3140,465L3215,440L3400,380L3600,350M350,380L614,444L617,443"/><path class="co m-sea gk-reference" d="M1796,385L1802,387L1806,394L1780,415L1765,420L1744,420L1745,421L1734,422L1714,441L1692,478L1670,497L1647,520L1621,570L1620,632L1625,633L1621,639L1624,670L1655,705L1705,741L1730,745L1820,732L1834,718L1834,716"/><path class="co m-sea gk-reference" d="M2036,400L2038,405L2040,415L2062,420L2066,427L2090,445L2124,463L2123,467L2123,468L2123,468L2123,468L2123,468L2123,469L2123,469L2123,469L2123,470L2123,470L2123,470L2123,470L2123,471L2123,471L2123,471L2123,472L2123,472L2123,472L2123,473L2123,473L2123,473L2123,474L2123,474L2123,474L2123,474L2123,475L2123,475L2124,475L2124,476L2124,476L2124,476L2124,476L2124,476L2124,476L2124,476L2124,476L2124,477L2124,477L2124,477L2124,477L2124,477L2124,477L2124,477L2125,477L2125,477L2125,478L2125,478L2125,478L2125,478L2125,478L2125,478L2126,478L2126,479L2126,479L2126,479L2126,480L2126,480L2126,480L2126,480L2126,481L2126,482L2131,494L2140,504L2156,530L2186,580L2216,625L2229,646L2233,654L2250,659L2295,656L2317,660L2323,680L2298,730L2250,780L2200,821L2197,820L2206,832L2210,860L2216,890L2215,950L2175,1035L2116,1080L2110,1079"/><path class="co m-sea gk-reference" d="M3015,468L3028,472L3020,505L2995,537L2965,570L2940,630L2910,680L2875,720L2850,753L2846,766L2853,771L2874,790L2893,804L2920,830L2949,853L2959,862L2957,870L3005,893L3070,896L3170,880L3210,884L3222,886L3243,874L3275,910L3345,980L3346,1050L3337,1090L3317,1118L3312,1120"/><path class="co m-sea gk-reference" d="M1845,261L1837,260L1826,264L1815,270L1785,278L1738,292L1715,320L1698,347L1698,394L1602,445L1602,505L1532,620L1500,780L1465,880L1420,980L1386,1017L1345,1024L1337,1020"/><path class="co m-sea gk-reference" d="M850,482L855,488L900,530L942,562L990,615L1042,674L1045,676L1025,677L1001,685L1001,686L1001,686L1001,687L1001,687L1001,687L1001,687L1001,687L1001,687L1001,688L1001,688L1001,688L1001,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,688L1002,689L1002,689L1002,689L1002,689L1002,689L1002,689L1002,689L1003,689L1003,689L1003,689L1003,689L1003,689L1003,689L1003,689L1003,689L1003,689L1003,689L1003,690L1004,690L1004,690L1004,690L1004,690L1004,690L1004,690L1004,690L1004,691L1004,691L1005,691L1005,691L1005,692L1003,710L995,740L981,790L980,827L1024,900L1028,900L1027,925L1044,942L1082,965L1072,1110L1030,1240L1030,1305L1100,1347L1140,1348L1175,1338L1155,1280L1190,1200L1260,1145L1312,1080L1345,1024L1337,1020"/><path class="co m-sea gk-reference" d="M2351,530L2350,526L2358,518L2364,514L2370,520L2388,535L2404,554L2460,575L2523,594L2530,590L2523,594L2528,630L2553,680L2575,706L2606,724L2700,720L2750,718L2785,730L2816,755L2829,764L2838,767L2846,766L2850,753L2875,720L2910,680L2940,630L2965,570L2995,537L3020,505L3028,472L3015,468"/><path class="co m-sea gk-reference" d="M2197,820L2200,821L2300,760L2420,680L2523,594L2530,590L2523,594L2528,630L2553,680L2575,706L2606,724L2700,720L2750,718L2785,730L2816,755L2829,764L2838,767"/><path class="co m-sea gk-reference" d="M2131,90L2136,85L2220,60L2480,6L2680,4L2835,0L3050,15L3250,4L3450,45L3585,78M75,95L111,122L50,160M3505,240L3380,300L3275,360L3217,364L3206,365L3197,368L3150,395L3094,430L3090,429"/><circle class="ck" cx="2362" cy="514" r="11"/><text class="ckl" x="2384" y="525">Strait of Hormuz</text><circle class="ck" cx="2233" cy="654" r="11"/><text class="ckl" x="2255" y="665">Bab-el-Mandeb</text><circle class="ck" cx="2124" cy="475" r="11"/><text class="ckl" x="2146" y="486">Suez Canal</text><circle class="ck" cx="2091" cy="369" r="11"/><text class="ckl" x="2113" y="380">Bosphorus</text><circle class="ck" cx="2818" cy="756" r="11"/><text class="ckl" x="2840" y="767">Strait of Malacca</text><circle class="ck" cx="1003" cy="689" r="11"/><text class="ckl" x="1025" y="700">Panama Canal</text><circle class="ck" cx="1747" cy="421" r="11"/><text class="ckl e" x="1725" y="432">Strait of Gibraltar</text><circle class="ck" cx="1985" cy="1124" r="11"/><text class="ckl" x="2007" y="1135">Cape of Good Hope</text><circle class="ck" cx="1815" cy="270" r="11"/><text class="ckl e" x="1793" y="281">Strait of Dover</text></svg></div>
+<div class="wrap"><div class="cov-pan"><div data-show="all"><p>Sea corridors are traced through real passages and cross nine maritime chokepoints. Air, rail and road are approximated between nodes and drawn fainter. The map shows the network, not its operating state.</p></div><ul data-show="sea"><li>Europe to Asia (Maritime via Suez Canal)</li><li>Europe to Asia (Maritime via Cape of Good Hope)</li><li>Europe to North America (Transatlantic Maritime)</li><li>Asia to North America (Transpacific Maritime)</li><li>Europe to Africa (West Mediterranean)</li><li>Europe to East Africa (via Suez)</li><li>Asia to Oceania (South China Sea / Coral Sea)</li><li>Europe to South America (South Atlantic)</li><li>North America to South America (Americas Coastal)</li><li>Middle East to Asia (Gulf Route)</li><li>Africa to Asia (Indian Ocean)</li><li>Arctic Northern Sea Route (NSR)</li></ul><ul data-show="air"><li class="apx">Europe to Asia (Air Freight)</li><li class="apx">Europe to North America (Air Freight)</li><li class="apx">Asia to North America (Transpacific Air Freight)</li><li class="apx">Middle East to Europe (Air Freight via Gulf Hubs)</li><li class="apx">Asia to Africa (Air Freight)</li></ul><ul data-show="rail"><li class="apx">Europe to Asia (Northern Route via Russia)</li><li class="apx">Europe to Asia (Middle Corridor via Turkey)</li><li class="apx">China to Europe (Belt &amp; Road Rail / New Silk Road)</li><li class="apx">India to Middle East to Europe (IMEEC Corridor)</li><li class="apx">China to Southeast Asia (Kunming-Singapore Rail)</li></ul><ul data-show="road"><li class="apx">Europe to Asia (Road via Turkey &amp; Iran)</li><li class="apx">China to Pakistan (CPEC / Karakoram Highway)</li><li class="apx">Trans-African (Lagos to Mombasa Road Corridor)</li><li class="apx">Europe to China (Road via Turkey-Iran-Central Asia)</li></ul></div>
+<p class="note">Geometry and chokepoints from the product catalogue. Land: Natural Earth. <a href="/technology">Read the network as text</a></p></div></section>
+
+<section class="ivory sec" id="intelligence"><div class="wrap intel">
+<div><p class="eyebrow">Intelligence</p><h2>What a measure means for a shipment.</h2>
+<p class="sec-lede">Analysis from public sources, tied to how the product treats each measure: in force, proposed or threatened.</p>
+<a class="intel-item" href="/intelligence/arancel-301-ue"><span class="sk">30 November 2026 &middot; in Spanish</span><span class="sq" lang="es">EE. UU. propone un arancel a todo lo que llega de la UE: qu&eacute; productos espa&ntilde;oles entran y cu&aacute;les no</span><span class="more">Read the analysis</span></a>
+<a class="more" href="/intelligence/">All analysis</a></div>
+<a class="intel-fig" href="/intelligence/arancel-301-ue"><img src="/assets/img/intel-arancel-301-ue.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Mapa de Espa&ntilde;a con los productos que entran en la propuesta de arancel de EE. UU. a la UE y los que quedan fuera"></a>
+</div></section>
+
+<section class="ivory sec sec-t" id="solutions"><div class="wrap">
+<p class="eyebrow">Solutions</p><h2>Start from your own operation.</h2>
+<div class="sol"><a href="#platform"><span class="sk">Exporters</span><span class="sq">Can this shipment leave?</span><span class="sd">Goods assessed against the dual-use list, and the consignee against four sanctions lists.</span><span class="more">Shipment 024</span></a>
+<a href="#capabilities"><span class="sk">Importers</span><span class="sq">Can I buy from this supplier?</span><span class="sd">A producer with no match and an agent that resembles a listed entity: the difference, stated.</span><span class="more">Counterparty intelligence</span></a>
+<a href="#route"><span class="sk">Freight forwarders</span><span class="sq">What happens if the corridor closes?</span><span class="sd">A recommendation per corridor, a closure simulation and the alternative in days and points.</span><span class="more">Route intelligence</span></a></div>
+</div></section>
+
+<section class="dark sec close" id="demo"><div class="wrap"><h2>Built, in private beta.</h2>
+<p class="sec-lede">Lynxaris is not yet generally available. This site carries no customer logos, certification badges or uptime figures, because none would be true today.</p>
+<p class="acts"><a class="btn" data-track="cta-access-close" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request private access</a><a class="lnk" href="#data">Read the method</a></p></div></section>
 </main>
-
 <footer class="lx-foot">
   <div class="wrap">
     <div class="foot-grid">
@@ -545,6 +150,7 @@
         <h4>Platform</h4>
         <ul>
           <li><a href="/#platform">Platform</a></li>
+          <li><a href="/intelligence/">Intelligence</a></li>
           <li><a href="/technology">Technology</a></li>
           <li><a href="/trust">Sources and limits</a></li>
         </ul>
@@ -599,8 +205,6 @@
   ]
 }
 </script>
-
-<script src="/assets/scenarios.js?v=20261228" defer></script>
+<script src="/assets/d.js?v=20261228" defer></script>
 <script src="/assets/lyx-analytics.js?v=20261215" defer></script>
-</body>
-</html>
+</body></html>
