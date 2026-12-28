@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a corridor is scored | Lynxaris method</title>
+<meta name="description" content="The factors behind a Lynxaris corridor score, the bands, the recommendation, the closure simulation and their limits.">
+<link rel="canonical" href="https://lynxaris.com/method/corridors">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lynxaris.com/method/corridors">
+<meta property="og:site_name" content="Lynxaris">
+<meta property="og:title" content="How a corridor is scored | Lynxaris method">
+<meta property="og:description" content="The factors behind a Lynxaris corridor score, the bands, the recommendation, the closure simulation and their limits.">
+<meta property="og:image" content="https://lynxaris.com/assets/og-image.png?v=20260904b">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg?v=20261207" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
+<link rel="stylesheet" href="/assets/d.css?v=20261228">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top solid"><div class="wrap">
+<a class="brand" href="/" aria-label="Lynxaris home"><img src="/assets/lynxaris-wordmark.svg?v=20261207" alt="Lynxaris" width="150" height="17"></a>
+<nav aria-label="Primary"><a class="nav-b" href="/#capabilities" data-mega aria-expanded="false">Platform</a><a href="/#solutions">Solutions</a><a href="/intelligence/">Intelligence</a><a href="/technology">Technology</a><a href="/trust">Sources and limits</a></nav>
+<a class="top-cta" data-track="cta-access-nav" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request access</a>
+<details class="mnav"><summary>Menu</summary><div><a href="/#platform">Platform</a><a href="/#solutions">Solutions</a><a href="/intelligence/">Intelligence</a><a href="/technology">Technology</a><a href="/trust">Sources and limits</a><a href="/about">About</a></div></details></div></header>
+<main id="main" class="ivory"><article class="art wrap">
+<p class="eyebrow"><a href="/method/">Method</a></p>
+<h1>How a corridor is scored</h1>
+<p class="art-by">Written from the product code as it stood on 28 December 2026. Where the product does not do something, this page says so.</p>
+<p class="art-lede">A corridor score is a sum of named factors, each with a ceiling, on a scale of 0 to 100. Every point shown in the product can be traced to one of them.</p>
+
+<h2>The factors</h2>
+<table><thead><tr><th>Factor</th><th>Rule</th><th>Ceiling</th></tr></thead><tbody>
+<tr><td>Corridor baseline</td><td>A reference value set by hand for each corridor. It is not measured</td><td>&mdash;</td></tr>
+<tr><td>High-risk countries</td><td>25 points for each of Russia, Belarus, North Korea, Iran, Syria, Cuba and Venezuela on the corridor</td><td>50</td></tr>
+<tr><td>Listed entities</td><td>Grows with the number of sanctioned entities in the worst country on the corridor</td><td>20</td></tr>
+<tr><td>War-risk zones (sea)</td><td>The highest zone the corridor touches: Black Sea 22.5, Red Sea 15, Gulf of Guinea 9, Persian Gulf 7.5, South China Sea 4.5</td><td>22.5</td></tr>
+<tr><td>Events</td><td>Type &times; severity &times; age &times; confidence &times; verification, summed</td><td>40</td></tr>
+<tr><td>Trade measures</td><td>An embargo adds 35; duties and policy signals add less</td><td>45</td></tr>
+<tr><td>Hazard alerts</td><td>The single highest alert on the route</td><td>15</td></tr></tbody></table>
+<p>The sum is capped at 100, and the product shows the figure before the cap. A corridor whose status is blocked is set to 95.</p>
+
+<h2>Events and how much they weigh</h2>
+<ul><li><strong>Window</strong>: the last 14 days, or events marked as ongoing. An event keeps its full weight for 24 hours and then decays over a week.</li>
+<li><strong>Type</strong>: conflict weighs most, then blockade, port closure, sanctions, piracy, strike and weather. Protests, elections and political crises weigh nothing unless an effect on transport is confirmed.</li>
+<li><strong>Verification</strong>: an official source counts in full, a corroborated report at 75%, a partially corroborated one at 60%, anything else at 40%. A disputed claim cannot raise a score.</li>
+<li><strong>Press</strong>: reports of conflict or blockade taken from the news are shown, and today they weigh nothing.</li></ul>
+
+<h2>Hazard alerts</h2>
+<p>Alerts come from GDACS, the US National Weather Service, MET Norway, the WMO and the USGS. An alert counts when it lies on the route, within about 50 km of the line. Alerts up to 250 km away are shown as near and do not score.</p>
+
+<h2>Bands and recommendation</h2>
+<ul><li><strong>Bands</strong>: low below 40, medium from 40, high from 60, critical from 80.</li>
+<li><strong>Proceed</strong>: below 40 with no active alert and no war-risk zone.</li>
+<li><strong>Review</strong>: from 40, or with any active alert or war-risk zone.</li>
+<li><strong>Reroute</strong>: from 80, when a modelled alternative scores more than 15 points lower.</li>
+<li><strong>Insufficient data</strong>: when a group of sources has no live source behind it.</li></ul>
+<p>A recommendation is valid for one hour. The confidence shown beside it describes the data, not a probability.</p>
+
+<h2>The alternative</h2>
+<p>An alternative is offered only among the corridors the product models, when it serves the same trade lane and scores lower. The transit difference comes from the catalogue averages of both corridors: for Suez and the Cape, 28 and 42 days, hence +14 days. It is not a live arrival estimate. Cost is given as not comparable when the two voyages differ in length, because the cost model does not account for it. The difference in points is not a measured reduction of risk.</p>
+
+<h2>The closure simulation</h2>
+<p>&ldquo;What if this chokepoint closes&rdquo; applies a fixed rule: the baseline of every sea corridor that crosses the chokepoint rises by a set amount and the score is calculated again.</p>
+<table><thead><tr><th>Chokepoint</th><th>Points added</th></tr></thead><tbody>
+<tr><td>Bab el-Mandeb</td><td>27</td></tr><tr><td>Suez Canal</td><td>21</td></tr><tr><td>Strait of Hormuz</td><td>18</td></tr>
+<tr><td>Panama Canal</td><td>15</td></tr><tr><td>Strait of Malacca</td><td>12</td></tr><tr><td>Bosphorus</td><td>9</td></tr>
+<tr><td>Cape of Good Hope</td><td>6</td></tr><tr><td>Gibraltar, Dover</td><td>3</td></tr></tbody></table>
+<p>These amounts are set by hand. The simulation is a rule, not a forecast, and the product does not predict closures.</p>
+
+<h2>What it does not do</h2>
+<ul><li><strong>Only sea corridors have event sources.</strong> For air, rail and road the event factor is shown as not assessed.</li>
+<li><strong>War-risk zones are matched by country</strong>, not by the geometry of the route.</li>
+<li><strong>A missing score is shown as missing</strong>, never as zero.</li>
+<li><strong>The route band inside a stored decision is calculated differently</strong>: sanctions exposure 35%, regulation 20%, chokepoints 20%, threats 15%, friction 10%.</li>
+<li>The current state of each source, including the ones that are not arriving, is on <a href="/trust">Sources and limits</a>.</li></ul>
+<h2>Other method pages</h2>
+<ul><li><a href="/method/names">How names are matched</a></li><li><a href="/method/export-control">What the export control check covers</a></li><li><strong>How a corridor is scored</strong></li><li><a href="/method/evidence">What a decision stores</a></li></ul>
+</article></main>
+<footer class="lx-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/lynxaris-wordmark.svg?v=20261207" width="1110" height="128" alt="Lynxaris" loading="lazy" decoding="async">
+        <p>Trade risk intelligence.<br>Built by SatData Solutions · Valencia, Spain · EU</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/#platform">Platform</a></li>
+          <li><a href="/intelligence/">Intelligence</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/trust">Sources and limits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 SatData Solutions</span>
+      <span>No cookies · cookieless measurement described in <a href="/privacy">privacy</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/d.js?v=20261228" defer></script>
+<script src="/assets/lyx-analytics.js?v=20261215" defer></script>
+</body></html>

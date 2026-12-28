@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How names are matched | Lynxaris method</title>
+<meta name="description" content="How Lynxaris compares a party name with the OFAC, EU, UK and UN sanctions lists, what turns a similarity into a result, and what it does not check.">
+<link rel="canonical" href="https://lynxaris.com/method/names">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lynxaris.com/method/names">
+<meta property="og:site_name" content="Lynxaris">
+<meta property="og:title" content="How names are matched | Lynxaris method">
+<meta property="og:description" content="How Lynxaris compares a party name with the OFAC, EU, UK and UN sanctions lists, what turns a similarity into a result, and what it does not check.">
+<meta property="og:image" content="https://lynxaris.com/assets/og-image.png?v=20260904b">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg?v=20261207" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
+<link rel="stylesheet" href="/assets/d.css?v=20261228">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top solid"><div class="wrap">
+<a class="brand" href="/" aria-label="Lynxaris home"><img src="/assets/lynxaris-wordmark.svg?v=20261207" alt="Lynxaris" width="150" height="17"></a>
+<nav aria-label="Primary"><a class="nav-b" href="/#capabilities" data-mega aria-expanded="false">Platform</a><a href="/#solutions">Solutions</a><a href="/intelligence/">Intelligence</a><a href="/technology">Technology</a><a href="/trust">Sources and limits</a></nav>
+<a class="top-cta" data-track="cta-access-nav" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request access</a>
+<details class="mnav"><summary>Menu</summary><div><a href="/#platform">Platform</a><a href="/#solutions">Solutions</a><a href="/intelligence/">Intelligence</a><a href="/technology">Technology</a><a href="/trust">Sources and limits</a><a href="/about">About</a></div></details></div></header>
+<main id="main" class="ivory"><article class="art wrap">
+<p class="eyebrow"><a href="/method/">Method</a></p>
+<h1>How names are matched</h1>
+<p class="art-by">Written from the product code as it stood on 28 December 2026. Where the product does not do something, this page says so.</p>
+<p class="art-lede">A party name is compared with every active name on four sanctions lists. The comparison is deterministic: the same name against the same list versions gives the same result.</p>
+
+<h2>The lists</h2>
+<ul><li><strong>Four lists</strong>: OFAC SDN (United States), the EU consolidated list, the UK list and the UN Security Council list.</li>
+<li><strong>Checked daily.</strong> A list counts as fresh for 24 hours (OFAC) or 48 hours (EU, UK, UN); past that it is shown as stale.</li>
+<li><strong>All four are always consulted</strong>, whatever the jurisdiction of the organisation. For an EU organisation, a match that appears only on a US or UK list is labelled as informative there.</li>
+<li><strong>A stale list does not change a result. An empty list does</strong>: if one of the four has no entries loaded, an operation cannot come out as &ldquo;No signal found&rdquo;.</li></ul>
+
+<h2>The comparison, step by step</h2>
+<ol><li><strong>Transliteration.</strong> Cyrillic, Arabic and other scripts are converted to Latin letters.</li>
+<li><strong>Normalisation.</strong> Accents and capitals are removed.</li>
+<li><strong>Candidates.</strong> Every active name and alias that shares three-letter sequences with the query is retrieved. All candidates are scored; none is cut off early.</li>
+<li><strong>Similarity, from 0 to 100.</strong> Words are compared as a set, so word order does not matter. Generic company words such as <em>trading</em>, <em>group</em> or <em>ltd</em> cannot carry a match on their own.</li>
+<li><strong>Threshold.</strong> In an operation, a name scoring 75 or more is kept as a match.</li></ol>
+<table><thead><tr><th>Query</th><th>List name</th><th>Similarity</th></tr></thead><tbody>
+<tr><td>Melli Bank</td><td>Bank Melli</td><td>100</td></tr>
+<tr><td>Gazprom</td><td>Gazprombank</td><td>78</td></tr>
+<tr><td>Global Trading Company</td><td>Hoda Trading Company</td><td>60: only generic words in common</td></tr></tbody></table>
+<p>Measured on 28 December 2026 with the comparison function of the product.</p>
+
+<h2>From similarity to result</h2>
+<p>Similarity is not the result. It is weighed with the strength of the alias, whether the same name appears on several lists and the programme the entry is listed under. The outcome for each party is one of three:</p>
+<ul><li><strong>No signal found</strong>: nothing reached the threshold on the lists checked.</li>
+<li><strong>Review</strong>: a match or a possible match that a person must assess.</li>
+<li><strong>Blocked</strong>: a strong match on a party of the operation.</li></ul>
+<p>If the screening fails or cannot be completed, the operation goes to review. Not screened is not cleared.</p>
+
+<h2>Aliases and delisted entries</h2>
+<ul><li>Each alias published by the EU, UK and OFAC lists is matched as a name of its own.</li>
+<li>A one-word alias is weak evidence: its similarity is capped at 84.</li>
+<li>When an entry leaves a list it is kept with the date it left and stops matching. If it returns, it matches again.</li>
+<li>A download that arrives empty, or with fewer than 80% of the entries currently active, is rejected and delists nothing.</li></ul>
+
+<h2>What is kept for each match</h2>
+<p>The list, the identifier of the entry, the listed name, its programmes or legal reference, the similarity and the reasons. With them, the version of every list consulted.</p>
+
+<h2>Measured accuracy</h2>
+<p>On our own test set, the comparison found 1,215 of 1,238 written variants of listed names (98.14%) and raised 11 matches on 30 legitimate company names. A reviewer should expect false positives; that is what review is for.</p>
+
+<h2>What it does not do</h2>
+<ul><li><strong>UN aliases are not loaded yet.</strong> UN entries are matched by their primary name only. Most UN designations also appear on the EU and UK lists, where aliases are matched.</li>
+<li><strong>Date of birth, nationality and address are not used</strong> to confirm or discard a match.</li>
+<li><strong>Transliteration is approximate.</strong> A name typed in Arabic or Chinese script can fall below the threshold. Type the Latin spelling as well.</li>
+<li><strong>Ownership is checked only against GLEIF records.</strong> A link to a listed entity sends the operation to review; it never blocks. No 50% rule is calculated.</li>
+<li><strong>Politically exposed persons are not screened.</strong></li></ul>
+<h2>Other method pages</h2>
+<ul><li><strong>How names are matched</strong></li><li><a href="/method/export-control">What the export control check covers</a></li><li><a href="/method/corridors">How a corridor is scored</a></li><li><a href="/method/evidence">What a decision stores</a></li></ul>
+</article></main>
+<footer class="lx-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/lynxaris-wordmark.svg?v=20261207" width="1110" height="128" alt="Lynxaris" loading="lazy" decoding="async">
+        <p>Trade risk intelligence.<br>Built by SatData Solutions · Valencia, Spain · EU</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/#platform">Platform</a></li>
+          <li><a href="/intelligence/">Intelligence</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/trust">Sources and limits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 SatData Solutions</span>
+      <span>No cookies · cookieless measurement described in <a href="/privacy">privacy</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/d.js?v=20261228" defer></script>
+<script src="/assets/lyx-analytics.js?v=20261215" defer></script>
+</body></html>

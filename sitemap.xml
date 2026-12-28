@@ -42,4 +42,24 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://lynxaris.com/method/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://lynxaris.com/method/names</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://lynxaris.com/method/export-control</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://lynxaris.com/method/corridors</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://lynxaris.com/method/evidence</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
 </urlset>

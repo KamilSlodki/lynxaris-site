@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the export control check covers | Lynxaris method</title>
+<meta name="description" content="How Lynxaris compares goods with Annex I of the EU dual-use regulation, the labels it returns and what it leaves unassessed.">
+<link rel="canonical" href="https://lynxaris.com/method/export-control">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lynxaris.com/method/export-control">
+<meta property="og:site_name" content="Lynxaris">
+<meta property="og:title" content="What the export control check covers | Lynxaris method">
+<meta property="og:description" content="How Lynxaris compares goods with Annex I of the EU dual-use regulation, the labels it returns and what it leaves unassessed.">
+<meta property="og:image" content="https://lynxaris.com/assets/og-image.png?v=20260904b">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg?v=20261207" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
+<link rel="stylesheet" href="/assets/d.css?v=20261228">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top solid"><div class="wrap">
+<a class="brand" href="/" aria-label="Lynxaris home"><img src="/assets/lynxaris-wordmark.svg?v=20261207" alt="Lynxaris" width="150" height="17"></a>
+<nav aria-label="Primary"><a class="nav-b" href="/#capabilities" data-mega aria-expanded="false">Platform</a><a href="/#solutions">Solutions</a><a href="/intelligence/">Intelligence</a><a href="/technology">Technology</a><a href="/trust">Sources and limits</a></nav>
+<a class="top-cta" data-track="cta-access-nav" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request access</a>
+<details class="mnav"><summary>Menu</summary><div><a href="/#platform">Platform</a><a href="/#solutions">Solutions</a><a href="/intelligence/">Intelligence</a><a href="/technology">Technology</a><a href="/trust">Sources and limits</a><a href="/about">About</a></div></details></div></header>
+<main id="main" class="ivory"><article class="art wrap">
+<p class="eyebrow"><a href="/method/">Method</a></p>
+<h1>What the export control check covers</h1>
+<p class="art-by">Written from the product code as it stood on 28 December 2026. Where the product does not do something, this page says so.</p>
+<p class="art-lede">The goods of an operation are compared with the EU dual-use list. The result is an indication for a person to review. It is not a classification and not a licence determination.</p>
+
+<h2>What is loaded</h2>
+<ul><li><strong>Annex I of Regulation (EU) 2021/821</strong>, as amended by Commission Delegated Regulation (EU) 2026/2288, in force since 20 November 2026: 389 entries.</li>
+<li><strong>The Commission&rsquo;s correlation table</strong> between tariff codes and Annex I entries: 6,212 rows.</li>
+<li>Each decision records the version used, in the form <span class="mono">DUAL_USE_EU 2026-11-20+7f9e6d94</span>: the date the Annex entered into force and a fingerprint of the correlation table.</li>
+<li>The source is checked weekly. A new Annex is loaded by hand after it is published.</li></ul>
+
+<h2>The comparison, in order</h2>
+<ol><li><strong>A control code written in the description</strong>, such as 5A002, is looked up directly.</li>
+<li><strong>The HS code</strong> is looked up in the correlation table at subheading level. A hit is a possible match. If the description also shares two or more meaningful words with the text of that same entry, it becomes a likely match.</li>
+<li><strong>Everyday goods</strong> (food, textiles, furniture, toys) whose code is not in the table are reported as no match, unless the description points to an entry.</li>
+<li><strong>The description</strong> is compared with the entry texts when no code matched. Generic words such as <em>system</em> or <em>equipment</em> are ignored.</li></ol>
+
+<h2>What the result says</h2>
+<table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Clearly controlled</td><td>The control code was declared and exists in the list</td></tr>
+<tr><td>Likely controlled</td><td>Code and description point to the same entry</td></tr>
+<tr><td>Possible match &mdash; check</td><td>The code or the description points to an entry</td></tr>
+<tr><td>No match on the list checked</td><td>Nothing in the loaded list corresponds</td></tr>
+<tr><td>Not evaluated</td><td>No description, or the loaded list cannot be compared with this product</td></tr></tbody></table>
+<p>Every label except &ldquo;No match on the list checked&rdquo; sends the operation to review. That includes &ldquo;Not evaluated&rdquo;: not evaluated is not cleared. The export control check never blocks an operation by itself.</p>
+
+<h2>Examples</h2>
+<table><thead><tr><th>Goods</th><th>Result</th></tr></thead><tbody>
+<tr><td>Gas centrifuge rotor assemblies for uranium enrichment, HS 8401.20</td><td>Likely controlled &middot; 0B001</td></tr>
+<tr><td>Five-axis machining centre, HS 8457.10</td><td>Likely controlled &middot; 2B001</td></tr>
+<tr><td>Stainless steel screws M8, HS 7318.15</td><td>Possible match &middot; 1C118</td></tr>
+<tr><td>Cotton shirts</td><td>No match on the list checked</td></tr></tbody></table>
+<p>Measured on 28 December 2026. The screws show the cost of the method: the official table links their subheading to an entry, so ordinary goods can be sent to review.</p>
+
+<h2>What it does not do</h2>
+<ul><li><strong>It does not read technical parameters.</strong> Whether a machine meets the thresholds of an entry is for a person to decide.</li>
+<li><strong>It does not say whether a licence is required</strong>, and it applies no end-use, end-user or general authorisation rules.</li>
+<li><strong>It reads English.</strong> A description in another language will usually not match by text.</li>
+<li><strong>EU list only.</strong> The US Commerce Control List, national control lists and the military list are not loaded.</li>
+<li><strong>Nine Annex I entries have no tariff correlation</strong> and can only match by text.</li>
+<li>A controlled product described in everyday words, under an everyday tariff code, can come out as no match.</li></ul>
+
+<h2>Trade measures</h2>
+<p>Separately, the HS code is compared with the trade measures loaded in the product for the country of origin. Only prohibitions and licensing requirements change the result. Duties do not, and no duty rate is shown. &ldquo;No signal found&rdquo; here means that none of the loaded measures applies; it does not mean that no measure or duty exists.</p>
+<h2>Other method pages</h2>
+<ul><li><a href="/method/names">How names are matched</a></li><li><strong>What the export control check covers</strong></li><li><a href="/method/corridors">How a corridor is scored</a></li><li><a href="/method/evidence">What a decision stores</a></li></ul>
+</article></main>
+<footer class="lx-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/lynxaris-wordmark.svg?v=20261207" width="1110" height="128" alt="Lynxaris" loading="lazy" decoding="async">
+        <p>Trade risk intelligence.<br>Built by SatData Solutions · Valencia, Spain · EU</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/#platform">Platform</a></li>
+          <li><a href="/intelligence/">Intelligence</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/trust">Sources and limits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 SatData Solutions</span>
+      <span>No cookies · cookieless measurement described in <a href="/privacy">privacy</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/d.js?v=20261228" defer></script>
+<script src="/assets/lyx-analytics.js?v=20261215" defer></script>
+</body></html>

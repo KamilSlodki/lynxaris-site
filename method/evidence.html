@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a decision stores | Lynxaris method</title>
+<meta name="description" content="What Lynxaris keeps with each decision, what the evidence PDF contains, when a second reviewer is required and how monitoring works.">
+<link rel="canonical" href="https://lynxaris.com/method/evidence">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lynxaris.com/method/evidence">
+<meta property="og:site_name" content="Lynxaris">
+<meta property="og:title" content="What a decision stores | Lynxaris method">
+<meta property="og:description" content="What Lynxaris keeps with each decision, what the evidence PDF contains, when a second reviewer is required and how monitoring works.">
+<meta property="og:image" content="https://lynxaris.com/assets/og-image.png?v=20260904b">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg?v=20261207" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261207">
+<link rel="stylesheet" href="/assets/d.css?v=20261228">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top solid"><div class="wrap">
+<a class="brand" href="/" aria-label="Lynxaris home"><img src="/assets/lynxaris-wordmark.svg?v=20261207" alt="Lynxaris" width="150" height="17"></a>
+<nav aria-label="Primary"><a class="nav-b" href="/#capabilities" data-mega aria-expanded="false">Platform</a><a href="/#solutions">Solutions</a><a href="/intelligence/">Intelligence</a><a href="/technology">Technology</a><a href="/trust">Sources and limits</a></nav>
+<a class="top-cta" data-track="cta-access-nav" href="mailto:solutions.satdata@gmail.com?subject=Lynxaris%20private%20access">Request access</a>
+<details class="mnav"><summary>Menu</summary><div><a href="/#platform">Platform</a><a href="/#solutions">Solutions</a><a href="/intelligence/">Intelligence</a><a href="/technology">Technology</a><a href="/trust">Sources and limits</a><a href="/about">About</a></div></details></div></header>
+<main id="main" class="ivory"><article class="art wrap">
+<p class="eyebrow"><a href="/method/">Method</a></p>
+<h1>What a decision stores</h1>
+<p class="art-by">Written from the product code as it stood on 28 December 2026. Where the product does not do something, this page says so.</p>
+<p class="art-lede">Every evaluation of an operation is stored as a decision that can be read again later exactly as it was made, with the data it was made on.</p>
+
+<h2>What is stored</h2>
+<ul><li><strong>The request</strong>: parties, goods, value, origin, destination and mode, as submitted.</li>
+<li><strong>The result</strong>: No signal found, Review or Blocked, with every reason and its code.</li>
+<li><strong>The screening of each party</strong>, with the matches that were not cleared.</li>
+<li><strong>The data it used</strong>: for each list, its version, number of records, fingerprint and download date.</li>
+<li><strong>The rules version</strong>, the jurisdiction applied and the date.</li>
+<li><strong>Its history</strong>: when a decision is re-evaluated, the new version replaces the old one and both remain linked.</li></ul>
+
+<h2>The three results</h2>
+<ul><li><strong>Blocked</strong> needs a legal reason: a party matching a sanctions list, direct sanctions exposure on the route, or a trade measure that prohibits the goods.</li>
+<li><strong>Review</strong> covers everything else a person must look at: a possible match, goods that may be controlled, a route with medium or higher risk, a declared value over USD 2 million, and anything that could not be evaluated.</li>
+<li><strong>No signal found</strong> means no reason at all, within what was evaluated.</li></ul>
+<p>What was not evaluated is always a reason for review. An operation with no party declared, no product description or no modelled route does not come out clear.</p>
+
+<h2>The evidence PDF</h2>
+<p>The PDF prints the stored decision. It does not recalculate anything. It contains the result, the operation, the reasons with their codes, the goods, each party with its matches, the route, the lists and rules used, and a SHA-256 digest of the decision record.</p>
+<ul><li>The digest covers the whole record, including the result and the reasons.</li>
+<li>It is a fingerprint of the record, not a digital signature and not a hash of the PDF file.</li>
+<li>The record includes its monitoring state and its case, so the digest changes when those change.</li>
+<li>The PDF states that it is not legal advice.</li></ul>
+
+<h2>Cases and the second reviewer</h2>
+<p>A decision that needs a person opens a case. The automatic result is never the last word on a review: a person closes the case by recording a decision.</p>
+<ul><li><strong>A second person must approve</strong> a case closed as a true match, as conditional or as blocked.</li>
+<li><strong>The author cannot approve their own decision.</strong> Neither can an API key or a user below analyst.</li>
+<li>An organisation can make this rule stricter. It cannot relax it.</li></ul>
+
+<h2>Monitoring</h2>
+<ul><li>A user turns monitoring on for a decision.</li>
+<li>Each night, after the sanctions lists are updated, the stored request is evaluated again with the lists of that day.</li>
+<li>Compared: the result, list matches that appeared or disappeared, the result of each party, the route band, trade measures and the export control result.</li>
+<li>If something changed, a new version of the decision is stored and an alert shows the result before and after, the facts that changed and the list versions.</li></ul>
+
+<h2>Erasure</h2>
+<p>When personal data must be erased, the names are removed from the decision. The result and the fingerprints are kept, monitoring stops, and the decision can no longer be replayed.</p>
+
+<h2>Limits</h2>
+<ul><li>Only the first five HS codes of an operation are evaluated.</li>
+<li>Without a declared value, the value rule is not evaluated, and the decision says so.</li>
+<li>A change in the wording of a reason alone, under the same rules version, does not raise an alert.</li>
+<li>Destination alone does not block today: the table of sanctions regimes is pending validation and sends the operation to review.</li></ul>
+<h2>Other method pages</h2>
+<ul><li><a href="/method/names">How names are matched</a></li><li><a href="/method/export-control">What the export control check covers</a></li><li><a href="/method/corridors">How a corridor is scored</a></li><li><strong>What a decision stores</strong></li></ul>
+</article></main>
+<footer class="lx-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/lynxaris-wordmark.svg?v=20261207" width="1110" height="128" alt="Lynxaris" loading="lazy" decoding="async">
+        <p>Trade risk intelligence.<br>Built by SatData Solutions · Valencia, Spain · EU</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/#platform">Platform</a></li>
+          <li><a href="/intelligence/">Intelligence</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/trust">Sources and limits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 SatData Solutions</span>
+      <span>No cookies · cookieless measurement described in <a href="/privacy">privacy</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/d.js?v=20261228" defer></script>
+<script src="/assets/lyx-analytics.js?v=20261215" defer></script>
+</body></html>
