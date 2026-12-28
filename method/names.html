@@ -57,7 +57,7 @@
 <p>If the screening fails or cannot be completed, the operation goes to review. Not screened is not cleared.</p>
 
 <h2>Aliases and delisted entries</h2>
-<ul><li>Each alias published by the EU, UK and OFAC lists is matched as a name of its own.</li>
+<ul><li>Each alias published by the EU, UK and OFAC lists is indexed as a name of its own.</li>
 <li>A one-word alias is weak evidence: its similarity is capped at 84.</li>
 <li>When an entry leaves a list it is kept with the date it left and stops matching. If it returns, it matches again.</li>
 <li>A download that arrives empty, or with fewer than 80% of the entries currently active, is rejected and delists nothing.</li></ul>
@@ -69,7 +69,8 @@
 <p>On our own test set, the comparison found 1,215 of 1,238 written variants of listed names (98.14%) and raised 11 matches on 30 legitimate company names. A reviewer should expect false positives; that is what review is for.</p>
 
 <h2>What it does not do</h2>
-<ul><li><strong>UN aliases are not loaded yet.</strong> UN entries are matched by their primary name only. Most UN designations also appear on the EU and UK lists, where aliases are matched.</li>
+<ul><li><strong>An alias that does not resemble the primary name of its entry can be missed.</strong> Measured on 28 December 2026: of 300 published aliases per list, typed exactly, between 4% and 12% returned no match. This is being corrected.</li>
+<li><strong>UN aliases are not loaded yet.</strong> UN entries are matched by their primary name only. Most UN designations also appear on the EU and UK lists, where aliases are matched.</li>
 <li><strong>Date of birth, nationality and address are not used</strong> to confirm or discard a match.</li>
 <li><strong>Transliteration is approximate.</strong> A name typed in Arabic or Chinese script can fall below the threshold. Type the Latin spelling as well.</li>
 <li><strong>Ownership is checked only against GLEIF records.</strong> A link to a listed entity sends the operation to review; it never blocks. No 50% rule is calculated.</li>
