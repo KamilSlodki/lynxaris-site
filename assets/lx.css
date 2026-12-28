@@ -250,7 +250,7 @@ h1,h2,h3{font-family:var(--sans);margin:0;letter-spacing:-.025em}
 .src-list li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line-l);font-size:15px}
 .src-list a{color:var(--ink);text-decoration-color:var(--line-l2);text-underline-offset:3px}
 .src-list .lic{color:var(--ink-2);font-size:13px}
-.src-list .st{font:400 12px/1.5 var(--mono);color:#8a4b1f}
+.src-list .st{position:static;width:auto;height:auto;border-radius:0;font:400 12px/1.5 var(--mono);color:#8a4b1f}
 @media (max-width:760px){.src-list li{grid-template-columns:1fr;gap:4px}}
 .qa{margin:48px 0 0;border-top:1px solid var(--line-d)}
 .qa>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;padding:28px 0;border-bottom:1px solid var(--line-d)}
