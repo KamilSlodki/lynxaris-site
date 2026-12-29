@@ -203,15 +203,13 @@ Plan y doctrina: `Central/docs/adoptions/sanctionverify/reports/` —
 `2026-07-30-plan-sitio-publico-lynxaris.md`, `2026-08-04-estudio-elevacion-premium-sitio-lynxaris.md`
 (Parte II, D1–D11), `2026-08-27-manual-seo-operativo-lynxaris.md` y el runbook de verificación.
 
-## Rama `direccion-d` (28/12/2026) — sin publicar
+## Portada D, publicada el 29/12/2026
 
-Nueva portada (propuesta D aprobada por el owner) y sección Intelligence. `index.html`, `assets/d.css`, `assets/d.js`,
-`assets/img/map-*-land.svg` e `intelligence/*.html` son **generados**: no editarlos a mano. El generador vive fuera del repositorio,
-en `C:\Proyectos\Lynxaris-archivo\borradores\propuestas-web-2026-12-28\` (`build_d.py <raíz del repo>`, `build_intel.py`, `d.src.css`,
-`d.js`; vista previa con `node serve.mjs <raíz del repo> 8794`).
+`index.html`, `assets/d.css`, `assets/d.js`, `assets/img/map-*-land.svg`, `intelligence/*.html` y `method/*.html` son **generados**: no editarlos
+a mano. El generador vive fuera del repositorio, en `C:\Proyectos\Lynxaris-archivo\borradores\propuestas-web-2026-12-28\`
+(`build_d.py <raíz del repo>`; vista previa con `node serve.mjs <raíz del repo> 8794`).
 
-Antes de fusionar en `main` (que publica):
-- Releer el aviso de USTR de la pieza del arancel (número del Federal Register, lectura de «net of MFN», partidas a 8–10 dígitos).
-- Las páginas interiores (`technology`, `trust`, `security`, `about`, `privacy`, `terms`) siguen con `lx.css` y la cabecera anterior.
 - La portada no publica cifra de corredores (decisión D2 abierta) y debe pesar menos de 60 KB.
-- `bash /c/Proyectos/Central/scripts/verify-lynxaris-site.sh` contra la vista previa y contra producción.
+- Tras publicar: `bash /c/Proyectos/Central/scripts/verify-lynxaris-site.sh`.
+- `/method/names` y `/trust` describen el cotejo tal como corre en la beta: si cambia allí, se cambia aquí.
+- Sin publicar: la pieza de las elecciones del 29-N (espera a que haya Gobierno).
